@@ -449,8 +449,302 @@ const QUESTIONS = [
     ],
     reference: "Article 2.9 – Industriel.",
     conditionalDetails: "Application aux ateliers industriels concernés par l'article 2.9."
+  },
+  
+  {
+    id: "Q16",
+    categoryId: 4,
+    question: "L'installation est-elle placée sous la surveillance d'une personne désignée et connaissant son fonctionnement ainsi que les risques associés ?",
+    applicability: "Tous les ateliers concernés.",
+    explanation: "Une personne doit être désignée pour assurer la surveillance de l'installation et connaître les risques liés à son fonctionnement.",
+    verificationCriteria: [
+      "Désignation d'une personne responsable de la surveillance.",
+      "Connaissance du fonctionnement de l'installation.",
+      "Connaissance des risques liés à la charge des batteries.",
+      "Capacité à identifier les situations anormales.",
+      "Disponibilité des consignes nécessaires."
+    ],
+    evidence: [
+      "Document de désignation.",
+      "Fiches de fonction.",
+      "Justificatifs de formation ou de sensibilisation.",
+      "Consignes d'exploitation."
+    ],
+    correctiveActions: [
+      "Désigner une personne compétente.",
+      "Organiser une formation ou une sensibilisation adaptée.",
+      "Formaliser les responsabilités.",
+      "Assurer la disponibilité des consignes."
+    ],
+    reference: "Article 3.1 – Tous.",
+    conditionalDetails: "Tous les ateliers concernés."
+  },
+  {
+    id: "Q17",
+    categoryId: 4,
+    question: "L'accès aux installations est-il contrôlé afin d'empêcher l'accès libre des personnes étrangères à l'établissement ?",
+    applicability: "Ateliers de batteries industrielles concernés par l'article 3.2.",
+    explanation: "L'accès aux zones de charge doit être maîtrisé afin de limiter l'exposition des personnes non autorisées aux risques présents.",
+    verificationCriteria: [
+      "Présence de dispositifs de contrôle des accès.",
+      "Identification des zones réservées.",
+      "Limitation de l'accès aux personnes autorisées.",
+      "Présence éventuelle de panneaux d'interdiction.",
+      "Vérification de l'état des dispositifs de fermeture."
+    ],
+    evidence: [
+      "Observation des accès.",
+      "Procédure de contrôle des accès.",
+      "Registre des autorisations, si applicable.",
+      "Signalisation des zones."
+    ],
+    correctiveActions: [
+      "Installer ou réparer les dispositifs de contrôle.",
+      "Définir les personnes autorisées.",
+      "Mettre en place une signalisation adaptée.",
+      "Sensibiliser le personnel."
+    ],
+    reference: "Article 3.2 – Industriel.",
+    conditionalDetails: "Application aux ateliers concernés par l'article 3.2."
+  },
+  {
+    id: "Q18",
+    categoryId: 4,
+    question: "Les locaux sont-ils maintenus propres et régulièrement nettoyés avec du matériel adapté aux risques présents ?",
+    applicability: "Tous les ateliers concernés.",
+    explanation: "L'entretien régulier des locaux permet d'éviter l'accumulation de matières dangereuses, polluantes ou de poussières susceptibles de présenter un risque.",
+    verificationCriteria: [
+      "Propreté générale des locaux.",
+      "Absence d'accumulation de déchets.",
+      "Absence de dépôts de poussières dangereux.",
+      "Adaptation du matériel de nettoyage.",
+      "Existence d'une organisation du nettoyage."
+    ],
+    evidence: [
+      "Planning de nettoyage.",
+      "Registre d'entretien.",
+      "Procédures de nettoyage.",
+      "Observation sur site."
+    ],
+    correctiveActions: [
+      "Nettoyer les zones concernées.",
+      "Éliminer les matières accumulées selon les filières adaptées.",
+      "Adapter le matériel utilisé.",
+      "Formaliser un programme de nettoyage."
+    ],
+    reference: "Article 3.4 – Tous.",
+    conditionalDetails: "Tous les ateliers concernés."
+  },
+  {
+    id: "Q19",
+    categoryId: 4,
+    question: "Les installations électriques sont-elles entretenues et font-elles l'objet des vérifications réglementaires après leur installation ou leur modification ?",
+    applicability: "Tous les ateliers concernés.",
+    explanation: "Les installations électriques doivent faire l'objet de contrôles appropriés afin de détecter les défaillances susceptibles de provoquer un accident ou un incendie.",
+    verificationCriteria: [
+      "Existence de vérifications après installation ou modification.",
+      "Intervention d'une personne compétente.",
+      "Disponibilité des rapports de contrôle.",
+      "Identification et traitement des anomalies.",
+      "Traçabilité des opérations d'entretien."
+    ],
+    evidence: [
+      "Rapports de vérification électrique.",
+      "Registre de maintenance.",
+      "Historique des interventions.",
+      "Justificatifs de qualification des intervenants.",
+      "Suivi des observations."
+    ],
+    correctiveActions: [
+      "Programmer les contrôles manquants.",
+      "Traiter les anomalies identifiées.",
+      "Faire intervenir une personne compétente.",
+      "Mettre en place un suivi des vérifications."
+    ],
+    reference: "Article 3.6 – Tous.",
+    conditionalDetails: "Tous les ateliers concernés."
+  },
+  {
+    id: "Q20",
+    categoryId: 5,
+    question: "Les équipements de protection individuelle adaptés aux risques sont-ils disponibles, entretenus, vérifiés et leur utilisation maîtrisée par le personnel ?",
+    applicability: "Ateliers de batteries industrielles concernés par l'article 4.1.",
+    explanation: "Les travailleurs doivent disposer des équipements de protection adaptés aux risques liés aux opérations de charge et de manipulation des batteries.",
+    verificationCriteria: [
+      "Identification des EPI nécessaires.",
+      "Disponibilité des équipements.",
+      "Adaptation aux risques chimiques, électriques et mécaniques concernés.",
+      "Bon état des équipements.",
+      "Information du personnel sur leur utilisation.",
+      "Vérification et entretien selon les besoins."
+    ],
+    evidence: [
+      "Évaluation des risques.",
+      "Inventaire des EPI.",
+      "Registre de distribution.",
+      "Fiches techniques.",
+      "Consignes d'utilisation.",
+      "Observation sur le terrain."
+    ],
+    correctiveActions: [
+      "Mettre à disposition les EPI manquants.",
+      "Remplacer les équipements détériorés.",
+      "Organiser une sensibilisation.",
+      "Mettre en place un suivi de leur entretien."
+    ],
+    reference: "Article 4.1 – Industriel.",
+    conditionalDetails: "Application aux ateliers industriels concernés par l'article 4.1."
+  },
+  {
+    id: "Q21",
+    categoryId: 5,
+    question: "L'installation dispose-t-elle de moyens de lutte contre l'incendie adaptés aux risques et régulièrement vérifiés ?",
+    applicability: "Tous les ateliers concernés.",
+    explanation: "L'installation doit disposer de moyens permettant de détecter, signaler et combattre un départ d'incendie, en tenant compte des risques présents.",
+    verificationCriteria: [
+      "Présence d'appareils d'incendie ou de points d'eau.",
+      "Disponibilité des extincteurs adaptés.",
+      "Présence de moyens d'alerte.",
+      "Disponibilité des plans d'intervention.",
+      "Accessibilité des équipements.",
+      "Vérification périodique des matériels, au moins annuelle selon la prescription."
+    ],
+    evidence: [
+      "Inventaire des moyens incendie.",
+      "Rapports de vérification.",
+      "Registre de maintenance.",
+      "Plans d'intervention.",
+      "Observation sur site."
+    ],
+    correctiveActions: [
+      "Installer les équipements manquants.",
+      "Remplacer les extincteurs défectueux ou inadaptés.",
+      "Rendre les équipements accessibles.",
+      "Programmer les vérifications nécessaires."
+    ],
+    reference: "Article 4.2 – Tous.",
+    conditionalDetails: "Tous les ateliers concernés."
+  },
+  {
+    id: "Q22",
+    categoryId: 5,
+    question: "Les zones présentant des risques spécifiques sont-elles identifiées et équipées des dispositifs de détection d'hydrogène requis ?",
+    applicability: "Ateliers de batteries industrielles présentant les situations de risque visées par l'article 4.3.",
+    explanation: "L'hydrogène dégagé pendant la charge de certaines batteries peut former une atmosphère explosive. Les zones où il existe un risque spécifique doivent être identifiées et équipées des dispositifs de détection prévus par la réglementation.",
+    verificationCriteria: [
+      "Identification des zones présentant un risque d'accumulation d'hydrogène.",
+      "Présence des détecteurs requis dans les zones concernées.",
+      "Positionnement adapté des détecteurs.",
+      "Fonctionnement des dispositifs.",
+      "Existence d'un suivi de maintenance et de vérification."
+    ],
+    evidence: [
+      "Étude ou analyse des risques.",
+      "Plan de localisation des détecteurs.",
+      "Fiches techniques.",
+      "Rapports de vérification et d'étalonnage.",
+      "Registre de maintenance.",
+      "Essais de fonctionnement."
+    ],
+    correctiveActions: [
+      "Identifier les zones non couvertes.",
+      "Installer les dispositifs requis.",
+      "Réparer les détecteurs défectueux.",
+      "Organiser des essais et vérifications périodiques."
+    ],
+    reference: "Article 4.3 – Industriel.",
+    conditionalDetails: "Application aux ateliers industriels présentant les situations de risque visées par l'article 4.3."
+  },
+  {
+    id: "Q23",
+    categoryId: 5,
+    question: "Les installations électriques situées dans les zones présentant un risque d'explosion et les canalisations associées sont-elles adaptées et protégées contre les risques d'inflammation ?",
+    applicability: "Ateliers de batteries industrielles concernés par l'article 4.4.",
+    explanation: "Les équipements électriques peuvent constituer une source d'inflammation. Ils doivent être adaptés aux zones présentant un risque d'explosion et les canalisations concernées doivent bénéficier des protections prévues.",
+    verificationCriteria: [
+      "Identification des zones présentant un risque d'explosion.",
+      "Adaptation des équipements électriques aux zones concernées.",
+      "Vérification des caractéristiques des matériels.",
+      "Limitation des équipements électriques non nécessaires.",
+      "Protection des canalisations associées.",
+      "Absence de sources d'inflammation non maîtrisées."
+    ],
+    evidence: [
+      "Plan de zonage ATEX, lorsqu'il est requis.",
+      "Dossier technique des installations électriques.",
+      "Certificats des matériels.",
+      "Rapports de vérification.",
+      "Observation des équipements et canalisations."
+    ],
+    correctiveActions: [
+      "Faire vérifier l'adéquation des équipements aux zones concernées.",
+      "Remplacer les équipements inadaptés.",
+      "Protéger les canalisations concernées.",
+      "Supprimer les sources d'inflammation non maîtrisées."
+    ],
+    reference: "Article 4.4 – Industriel.",
+    conditionalDetails: "Application aux ateliers industriels concernés par l'article 4.4."
+  },
+  {
+    id: "Q24",
+    categoryId: 5,
+    question: "Les zones présentant des risques d'incendie ou d'explosion disposent-elles d'une signalisation appropriée interdisant l'introduction de feu, sauf travaux autorisés ?",
+    applicability: "Ateliers de batteries industrielles concernés par l'article 4.5.",
+    explanation: "Les personnes présentes doivent être informées des risques d'incendie et d'explosion et des interdictions à respecter dans les zones concernées.",
+    verificationCriteria: [
+      "Identification des zones à risque.",
+      "Présence de panneaux d'interdiction de feu.",
+      "Visibilité et lisibilité de la signalisation.",
+      "Signalisation maintenue en bon état.",
+      "Information des intervenants."
+    ],
+    evidence: [
+      "Plan de signalisation.",
+      "Observation sur site.",
+      "Consignes de sécurité.",
+      "Documents d'information du personnel."
+    ],
+    correctiveActions: [
+      "Installer les panneaux manquants.",
+      "Remplacer les panneaux détériorés.",
+      "Améliorer leur visibilité.",
+      "Sensibiliser le personnel et les entreprises extérieures."
+    ],
+    reference: "Article 4.5 – Industriel.",
+    conditionalDetails: "Application aux ateliers industriels concernés par l'article 4.5."
+  },
+  {
+    id: "Q25",
+    categoryId: 5,
+    question: "Les travaux susceptibles d'augmenter les risques sont-ils encadrés par des permis de travail et, si nécessaire, des permis de feu ?",
+    applicability: "Ateliers de batteries industrielles concernés par l'article 4.6, lorsqu'une intervention présentant les risques visés est réalisée.",
+    explanation: "Certains travaux, notamment les travaux par points chauds, peuvent provoquer un incendie ou une explosion. Ils doivent être autorisés et encadrés par des mesures de prévention adaptées.",
+    verificationCriteria: [
+      "Existence d'une procédure de permis de travail.",
+      "Délivrance d'un permis de feu lorsque nécessaire.",
+      "Identification des risques avant intervention.",
+      "Définition des mesures de prévention.",
+      "Cosignature lorsque des entreprises extérieures sont concernées.",
+      "Vérification de la zone avant reprise de l'activité."
+    ],
+    evidence: [
+      "Permis de travail.",
+      "Permis de feu.",
+      "Plan de prévention, lorsqu'il est requis.",
+      "Autorisations d'intervention.",
+      "Comptes rendus de fin de travaux."
+    ],
+    correctiveActions: [
+      "Formaliser une procédure d'autorisation des travaux.",
+      "Mettre en place les permis nécessaires.",
+      "Sensibiliser les intervenants.",
+      "Renforcer les contrôles avant et après intervention."
+    ],
+    reference: "Article 4.6 – Industriel.",
+    conditionalDetails: "Application lorsqu'une intervention présentant les risques visés par l'article 4.6 est réalisée."
   }
 ];
+
 
 
 
