@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123D32">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123D32" />
 
   <title>ILBA Conseil | Conformité réglementaire &amp; management</title>
+  <meta
+    name="description"
+    content="ILBA Conseil : une démarche digitale pour structurer les exigences réglementaires ICPE et les référentiels ISO, évaluer la conformité et accompagner l'amélioration continue."
+  />
+  <meta name="google-site-verification" content="PrCBo9OxjUpsQ4VJVR65QVNiuK3VjHi1G_CMPK4OuSo" />
 
-  <meta name="description" content="ILBA Conseil : une démarche digitale pour structurer les exigences réglementaires ICPE et les référentiels ISO, évaluer la conformité et accompagner l'amélioration continue.">
-
-  <meta name="google-site-verification" content="PrCBo9OxjUpsQ4VJVR65QVNiuK3VjHi1G_CMPK4OuSo">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
     :root {
@@ -24,7 +28,7 @@
       --white: #FFFFFF;
       --amber: #C58A32;
       --ink: #17251F;
-      --muted: #64736C;
+      --muted: #5F6E67;
       --border: #E7E8E2;
       --serif: 'Fraunces', Georgia, serif;
       --sans: 'Plus Jakarta Sans', Arial, sans-serif;
@@ -39,7 +43,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 88px;
     }
 
     body {
@@ -64,10 +68,6 @@
       margin: 0 auto;
     }
 
-    .serif {
-      font-family: var(--serif);
-    }
-
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -81,54 +81,53 @@
 
     .eyebrow::before {
       content: "";
-      width: 23px;
-      height: 1px;
+      width: 22px;
+      height: 1.5px;
       background: var(--amber);
     }
 
     .section {
-      padding: 94px 0;
+      padding: 86px 0;
     }
 
     .section-heading {
-      max-width: 650px;
-      margin-bottom: 42px;
+      max-width: 640px;
+      margin-bottom: 38px;
     }
 
     .section-heading h2 {
       font-family: var(--serif);
-      font-size: clamp(29px, 4vw, 43px);
+      font-size: clamp(28px, 3.8vw, 41px);
       line-height: 1.2;
       font-weight: 600;
-      margin-top: 15px;
+      margin-top: 14px;
       letter-spacing: -.025em;
     }
 
     .section-heading p {
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.9;
-      margin-top: 14px;
+      line-height: 1.85;
+      margin-top: 12px;
     }
 
     /* NAVIGATION */
-
     .header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250,249,246,.94);
+      background: rgba(250, 249, 246, .94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(231,232,226,.9);
+      border-bottom: 1px solid rgba(231, 232, 226, .9);
     }
 
     .nav {
-      min-height: 76px;
+      min-height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 25px;
+      gap: 24px;
     }
 
     .brand {
@@ -145,10 +144,11 @@
       place-items: center;
       border-radius: 12px;
       background: var(--green);
-      color: white;
+      color: #FFFFFF;
       font-family: var(--serif);
       font-size: 16px;
-      box-shadow: 0 4px 12px rgba(18,61,50,.15);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(18, 61, 50, .15);
     }
 
     .brand-name {
@@ -161,7 +161,7 @@
     .brand-name span {
       font-family: var(--sans);
       font-size: 10px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
       letter-spacing: .16em;
       text-transform: uppercase;
@@ -171,10 +171,10 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 29px;
-      font-size: 12px;
+      gap: 26px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #52635B;
+      color: #4D5E56;
     }
 
     .nav-links a:not(.nav-contact):hover {
@@ -183,62 +183,59 @@
 
     .nav-contact {
       background: var(--green);
-      color: white;
-      padding: 12px 19px;
+      color: #FFFFFF;
+      padding: 11px 18px;
       border-radius: 10px;
-      transition: .2s;
+      transition: .2s ease;
     }
 
     .nav-contact:hover,
     .btn-primary:hover {
       background: var(--green-dark);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .menu-btn {
       display: none;
-      width: 43px;
-      height: 43px;
+      width: 42px;
+      height: 42px;
       border: 1px solid var(--border);
       border-radius: 11px;
-      background: white;
+      background: #FFFFFF;
       color: var(--green);
       cursor: pointer;
-      font-size: 23px;
+      font-size: 21px;
     }
 
-    /* HERO */
-
+    /* HERO / PREMIER ÉCRAN AXÉ ICPE 2925 */
     .hero {
-      position: relative;
-      padding: 94px 0 100px;
-      overflow: hidden;
+      padding: 68px 0 76px;
       background:
-        radial-gradient(circle at 85% 20%, rgba(197,138,50,.13), transparent 34%),
-        radial-gradient(circle at 65% 90%, rgba(18,61,50,.09), transparent 38%),
-        linear-gradient(180deg, #FAF9F6, #FFFFFF);
+        radial-gradient(circle at 86% 18%, rgba(197, 138, 50, .12), transparent 34%),
+        linear-gradient(180deg, #FAF9F6 0%, #FFFFFF 100%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.03fr .97fr;
+      grid-template-columns: 1.05fr .95fr;
       align-items: center;
-      gap: 65px;
+      gap: 44px;
     }
 
     .hero-label {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 13px;
-      background: white;
-      border: 1px solid #E8E5DB;
-      border-radius: 30px;
-      font-size: 10px;
+      padding: 8px 13px;
+      background: #FFFFFF;
+      border: 1px solid #E6E3D8;
+      border-radius: 999px;
+      font-size: 10.5px;
       font-weight: 700;
-      color: #59665F;
-      letter-spacing: .04em;
-      margin-bottom: 25px;
+      color: #526059;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
     .status-dot {
@@ -251,55 +248,100 @@
 
     .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(39px, 5vw, 58px);
+      font-size: clamp(34px, 4.4vw, 49px);
       font-weight: 600;
-      line-height: 1.13;
-      letter-spacing: -.035em;
-      max-width: 600px;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      max-width: 580px;
     }
 
     .hero h1 em {
       color: var(--green);
+      font-style: italic;
       font-weight: 500;
     }
 
     .hero-description {
       color: var(--muted);
       font-size: 14px;
-      line-height: 2;
-      max-width: 510px;
-      margin-top: 22px;
+      line-height: 1.75;
+      max-width: 500px;
+      margin-top: 14px;
+    }
+
+    .icpe-spotlight {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      border: 1px solid #DCE6E0;
+      border-left: 3.5px solid var(--green);
+      border-radius: 12px;
+      max-width: 500px;
+    }
+
+    .icpe-spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .icpe-spotlight-title {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .icpe-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .icpe-spotlight p {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 31px;
+      margin-top: 22px;
     }
 
     .btn {
-      min-height: 48px;
+      min-height: 45px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 13px 20px;
+      gap: 8px;
+      padding: 11px 18px;
       border-radius: 11px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      transition: .2s;
-      text-align: center;
+      transition: .2s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
       background: var(--green);
-      color: white;
-      box-shadow: 0 6px 16px rgba(18,61,50,.12);
+      color: #FFFFFF;
+      border: 1px solid var(--green);
+      box-shadow: 0 6px 16px rgba(18, 61, 50, .12);
     }
 
     .btn-secondary {
-      background: white;
+      background: #FFFFFF;
       color: var(--ink);
       border: 1px solid var(--border);
     }
@@ -310,429 +352,424 @@
     }
 
     .hero-visual {
-      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow);
     }
 
     .visual-frame {
-      position: relative;
-      min-height: 405px;
       overflow: hidden;
-      border: 7px solid white;
-      border-radius: 25px;
-      box-shadow: var(--shadow);
-      background: #E8EEE9;
+      border-radius: 16px;
+      background: #F4F8F6;
+      border: 1px solid #DFEAE4;
+      padding: 18px;
     }
 
-    .visual-frame img {
-      width: 100%;
-      height: 405px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .visual-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(11,44,36,.58));
-    }
-
-    .visual-caption {
-      position: absolute;
-      bottom: 23px;
-      left: 24px;
-      right: 24px;
-      color: white;
-    }
-
-    .visual-caption span {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .15em;
-      color: #E9D3A9;
-      font-weight: 700;
-    }
-
-    .visual-caption p {
-      font-family: var(--serif);
-      font-size: 24px;
-      margin-top: 7px;
-    }
-
-    .floating-card {
-      position: absolute;
-      bottom: -27px;
-      left: -27px;
-      max-width: 265px;
-      padding: 17px 19px;
-      border: 1px solid var(--border);
-      background: white;
-      border-radius: 15px;
-      box-shadow: var(--shadow);
-    }
-
-    .floating-card small {
-      color: var(--amber);
-      text-transform: uppercase;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .13em;
-    }
-
-    .floating-card p {
-      margin-top: 7px;
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.4;
-    }
-
-    /* VISION */
-
-    .vision {
-      background: white;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .vision-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 75px;
-      align-items: start;
-    }
-
-    .vision h2 {
-      font-family: var(--serif);
-      font-size: clamp(29px, 4vw, 40px);
-      line-height: 1.25;
-      margin-top: 16px;
-    }
-
-    .vision-content p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-      margin-bottom: 17px;
-    }
-
-    .vision-content strong {
-      color: var(--ink);
-    }
-
-    .vision-note {
-      margin-top: 24px;
-      padding: 19px 21px;
-      border-left: 3px solid var(--amber);
-      background: var(--ivory);
-      border-radius: 0 12px 12px 0;
-      color: #46564E;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    /* PLATFORM */
-
-    .platform {
-      background: var(--ivory);
-    }
-
-    .platform-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 25px;
-      margin-bottom: 38px;
-    }
-
-    .platform-top .section-heading {
-      margin-bottom: 0;
-    }
-
-    .platform-note {
-      max-width: 230px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.8;
-      padding-bottom: 5px;
-    }
-
-    .featured-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-      background: white;
-      border: 1px solid #DDE6DF;
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 25px;
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .featured-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 22px 52px rgba(18, 61, 50, .1);
-    }
-
-    .featured-content {
-      padding: 39px;
+    .checklist-illustration {
+      background: #FFFFFF;
+      border: 1px solid #E2ECE7;
+      border-radius: 13px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
+      gap: 12px;
     }
 
-    .available-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 30px;
-      background: var(--green-light);
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .available-label::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #23845E;
-    }
-
-    .featured-content h3 {
-      font-family: var(--serif);
-      font-size: 34px;
-      line-height: 1.2;
-      margin: 19px 0 12px;
-    }
-
-    .featured-content p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-      max-width: 440px;
-    }
-
-    .featured-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 21px 0 25px;
-    }
-
-    .tag {
-      padding: 7px 10px;
-      background: #F5F5F0;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #56655D;
-    }
-
-    .featured-visual {
-      min-height: 350px;
-      position: relative;
-      background:
-        linear-gradient(145deg, rgba(18,61,50,.90), rgba(11,44,36,.96));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px;
-      overflow: hidden;
-    }
-
-    .featured-visual::before,
-    .featured-visual::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-      width: 310px;
-      height: 310px;
-    }
-
-    .featured-visual::after {
-      width: 430px;
-      height: 430px;
-    }
-
-    .audit-preview {
-      z-index: 1;
-      width: min(100%, 340px);
-      padding: 25px;
-      background: #FFFFFF;
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.2);
-    }
-
-    .preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .preview-header strong {
-      font-family: var(--serif);
-      color: var(--green);
-      font-size: 16px;
-    }
-
-    .preview-header span {
-      color: var(--muted);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    .preview-title {
-      margin: 20px 0 15px;
-      font-family: var(--serif);
-      font-size: 22px;
-    }
-
-    .preview-line {
-      height: 8px;
-      background: #EFF2ED;
-      border-radius: 5px;
-      margin-top: 10px;
-    }
-
-    .preview-line.short {
-      width: 65%;
-    }
-
-    .preview-question {
+    .checklist-ill-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 21px;
-      padding: 12px;
-      background: #F7F8F5;
-      border-radius: 9px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #4B5B52;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EDF2EF;
     }
 
-    .preview-status {
-      padding: 5px 8px;
-      border-radius: 5px;
+    .checklist-ill-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .checklist-ill-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D3DFD9;
+    }
+
+    .checklist-ill-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--green);
+      background: var(--green-light);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .checklist-ill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FAFBF9;
+      border: 1px solid #E9EFEA;
+    }
+
+    .checklist-ill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .checklist-ill-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
       background: var(--green-light);
       color: var(--green);
-      font-size: 9px;
+    }
+
+    .checklist-ill-check.pending {
+      background: #FFF6E6;
+      color: var(--amber);
+    }
+
+    .checklist-ill-lines {
+      min-width: 0;
+    }
+
+    .checklist-ill-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .checklist-ill-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .checklist-ill-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #485A52;
+      background: #F1F5F2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .visual-meta {
+      padding: 14px 8px 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .visual-meta span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--amber);
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .domains-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .domain-card {
-      min-height: 220px;
-      padding: 24px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: .25s;
-    }
-
-    .domain-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .domain-number {
+    .visual-meta p {
       font-family: var(--serif);
-      font-size: 14px;
-      color: var(--amber);
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--ink);
     }
 
-    .domain-card h3 {
-      font-family: var(--serif);
-      font-size: 21px;
-      margin: 14px 0 9px;
-    }
-
-    .domain-card p {
-      font-size: 11px;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    .future-status {
-      align-self: flex-start;
-      margin-top: 19px;
-      padding: 6px 9px;
-      background: #F4F3EF;
-      color: #66736B;
-      border-radius: 6px;
-      font-size: 9px;
-      font-weight: 700;
-    }
-
-    /* METHOD */
-
-    .method {
-      background: white;
+    /* EXEMPLE CONCRET ICPE 2925 */
+    .example-section {
+      background: #FFFFFF;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .method-grid {
+    .example-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .raw-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .box-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .box-tag.structured {
+      color: var(--green);
+    }
+
+    .raw-excerpt {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #3D4C45;
+    }
+
+    .raw-excerpt strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .raw-excerpt + .raw-excerpt {
+      margin-top: 10px;
+    }
+
+    .transform-note {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed #D7DDD9;
+    }
+
+    .checklist-box {
+      background: #FFFFFF;
+      border: 1px solid #D7E3DC;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .point-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .point-btn {
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .point-btn.active {
+      background: var(--green-light);
+      color: var(--green);
+      border-color: #B7D2C3;
+    }
+
+    .check-question-card {
+      background: #F8FAF9;
+      border: 1px solid #E4ECE7;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .check-code {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .check-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-top: 5px;
+    }
+
+    .check-meta {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .status-choice {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #3E4E46;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: .15s ease;
+    }
+
+    .status-choice:hover {
+      border-color: #B5C9BE;
+    }
+
+    .status-choice.selected {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .obs-input {
+      width: 100%;
+      margin-top: 12px;
+      border: 1px solid #D7E1DC;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .obs-input:focus {
+      border-color: var(--green);
+    }
+
+    .checklist-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #EDF2EF;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .checklist-bottom strong {
+      color: var(--green);
+    }
+
+    /* OBJECTIFS ISO & ÉVOLUTION */
+    .iso-section {
+      background: var(--ivory);
+    }
+
+    .iso-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      gap: 18px;
     }
 
-    .method-item {
-      padding-top: 20px;
-      border-top: 2px solid #DCE7DF;
+    .iso-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 205px;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .method-item span {
+    .iso-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .iso-code {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 600;
       color: var(--amber);
-      font-family: var(--serif);
-      font-size: 18px;
     }
 
-    .method-item h3 {
+    .iso-card h3 {
       font-family: var(--serif);
-      font-size: 19px;
-      margin: 13px 0 9px;
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 10px 0 8px;
     }
 
-    .method-item p {
-      font-size: 11px;
+    .iso-card p {
+      font-size: 12.5px;
+      line-height: 1.75;
       color: var(--muted);
-      line-height: 1.9;
+    }
+
+    .iso-tag {
+      align-self: flex-start;
+      margin-top: 14px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
     }
 
     /* CONTACT */
-
     .contact {
-      background: var(--ivory);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
     }
 
     .contact-box {
       display: grid;
       grid-template-columns: 1.2fr .8fr;
       align-items: center;
-      gap: 50px;
-      padding: 43px;
-      background: white;
+      gap: 44px;
+      padding: 38px;
+      background: var(--ivory);
       border: 1px solid var(--border);
       border-radius: 22px;
       box-shadow: var(--shadow);
@@ -740,38 +777,39 @@
 
     .contact-box h2 {
       font-family: var(--serif);
-      font-size: clamp(29px, 4vw, 39px);
-      margin-top: 15px;
+      font-size: clamp(28px, 3.6vw, 38px);
+      line-height: 1.22;
+      margin-top: 14px;
     }
 
     .contact-box p {
-      margin-top: 13px;
+      margin-top: 12px;
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
+      font-size: 13.5px;
+      line-height: 1.85;
     }
 
     .contact-person {
-      margin-top: 25px;
-      padding-top: 20px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
     .contact-person strong {
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 18px;
     }
 
     .contact-person small {
       display: block;
       color: var(--muted);
-      font-size: 11px;
-      margin-top: 4px;
+      font-size: 11.5px;
+      margin-top: 3px;
     }
 
     .email-box {
-      padding: 24px;
-      background: var(--ivory);
+      padding: 22px;
+      background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 15px;
     }
@@ -786,7 +824,7 @@
 
     .email-address {
       display: block;
-      margin: 10px 0 20px;
+      margin: 8px 0 18px;
       font-size: 14px;
       font-weight: 700;
       overflow-wrap: anywhere;
@@ -795,15 +833,12 @@
     .email-box .btn {
       width: 100%;
       margin-top: 9px;
-      border: 0;
-      cursor: pointer;
     }
 
     /* FOOTER */
-
     footer {
-      padding: 25px 0;
-      background: white;
+      padding: 22px 0;
+      background: #FFFFFF;
       border-top: 1px solid var(--border);
     }
 
@@ -811,87 +846,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       color: var(--muted);
-      font-size: 10px;
-      line-height: 1.8;
+      font-size: 11px;
+      line-height: 1.7;
     }
 
     .footer-brand {
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
     }
 
-    /* ANIMATIONS */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(17px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* RESPONSIVE TABLET */
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        gap: 35px;
-      }
-
-      .hero h1 {
-        font-size: 43px;
-      }
-
-      .vision-grid {
-        gap: 40px;
-      }
-
-      .domains-grid {
+    /* RESPONSIVE */
+    @media (max-width: 1020px) {
+      .iso-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-
-      .method-grid {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 30px;
-      }
     }
 
-    /* RESPONSIVE MOBILE */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .example-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .visual-meta {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
 
     @media (max-width: 680px) {
-      html {
-        scroll-padding-top: 75px;
-      }
-
       .container {
-        width: calc(100% - 36px);
+        width: calc(100% - 32px);
       }
 
       .section {
-        padding: 66px 0;
-      }
-
-      .section-heading {
-        margin-bottom: 29px;
-      }
-
-      .header .nav {
-        min-height: 68px;
-      }
-
-      .brand-symbol {
-        width: 36px;
-        height: 36px;
-      }
-
-      .brand-name {
-        font-size: 18px;
+        padding: 62px 0;
       }
 
       .menu-btn {
@@ -902,13 +897,12 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 68px;
+        top: 74px;
         left: 0;
         right: 0;
-        padding: 17px 19px 21px;
+        padding: 14px 18px 20px;
         background: var(--ivory);
         border-bottom: 1px solid var(--border);
-        box-shadow: 0 12px 20px rgba(0,0,0,.05);
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -919,7 +913,7 @@
       }
 
       .nav-links a {
-        padding: 14px 8px;
+        padding: 13px 6px;
         border-bottom: 1px solid var(--border);
       }
 
@@ -929,164 +923,20 @@
         border: none;
       }
 
-      .hero {
-        padding: 66px 0 75px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 47px;
-      }
-
-      .hero-label {
-        font-size: 9px;
-        max-width: 100%;
-      }
-
-      .hero h1 {
-        font-size: clamp(37px, 10vw, 46px);
-      }
-
-      .hero-description {
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .btn {
-        width: 100%;
-        min-height: 49px;
-      }
-
-      .visual-frame {
-        min-height: 285px;
-      }
-
-      .visual-frame img {
-        height: 285px;
-      }
-
-      .visual-caption p {
-        font-size: 20px;
-      }
-
-      .floating-card {
-        left: 12px;
-        right: 12px;
-        bottom: -35px;
-        max-width: none;
-        padding: 13px 16px;
-      }
-
-      .floating-card p {
-        font-size: 15px;
-      }
-
-      .vision-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .vision h2 {
-        font-size: 32px;
-      }
-
-      .platform-top {
-        display: block;
-      }
-
-      .platform-note {
-        max-width: 100%;
-        margin-top: 15px;
-      }
-
-      .featured-card {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-content {
-        padding: 26px 23px 29px;
-      }
-
-      .featured-content h3 {
-        font-size: 29px;
-      }
-
-      .featured-visual {
-        min-height: 285px;
-        padding: 25px;
-      }
-
-      .audit-preview {
-        padding: 19px;
-      }
-
-      .domains-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
-      }
-
-      .domain-card {
-        min-height: 185px;
-        padding: 22px;
-      }
-
-      .method-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 25px 17px;
-      }
-
-      .method-item h3 {
-        font-size: 17px;
-      }
-
+      .raw-box,
+      .checklist-box,
       .contact-box {
-        grid-template-columns: 1fr;
-        padding: 27px 21px;
-        gap: 30px;
+        padding: 20px 18px;
       }
 
-      .email-box {
-        padding: 20px;
+      .status-grid,
+      .iso-grid {
+        grid-template-columns: 1fr;
       }
 
       .footer-inner {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .container {
-        width: calc(100% - 28px);
-      }
-
-      .hero h1 {
-        font-size: 35px;
-      }
-
-      .method-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
       }
     }
   </style>
@@ -1094,393 +944,264 @@
 
 <body>
 
-  <!-- NAVIGATION -->
+  <!-- 1. HEADER -->
   <header class="header">
     <div class="container nav">
-
-      <a href="#accueil" class="brand" aria-label="ILBA Conseil - Accueil">
+      <a href="#icpe2925" class="brand" aria-label="ILBA Conseil - Accueil">
         <span class="brand-symbol">IC</span>
-        <span class="brand-name">
-          ILBA <span>Conseil</span>
-        </span>
+        <span class="brand-name">ILBA <span>Conseil</span></span>
       </a>
 
-      <button class="menu-btn" id="menu-btn"
+      <button
+        type="button"
+        class="menu-btn"
+        id="menu-btn"
         aria-label="Ouvrir le menu"
         aria-expanded="false"
-        aria-controls="nav-links">
+        aria-controls="nav-links"
+      >
         ☰
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#vision">Notre vision</a>
-        <a href="#plateforme">La plateforme</a>
-        <a href="#methode">Notre démarche</a>
+        <a href="#icpe2925">ICPE 2925</a>
+        <a href="#exemple">Exemple concret</a>
+        <a href="#iso">Objectifs ISO</a>
         <a href="#contact" class="nav-contact">Contact</a>
       </nav>
-
     </div>
   </header>
 
   <main>
 
-    <!-- HERO -->
-    <section class="hero" id="accueil">
+    <!-- 2. HERO / PREMIER ÉCRAN AXÉ ICPE 2925 -->
+    <section class="hero" id="icpe2925">
       <div class="container hero-grid">
-
-        <div class="hero-content">
-
+        <div>
           <div class="hero-label">
             <span class="status-dot"></span>
-            CONFORMITÉ · STRUCTURATION · AMÉLIORATION
+            ILBA Conseil · Digitalisation réglementaire &amp; normative
           </div>
 
           <h1>
-            Transformer les exigences en
-            <em>solutions concrètes.</em>
+            Digitaliser la conformité en
+            <em>contrôles clairs.</em>
           </h1>
 
           <p class="hero-description">
-            ILBA Conseil développe une approche digitale pour rendre
-            les exigences réglementaires et normatives plus lisibles,
-            faciliter leur évaluation et structurer les démarches
-            de conformité et d'amélioration continue.
+            Un outil simple pour transformer des exigences complexes en checklists vérifiables et suivies sur site.
           </p>
 
-          <div class="hero-actions">
-            <a href="#plateforme" class="btn btn-primary">
-              Explorer la plateforme <span>→</span>
-            </a>
-
-            <a href="#vision" class="btn btn-secondary">
-              Découvrir ILBA Conseil
-            </a>
+          <div class="icpe-spotlight">
+            <div class="icpe-spotlight-top">
+              <span class="icpe-spotlight-title">Prototype : ICPE 2925</span>
+              <span class="icpe-pill">Exemple concret</span>
+            </div>
+            <p>
+              Ateliers de charge d'accumulateurs : sécurité électrique, interdiction des feux et ventilation structurés en points de contrôle.
+            </p>
           </div>
 
+          <div class="hero-actions">
+            <a href="#exemple" class="btn btn-primary">
+              Tester l'exemple ICPE 2925 <span>→</span>
+            </a>
+            <a href="./audit/" class="btn btn-secondary">
+              Ouvrir la checklist complète
+            </a>
+          </div>
         </div>
 
         <div class="hero-visual">
-
           <div class="visual-frame">
-            <img
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85"
-              alt="Environnement industriel et installations techniques"
-              loading="eager">
+            <div class="checklist-illustration" aria-label="Illustration d'une checklist digitale de conformité ICPE 2925">
+              <div class="checklist-ill-top">
+                <div class="checklist-ill-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="checklist-ill-badge">Checklist digitale · ICPE 2925</span>
+              </div>
 
-            <div class="visual-overlay"></div>
+              <div class="checklist-ill-row">
+                <div class="checklist-ill-left">
+                  <span class="checklist-ill-check">✓</span>
+                  <div class="checklist-ill-lines">
+                    <div class="checklist-ill-title">4.4 · Installations électriques</div>
+                    <div class="checklist-ill-sub">Conformité &amp; vérification périodique</div>
+                  </div>
+                </div>
+                <span class="checklist-ill-tag">Conforme</span>
+              </div>
 
-            <div class="visual-caption">
-              <span>Une approche structurée</span>
-              <p>Du référentiel à l'action sur le terrain.</p>
+              <div class="checklist-ill-row">
+                <div class="checklist-ill-left">
+                  <span class="checklist-ill-check">✓</span>
+                  <div class="checklist-ill-lines">
+                    <div class="checklist-ill-title">4.5 &amp; 4.6 · Feux &amp; permis</div>
+                    <div class="checklist-ill-sub">Affichage et contrôle des travaux</div>
+                  </div>
+                </div>
+                <span class="checklist-ill-tag">Traçable</span>
+              </div>
+
+              <div class="checklist-ill-row">
+                <div class="checklist-ill-left">
+                  <span class="checklist-ill-check pending">⌕</span>
+                  <div class="checklist-ill-lines">
+                    <div class="checklist-ill-title">Ventilation de l'atelier</div>
+                    <div class="checklist-ill-sub">Débit d'air et observation terrain</div>
+                  </div>
+                </div>
+                <span class="checklist-ill-tag">À vérifier</span>
+              </div>
             </div>
           </div>
-
-          <div class="floating-card">
-            <small>Notre approche</small>
-            <p>Comprendre. Évaluer. Agir. Améliorer.</p>
+          <div class="visual-meta">
+            <span>Prototype ICPE 2925</span>
+            <p>Du texte brut à la checklist terrain.</p>
           </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- VISION -->
-    <section class="section vision" id="vision">
-      <div class="container vision-grid">
-
-        <div>
-          <span class="eyebrow">01 — Notre vision</span>
-
-          <h2>
-            Relier les exigences à la réalité opérationnelle.
-          </h2>
-        </div>
-
-        <div class="vision-content">
-
-          <p>
-            <strong>ILBA Conseil</strong> est une démarche portée
-            par Ilham BAMALK, avec une ambition : faciliter
-            l'appropriation des exigences réglementaires et normatives
-            et leur traduction en outils utilisables.
-          </p>
-
-          <p>
-            La démarche repose sur l'analyse des textes,
-            la structuration des exigences, la définition de points
-            de contrôle et l'organisation des résultats.
-            L'objectif est de dépasser la simple lecture documentaire
-            pour construire des supports d'évaluation clairs,
-            cohérents et orientés vers l'action.
-          </p>
-
-          <div class="vision-note">
-            Une même logique guide les différents domaines :
-            comprendre l'exigence, vérifier son application,
-            identifier les écarts et structurer les actions
-            d'amélioration.
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- PLATEFORME -->
-    <section class="section platform" id="plateforme">
+    <!-- 3. EXEMPLE CONCRET ICPE 2925 -->
+    <section class="section example-section" id="exemple">
       <div class="container">
-
-        <div class="platform-top">
-          <div class="section-heading">
-            <span class="eyebrow">02 — Explorer la plateforme</span>
-
-            <h2>
-              Des outils structurés autour de vos enjeux de conformité.
-            </h2>
-
-            <p>
-              Un environnement digital évolutif, conçu pour organiser
-              progressivement les référentiels réglementaires,
-              normatifs et les outils d'évaluation associés.
-            </p>
-          </div>
-
-          <p class="platform-note">
-            Le développement est progressif.
-            Le premier prototype fonctionnel est consacré à l'ICPE 2925.
-          </p>
-        </div>
-
-        <!-- PREMIER PROTOTYPE -->
-        <article class="featured-card reveal">
-
-          <div class="featured-content">
-
-            <span class="available-label">
-              Premier prototype développé
-            </span>
-
-            <h3>Audit ICPE 2925</h3>
-
-            <p>
-              Un espace d'audit opérationnel dédié aux ateliers de charge
-              d'accumulateurs relevant de la rubrique ICPE 2925.
-              Les prescriptions sont structurées en questions
-              d'audit, critères de vérification, éléments de preuve
-              et pistes d'actions correctives.
-            </p>
-
-            <div class="featured-meta">
-              <span class="tag">ICPE 2925</span>
-              <span class="tag">Audit réglementaire</span>
-              <span class="tag">Évaluation des écarts</span>
-            </div>
-
-            <a href="./audit/" class="btn btn-primary">
-              Consulter l'audit ICPE 2925 <span>→</span>
-            </a>
-
-          </div>
-
-          <div class="featured-visual">
-
-            <div class="audit-preview">
-
-              <div class="preview-header">
-                <strong>ILBA Audit</strong>
-                <span>ESPACE RÉGLEMENTAIRE</span>
-              </div>
-
-              <div class="preview-title">
-                Audit ICPE 2925
-              </div>
-
-              <div class="preview-line"></div>
-              <div class="preview-line short"></div>
-
-              <div class="preview-question">
-                <span>Exigences et points de contrôle</span>
-                <span class="preview-status">Évaluation</span>
-              </div>
-
-              <div class="preview-line"></div>
-              <div class="preview-line short"></div>
-
-              <div class="preview-question">
-                <span>Écarts et actions correctives</span>
-                <span class="preview-status">Suivi</span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </article>
-
-        <!-- AUTRES DOMAINES -->
-        <div class="domains-grid reveal">
-
-          <article class="domain-card">
-            <div>
-              <span class="domain-number">01 / RÉGLEMENTATION</span>
-              <h3>Autres référentiels ICPE</h3>
-              <p>
-                Déclinaison progressive d'autres rubriques ICPE
-                en espaces de contrôle adaptés aux prescriptions
-                applicables.
-              </p>
-            </div>
-            <span class="future-status">Développement évolutif</span>
-          </article>
-
-          <article class="domain-card">
-            <div>
-              <span class="domain-number">02 / QUALITÉ</span>
-              <h3>Management de la qualité</h3>
-              <p>
-                Structuration des exigences ISO 9001,
-                évaluation des processus, traitement des écarts
-                et amélioration continue.
-              </p>
-            </div>
-            <span class="future-status">Axe de développement</span>
-          </article>
-
-          <article class="domain-card">
-            <div>
-              <span class="domain-number">03 / ENVIRONNEMENT</span>
-              <h3>Management environnemental</h3>
-              <p>
-                Appropriation des exigences ISO 14001,
-                structuration des contrôles et suivi
-                de la conformité environnementale.
-              </p>
-            </div>
-            <span class="future-status">Axe de développement</span>
-          </article>
-
-          <article class="domain-card">
-            <div>
-              <span class="domain-number">04 / SANTÉ-SÉCURITÉ</span>
-              <h3>Prévention des risques</h3>
-              <p>
-                Développement d'outils en lien avec ISO 45001,
-                l'évaluation des risques et la prévention
-                en milieu professionnel.
-              </p>
-            </div>
-            <span class="future-status">Axe de développement</span>
-          </article>
-
-          <article class="domain-card">
-            <div>
-              <span class="domain-number">05 / OUTILS DIGITAUX</span>
-              <h3>Calculs et automatisation</h3>
-              <p>
-                Outils de calcul, structuration des données,
-                tableaux de suivi et supports d'aide
-                à l'évaluation.
-              </p>
-            </div>
-            <span class="future-status">Développement évolutif</span>
-          </article>
-
-          <article class="domain-card">
-            <div>
-              <span class="domain-number">06 / AMÉLIORATION</span>
-              <h3>Plans d'actions et suivi</h3>
-              <p>
-                Organisation des non-conformités,
-                actions correctives, responsabilités
-                et suivi de l'amélioration.
-              </p>
-            </div>
-            <span class="future-status">Évolution de la plateforme</span>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- METHODE -->
-    <section class="section method" id="methode">
-      <div class="container">
-
         <div class="section-heading">
-          <span class="eyebrow">03 — Notre démarche</span>
-
-          <h2>
-            Une méthode claire, de l'exigence à l'amélioration.
-          </h2>
-
+          <span class="eyebrow">02 — Exemple concret ICPE 2925</span>
+          <h2>Texte brut vers point de contrôle.</h2>
           <p>
-            Chaque outil s'inscrit dans une logique de structuration
-            progressive et de traduction opérationnelle
-            des référentiels.
+            Cliquez sur un onglet et un statut pour voir le fonctionnement sur ICPE 2925.
           </p>
         </div>
 
-        <div class="method-grid reveal">
+        <div class="example-grid">
+          <div class="raw-box">
+            <div>
+              <div class="box-tag">Extrait réglementaire brut</div>
+              <div class="raw-excerpt">
+                <strong>4.4 · Matériel électrique</strong>
+                Installations réduites au strict nécessaire et adaptées aux zones à risque.
+              </div>
+              <div class="raw-excerpt">
+                <strong>4.5 &amp; 4.6 · Feux &amp; permis</strong>
+                Interdiction des feux affichée ; travaux à risque encadrés par permis.
+              </div>
+            </div>
 
-          <article class="method-item">
-            <span>01</span>
-            <h3>Analyser</h3>
-            <p>
-              Comprendre les textes, les exigences et
-              les conditions d'applicabilité.
-            </p>
-          </article>
+            <div class="transform-note">
+              <strong>Apport ILBA Conseil :</strong> une exigence par contrôle, avec statut et observation.
+            </div>
+          </div>
 
-          <article class="method-item">
-            <span>02</span>
-            <h3>Structurer</h3>
-            <p>
-              Découper les obligations en points de contrôle
-              clairs, vérifiables et hiérarchisés.
-            </p>
-          </article>
+          <div class="checklist-box">
+            <div>
+              <div class="box-tag structured">Checklist structurée · Aperçu interactif</div>
 
-          <article class="method-item">
-            <span>03</span>
-            <h3>Évaluer</h3>
-            <p>
-              Qualifier la conformité sur site, objectiver
-              les preuves et repérer les écarts.
-            </p>
-          </article>
+              <div class="point-switcher" role="tablist" aria-label="Choisir une question d'exemple ICPE 2925">
+                <button type="button" class="point-btn active" data-q="0">Q1 · Matériel électrique</button>
+                <button type="button" class="point-btn" data-q="1">Q2 · Interdiction feux &amp; permis</button>
+                <button type="button" class="point-btn" data-q="2">Q3 · Ventilation atelier</button>
+              </div>
 
-          <article class="method-item">
-            <span>04</span>
-            <h3>Améliorer</h3>
-            <p>
-              Piloter les actions correctives et inscrire
-              la démarche dans la durée.
-            </p>
-          </article>
+              <div class="check-question-card">
+                <div class="check-code" id="exCode">ICPE 2925 · Point 4.4</div>
+                <div class="check-title" id="exTitle">
+                  Les installations électriques de l'atelier sont-elles limitées au strict nécessaire et adaptées aux risques ?
+                </div>
+                <div class="check-meta" id="exMeta">
+                  À vérifier : conformité du matériel en zone à risque, protection des canalisations et habilitations/vérifications à jour.
+                </div>
 
+                <div class="status-grid" id="exStatusGrid">
+                  <button type="button" class="status-choice" data-status="Conforme">✓ Conforme</button>
+                  <button type="button" class="status-choice" data-status="Non conforme">✕ Non conforme</button>
+                  <button type="button" class="status-choice" data-status="À vérifier">⌕ À vérifier</button>
+                  <button type="button" class="status-choice" data-status="Non applicable">— Non applicable</button>
+                </div>
+
+                <input
+                  type="text"
+                  class="obs-input"
+                  id="exObs"
+                  placeholder="Ajouter une observation ou preuve constatée sur site..."
+                />
+              </div>
+            </div>
+
+            <div class="checklist-bottom">
+              <span>Statut sélectionné : <strong id="exSelectedStatus">Non renseigné</strong></span>
+              <a href="./audit/" class="btn btn-primary">
+                Accéder à l'audit ICPE 2925 complet <span>→</span>
+              </a>
+            </div>
+          </div>
         </div>
-
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- 4. OBJECTIFS ISO & ÉVOLUTION -->
+    <section class="section iso-section" id="iso">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">03 — Objectifs ISO &amp; Évolution</span>
+          <h2>Étendre la démarche à l'ISO et d'autres ICPE.</h2>
+          <p>
+            La même logique appliquée aux référentiels de management et aux futures rubriques.
+          </p>
+        </div>
+
+        <div class="iso-grid">
+          <article class="iso-card">
+            <div>
+              <div class="iso-code">ISO 9001</div>
+              <h3>Qualité</h3>
+              <p>Clarifier les exigences, maîtriser les processus et suivre les écarts.</p>
+            </div>
+            <span class="iso-tag">Objectif Qualité</span>
+          </article>
+
+          <article class="iso-card">
+            <div>
+              <div class="iso-code">ISO 14001</div>
+              <h3>Environnement</h3>
+              <p>Structurer le suivi environnemental et la prévention des pollutions.</p>
+            </div>
+            <span class="iso-tag">Objectif Environnement</span>
+          </article>
+
+          <article class="iso-card">
+            <div>
+              <div class="iso-code">ISO 45001</div>
+              <h3>Santé &amp; Sécurité</h3>
+              <p>Renforcer la prévention des risques et la sécurité sur site.</p>
+            </div>
+            <span class="iso-tag">Objectif Sécurité</span>
+          </article>
+
+          <article class="iso-card">
+            <div>
+              <div class="iso-code">RUBRIQUES ICPE</div>
+              <h3>Extension progressive</h3>
+              <p>Ajouter d'autres ICPE après le prototype 2925 et des outils de calcul.</p>
+            </div>
+            <span class="iso-tag">Évolution prévue</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
     <section class="section contact" id="contact">
       <div class="container">
-
-        <div class="contact-box reveal">
-
+        <div class="contact-box">
           <div>
             <span class="eyebrow">04 — Contact</span>
-
-            <h2>
-              Échanger autour d'un projet ou d'une opportunité.
-            </h2>
-
+            <h2>Contacter ILBA Conseil.</h2>
             <p>
-              Pour toute prise de contact, échange professionnel
-              ou question liée à la démarche ILBA Conseil et à
-              l'évolution de la plateforme.
+              Échange professionnel, projet ou évolution de la plateforme.
             </p>
 
             <div class="contact-person">
@@ -1493,7 +1214,10 @@
             <small>Adresse e-mail</small>
             <span class="email-address" id="email-text">bamalk.ilham@gmail.com</span>
 
-            <a href="mailto:bamalk.ilham@gmail.com?subject=Contact%20-%20ILBA%20Conseil" class="btn btn-primary">
+            <a
+              href="mailto:bamalk.ilham@gmail.com?subject=Contact%20-%20ILBA%20Conseil"
+              class="btn btn-primary"
+            >
               Envoyer un e-mail <span>→</span>
             </a>
 
@@ -1501,22 +1225,19 @@
               Copier l'adresse e-mail
             </button>
           </div>
-
         </div>
-
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
       <div>
-        <span class="footer-brand">ILBA Conseil</span> · Conformité réglementaire &amp; management
+        <span class="footer-brand">ILBA Conseil</span> · Conformité ICPE &amp; Management ISO
       </div>
       <div>
-        Porté par Ilham BAMALK — Plateforme en développement progressif
+        Ilham BAMALK — Plateforme en évolution progressive
       </div>
     </div>
   </footer>
@@ -1525,9 +1246,9 @@
     (() => {
       "use strict";
 
+      // Menu mobile
       const menuBtn = document.getElementById("menu-btn");
       const navLinks = document.getElementById("nav-links");
-
       if (menuBtn && navLinks) {
         menuBtn.addEventListener("click", () => {
           const isOpen = navLinks.classList.toggle("open");
@@ -1535,7 +1256,7 @@
           menuBtn.textContent = isOpen ? "✕" : "☰";
         });
 
-        navLinks.querySelectorAll("a").forEach(link => {
+        navLinks.querySelectorAll("a").forEach((link) => {
           link.addEventListener("click", () => {
             navLinks.classList.remove("open");
             menuBtn.setAttribute("aria-expanded", "false");
@@ -1544,25 +1265,82 @@
         });
       }
 
-      const revealEls = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window && revealEls.length) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
+      // Exemple interactif ICPE 2925
+      const exampleItems = [
+        {
+          code: "ICPE 2925 · Point 4.4",
+          title: "Les installations électriques de l'atelier sont-elles limitées au strict nécessaire et adaptées aux risques ?",
+          meta: "À vérifier : matériel adapté aux zones à risque, protection des canalisations et contrôles périodiques."
+        },
+        {
+          code: "ICPE 2925 · Points 4.5 & 4.6",
+          title: "L'interdiction des feux est-elle affichée et les travaux à risque encadrés par permis ?",
+          meta: "À vérifier : affichage visible, permis de feu / travail visé et vérification avant remise en service."
+        },
+        {
+          code: "ICPE 2925 · Ventilation",
+          title: "La ventilation de l'atelier de charge assure-t-elle l'évacuation efficace des gaz et vapeurs ?",
+          meta: "À vérifier : débit d'air, fonctionnement de la ventilation et absence de zone confinée à risque."
+        }
+      ];
 
-        revealEls.forEach(el => observer.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add("visible"));
+      const stateByQuestion = exampleItems.map(() => ({ status: "", obs: "" }));
+      let activeQ = 0;
+
+      const pointBtns = document.querySelectorAll(".point-btn");
+      const statusBtns = document.querySelectorAll(".status-choice");
+      const exCode = document.getElementById("exCode");
+      const exTitle = document.getElementById("exTitle");
+      const exMeta = document.getElementById("exMeta");
+      const exObs = document.getElementById("exObs");
+      const exSelectedStatus = document.getElementById("exSelectedStatus");
+
+      function renderExample() {
+        const item = exampleItems[activeQ];
+        const st = stateByQuestion[activeQ];
+
+        exCode.textContent = item.code;
+        exTitle.textContent = item.title;
+        exMeta.textContent = item.meta;
+        exObs.value = st.obs;
+        exSelectedStatus.textContent = st.status || "Non renseigné";
+
+        pointBtns.forEach((btn, idx) => {
+          btn.classList.toggle("active", idx === activeQ);
+        });
+
+        statusBtns.forEach((btn) => {
+          btn.classList.toggle("selected", btn.getAttribute("data-status") === st.status);
+        });
       }
 
+      pointBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeQ = Number(btn.getAttribute("data-q")) || 0;
+          renderExample();
+        });
+      });
+
+      statusBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.getAttribute("data-status");
+          stateByQuestion[activeQ].status =
+            stateByQuestion[activeQ].status === picked ? "" : picked;
+          renderExample();
+        });
+      });
+
+      if (exObs) {
+        exObs.addEventListener("input", (e) => {
+          stateByQuestion[activeQ].obs = e.target.value;
+        });
+      }
+
+      renderExample();
+
+      // Copie de l'adresse e-mail
       const copyBtn = document.getElementById("copy-email-btn");
       const emailEl = document.getElementById("email-text");
-
       if (copyBtn && emailEl) {
         copyBtn.addEventListener("click", async () => {
           const address = emailEl.textContent.trim();
@@ -1570,17 +1348,17 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
               await navigator.clipboard.writeText(address);
             } else {
-              const input = document.createElement("input");
-              input.value = address;
-              document.body.appendChild(input);
-              input.select();
+              const tempInput = document.createElement("input");
+              tempInput.value = address;
+              document.body.appendChild(tempInput);
+              tempInput.select();
               document.execCommand("copy");
-              document.body.removeChild(input);
+              document.body.removeChild(tempInput);
             }
-            const previousLabel = copyBtn.textContent;
+            const prev = copyBtn.textContent;
             copyBtn.textContent = "Adresse copiée ✓";
             setTimeout(() => {
-              copyBtn.textContent = previousLabel;
+              copyBtn.textContent = prev;
             }, 2200);
           } catch (_) {
             copyBtn.textContent = address;
@@ -1589,6 +1367,5 @@
       }
     })();
   </script>
-
 </body>
 </html>
