@@ -4,168 +4,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c32">
-  <title>ILBA Conseil | Audit réglementaire</title>
+  <meta name="theme-color" content="#065F46">
+
+  <title>ILBA Conseil | Espace Audit</title>
+  <meta name="description" content="Plateforme ILBA Conseil de structuration et d'évaluation de la conformité réglementaire ICPE.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Fraunces', 'serif']
+          },
+          colors: {
+            ivory: {50:'#FAF9F6',100:'#F4F1EA'},
+            emeraldDeep: {
+              50:'#ECFDF5',100:'#D1FAE5',
+              600:'#059669',700:'#047857',800:'#065F46'
+            },
+            ink: {
+              900:'#14211D',700:'#2E403A',500:'#5A6D66'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
-      margin: 0;
+      background: #FAF9F6;
+      color: #14211D;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #f7f8f5;
-      color: #172d26;
+      -webkit-font-smoothing: antialiased;
     }
+
     .serif { font-family: 'Fraunces', serif; }
-    .hero {
-      background: linear-gradient(120deg,#123c32,#1d5143);
-      position: relative;
-      overflow: hidden;
+
+    .glass-nav {
+      background: rgba(250,249,246,.94);
+      backdrop-filter: blur(12px);
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 430px;
-      height: 430px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-      right: -100px;
-      top: -190px;
-      box-shadow: 0 0 0 45px rgba(255,255,255,.025),
-                  0 0 0 90px rgba(255,255,255,.02);
+
+    .module-card {
+      transition: border-color .2s, box-shadow .2s, transform .2s;
     }
-    .primary {
-      background: #c99b56;
-      color: #172d26;
-      transition: .2s;
+
+    .module-card:hover {
+      border-color: #047857;
+      box-shadow: 0 12px 30px rgba(20,33,29,.06);
+      transform: translateY(-2px);
     }
-    .primary:hover { background: #e0b875; transform: translateY(-2px); }
-    .panel {
-      background: white;
-      border: 1px solid #e8ebe5;
-      box-shadow: 0 12px 35px rgba(24,52,40,.045);
+
+    .main-link {
+      transition: background .2s;
+    }
+
+    .main-link:hover { background: #065F46; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #D97706;
+      outline-offset: 3px;
     }
   </style>
 </head>
+
 <body>
 
-<header class="bg-white border-b border-stone-200">
-  <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-xl bg-[#123c32] text-[#e2bd7e] flex items-center justify-center serif font-bold text-lg">IC</div>
-      <div>
-        <div class="serif font-semibold text-xl">ILBA Conseil</div>
-        <div class="text-[10px] tracking-[.2em] uppercase text-stone-500">Audit & conformité</div>
-      </div>
-    </div>
-    <div class="hidden sm:block text-xs text-stone-500 font-medium">
-      PLATEFORME D'AUDIT RÉGLEMENTAIRE
-    </div>
-  </div>
-</header>
+  <!-- HEADER -->
+  <header class="glass-nav border-b border-stone-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-6 h-[76px] flex items-center justify-between">
 
-<main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <a href="../" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-emeraldDeep-700 text-ivory-50 serif font-semibold flex items-center justify-center">
+          IC
+        </span>
+        <span>
+          <span class="block serif font-semibold text-lg leading-tight">ILBA Conseil</span>
+          <span class="block text-[9px] uppercase tracking-[.2em] text-ink-500 mt-1">
+            Audit & conformité
+          </span>
+        </span>
+      </a>
 
-  <div class="flex items-center gap-2 text-xs text-stone-500 mb-8">
-    <span>ILBA Conseil</span>
-    <span>/</span>
-    <span class="text-[#17604b] font-semibold">Espace audit</span>
-  </div>
-
-  <section class="hero rounded-3xl p-8 sm:p-12 lg:p-16 text-white">
-    <div class="relative z-10 max-w-2xl">
-      <div class="inline-flex items-center gap-2 border border-white/20 bg-white/10 rounded-full px-4 py-2 text-xs text-white/90 mb-7">
-        <span class="w-2 h-2 rounded-full bg-[#d9b477]"></span>
-        OUTIL D'ÉVALUATION RÉGLEMENTAIRE
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:block text-xs text-ink-500">
+          Espace de travail
+        </span>
+        <a href="../" class="text-xs font-semibold text-emeraldDeep-700 hover:text-emeraldDeep-800">
+          Site principal ↗
+        </a>
       </div>
 
-      <p class="text-xs tracking-[.22em] text-[#e1c18b] font-bold uppercase mb-4">
-        Conformité · Prévention · Maîtrise
-      </p>
+    </div>
+  </header>
 
-      <h1 class="serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
-        L'audit réglementaire,<br>
-        <span class="italic text-[#e1c18b]">structuré autrement.</span>
+  <main class="max-w-6xl mx-auto px-6 py-12 md:py-16">
+
+    <!-- INTRODUCTION -->
+    <section class="mb-12">
+      <div class="text-xs font-bold uppercase tracking-[.18em] text-emeraldDeep-700 mb-4">
+        ILBA CONSEIL · PLATEFORME DIGITALE
+      </div>
+
+      <h1 class="serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink-900 leading-tight">
+        Espace audit réglementaire
       </h1>
 
-      <p class="text-white/75 text-sm sm:text-base leading-7 max-w-xl mb-9">
-        Évaluez vos installations, identifiez les écarts réglementaires
-        et structurez vos actions correctives grâce à une démarche
-        d'audit claire et méthodique.
+      <p class="text-sm sm:text-base text-ink-500 leading-7 max-w-2xl mt-4">
+        Un environnement structuré pour évaluer les exigences réglementaires,
+        identifier les écarts et organiser les actions correctives.
+      </p>
+    </section>
+
+    <!-- MODULES -->
+    <section>
+
+      <div class="flex items-center justify-between border-b border-stone-200 pb-4 mb-6">
+        <h2 class="serif text-xl sm:text-2xl font-semibold text-ink-900">
+          Référentiels disponibles
+        </h2>
+        <span class="text-xs text-ink-500">01 module</span>
+      </div>
+
+      <article class="module-card bg-white border border-stone-200 rounded-2xl p-6 sm:p-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 shrink-0 rounded-xl bg-emeraldDeep-50 text-emeraldDeep-700 flex items-center justify-center serif font-semibold text-lg">
+              25
+            </div>
+
+            <div>
+              <p class="text-[10px] font-bold tracking-[.18em] uppercase text-emeraldDeep-700 mb-2">
+                INSTALLATIONS CLASSÉES · ICPE
+              </p>
+
+              <h3 class="serif text-2xl font-semibold text-ink-900">
+                Rubrique 2925
+              </h3>
+
+              <p class="text-sm text-ink-500 mt-2 leading-6">
+                Ateliers de charge d'accumulateurs
+              </p>
+            </div>
+          </div>
+
+          <span class="self-start text-[10px] uppercase tracking-wider font-semibold text-emeraldDeep-700 bg-emeraldDeep-50 border border-emeraldDeep-100 rounded-full px-3 py-2">
+            Module en développement
+          </span>
+
+        </div>
+
+        <div class="border-t border-stone-100 mt-7 pt-6">
+
+          <p class="text-sm text-ink-700 leading-6 max-w-3xl">
+            Un parcours d'audit destiné à structurer l'évaluation des prescriptions
+            réglementaires en fonction des caractéristiques de l'installation.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-7">
+
+            <div>
+              <p class="text-xs font-semibold text-ink-900">01 · Configuration</p>
+              <p class="text-xs text-ink-500 mt-1">Identification de l'installation</p>
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold text-ink-900">02 · Évaluation</p>
+              <p class="text-xs text-ink-500 mt-1">Questionnaire réglementaire</p>
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold text-ink-900">03 · Résultats</p>
+              <p class="text-xs text-ink-500 mt-1">Écarts et plan d'actions</p>
+            </div>
+
+          </div>
+
+          <div class="mt-7 pt-6 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+            <p class="text-xs text-ink-500">
+              Référentiel réglementaire · ICPE 2925
+            </p>
+
+            <button
+              type="button"
+              onclick="document.getElementById('configuration').scrollIntoView({behavior:'smooth'})"
+              class="main-link bg-emeraldDeep-700 text-white rounded-xl px-6 py-3 text-xs font-semibold">
+              Accéder au module
+              <span class="ml-2">→</span>
+            </button>
+
+          </div>
+
+        </div>
+      </article>
+
+    </section>
+
+    <!-- FUTURE WORKSPACE -->
+    <section id="configuration" class="mt-12 bg-white border border-stone-200 rounded-2xl p-6 sm:p-8">
+
+      <p class="text-[10px] font-bold uppercase tracking-[.18em] text-emeraldDeep-700 mb-3">
+        MODULE ICPE 2925
       </p>
 
-      <a href="#modules" class="primary inline-flex items-center gap-3 px-7 py-4 rounded-xl font-bold text-sm">
-        Accéder aux audits
-        <span class="text-lg">→</span>
-      </a>
-    </div>
-  </section>
+      <h2 class="serif text-2xl font-semibold text-ink-900">
+        Préparation de l'audit
+      </h2>
 
-  <section class="mt-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-      <div>
-        <p class="text-xs tracking-[.18em] uppercase text-[#a47b3d] font-bold mb-2">Votre espace de travail</p>
-        <h2 class="serif text-3xl font-semibold">Modules d'audit</h2>
+      <p class="text-sm text-ink-500 leading-6 mt-3 max-w-2xl">
+        Le parcours de configuration permettra de caractériser l'installation
+        avant de déterminer les prescriptions applicables et de lancer
+        l'évaluation réglementaire.
+      </p>
+
+      <div class="mt-6 rounded-xl bg-ivory-50 border border-stone-100 p-5">
+        <p class="text-sm font-semibold text-ink-900">
+          Espace de configuration
+        </p>
+        <p class="text-xs text-ink-500 mt-2">
+          Cette fonctionnalité sera développée dans la prochaine étape.
+        </p>
       </div>
-      <p class="text-sm text-stone-500">Sélectionnez un référentiel pour commencer.</p>
-    </div>
 
-    <div id="modules" class="grid md:grid-cols-2 gap-6">
+    </section>
 
-      <article class="panel rounded-2xl p-7 sm:p-8">
-        <div class="flex justify-between items-start mb-7">
-          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-xl">⌁</div>
-          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full">Disponible</span>
-        </div>
+    <!-- FOOTER -->
+    <footer class="mt-16 border-t border-stone-200 pt-6 flex flex-col sm:flex-row justify-between gap-3">
+      <span class="text-xs text-ink-500">
+        © 2026 ILBA Conseil
+      </span>
+      <span class="text-xs text-ink-500">
+        Qualité · Conformité réglementaire · Structuration digitale
+      </span>
+    </footer>
 
-        <p class="text-xs font-bold tracking-widest text-stone-400 mb-2">RÉGLEMENTATION ICPE</p>
-        <h3 class="serif text-2xl font-semibold mb-3">Rubrique 2925</h3>
-        <p class="text-sm text-stone-600 leading-6 mb-6">
-          Ateliers de charge d'accumulateurs. Évaluation des prescriptions
-          applicables selon les caractéristiques de l'installation.
-        </p>
+  </main>
 
-        <div class="border-t border-stone-100 pt-5 flex justify-between items-center text-xs text-stone-500 mb-6">
-          <span>43 points de contrôle prévus</span>
-          <span class="font-semibold text-[#17604b]">ICPE</span>
-        </div>
-
-        <button onclick="document.getElementById('configuration').scrollIntoView({behavior:'smooth'})"
-          class="w-full bg-[#123c32] hover:bg-[#1d5143] text-white rounded-xl py-4 text-sm font-semibold transition">
-          Configurer un audit <span class="ml-2">→</span>
-        </button>
-      </article>
-
-      <article class="rounded-2xl border border-dashed border-stone-300 bg-white/50 p-7 sm:p-8 flex flex-col justify-center items-center text-center min-h-72">
-        <div class="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center text-stone-400 text-2xl mb-5">+</div>
-        <h3 class="serif text-xl font-semibold text-stone-600 mb-2">Autres référentiels</h3>
-        <p class="text-sm text-stone-400 max-w-xs leading-6">
-          De nouveaux modules réglementaires et normatifs pourront être intégrés progressivement.
-        </p>
-        <span class="mt-5 text-xs tracking-wider uppercase text-stone-400 font-semibold">Évolution de la plateforme</span>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="configuration" class="mt-12 panel rounded-2xl p-7 sm:p-9">
-    <p class="text-xs font-bold tracking-widest text-[#a47b3d] uppercase mb-3">Prochaine étape</p>
-    <h2 class="serif text-2xl font-semibold mb-3">Configuration de l'audit</h2>
-    <p class="text-sm text-stone-600 leading-6">
-      Le paramétrage de l'installation permettra de déterminer les prescriptions
-      réglementaires applicables avant de commencer le questionnaire.
-    </p>
-    <div class="mt-6 p-5 rounded-xl bg-[#f7f8f5] border border-stone-100">
-      <p class="text-sm font-semibold">Module ICPE 2925</p>
-      <p class="text-xs text-stone-500 mt-1">Configuration et questionnaire à construire.</p>
-    </div>
-  </section>
-
-  <footer class="mt-14 border-t border-stone-200 pt-7 flex flex-col sm:flex-row justify-between gap-3 text-xs text-stone-400">
-    <span>© 2026 ILBA Conseil · Tous droits réservés</span>
-    <span>Plateforme d'audit réglementaire</span>
-  </footer>
-
-</main>
 </body>
 </html>
