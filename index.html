@@ -1,501 +1,1605 @@
-<!-- ... existing code ... -->
-  <head>
-    <title>ILBA Conseil | Ilham BAMALK — Qualité, Conformité ICPE & Structuration Digitale</title>
 
-    <meta name="description" content="ILBA Conseil, fondé par Ilham BAMALK : rendre les exigences réglementaires ICPE et normatives ISO lisibles, structurées et utiles (checklists, calculs Excel automatisés, solutions correctives).">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123D32">
 
-    <meta name="google-site-verification" content="PrCBo9OxjUpsQ4VJVR65QVNiuK3VjHi1G_CMPK4OuSo" />
+  <title>ILBA Conseil | Conformité réglementaire & management</title>
+
+  <meta name="description" content="ILBA Conseil : une démarche digitale pour structurer les exigences réglementaires ICPE et les référentiels ISO, évaluer la conformité et accompagner l'amélioration continue.">
+
+  <meta name="google-site-verification" content="PrCBo9OxjUpsQ4VJVR65QVNiuK3VjHi1G_CMPK4OuSo">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #123D32;
+      --green-dark: #0B2C24;
+      --green-light: #EAF3EE;
+      --ivory: #FAF9F6;
+      --white: #FFFFFF;
+      --amber: #C58A32;
+      --ink: #17251F;
+      --muted: #64736C;
+      --border: #E7E8E2;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', Arial, sans-serif;
+      --shadow: 0 16px 45px rgba(18, 61, 50, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .serif {
+      font-family: var(--serif);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 23px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    .section {
+      padding: 94px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.2;
+      font-weight: 600;
+      margin-top: 15px;
+      letter-spacing: -.025em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-top: 14px;
+    }
+
+    /* NAVIGATION */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,249,246,.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(231,232,226,.9);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-symbol {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-family: var(--serif);
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(18,61,50,.15);
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+    }
+
+    .brand-name span {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #52635B;
+    }
+
+    .nav-links a:not(.nav-contact):hover {
+      color: var(--green);
+    }
+
+    .nav-contact {
+      background: var(--green);
+      color: white;
+      padding: 12px 19px;
+      border-radius: 10px;
+      transition: .2s;
+    }
+
+    .nav-contact:hover,
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: white;
+      color: var(--green);
+      cursor: pointer;
+      font-size: 23px;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding: 94px 0 100px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(197,138,50,.13), transparent 34%),
+        radial-gradient(circle at 65% 90%, rgba(18,61,50,.09), transparent 38%),
+        linear-gradient(180deg, #FAF9F6, #FFFFFF);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      background: white;
+      border: 1px solid #E8E5DB;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #59665F;
+      letter-spacing: .04em;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(39px, 5vw, 58px);
+      font-weight: 600;
+      line-height: 1.13;
+      letter-spacing: -.035em;
+      max-width: 600px;
+    }
+
+    .hero h1 em {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      max-width: 510px;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      box-shadow: 0 6px 16px rgba(18,61,50,.12);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .visual-frame {
+      position: relative;
+      min-height: 405px;
+      overflow: hidden;
+      border: 7px solid white;
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+      background: #E8EEE9;
+    }
+
+    .visual-frame img {
+      width: 100%;
+      height: 405px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(11,44,36,.58));
+    }
+
+    .visual-caption {
+      position: absolute;
+      bottom: 23px;
+      left: 24px;
+      right: 24px;
+      color: white;
+    }
+
+    .visual-caption span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: #E9D3A9;
+      font-weight: 700;
+    }
+
+    .visual-caption p {
+      font-family: var(--serif);
+      font-size: 24px;
+      margin-top: 7px;
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: -27px;
+      left: -27px;
+      max-width: 265px;
+      padding: 17px 19px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .floating-card small {
+      color: var(--amber);
+      text-transform: uppercase;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+
+    .floating-card p {
+      margin-top: 7px;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    /* VISION */
+
+    .vision {
+      background: white;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 75px;
+      align-items: start;
+    }
+
+    .vision h2 {
+      font-family: var(--serif);
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.25;
+      margin-top: 16px;
+    }
+
+    .vision-content p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 17px;
+    }
+
+    .vision-content strong {
+      color: var(--ink);
+    }
+
+    .vision-note {
+      margin-top: 24px;
+      padding: 19px 21px;
+      border-left: 3px solid var(--amber);
+      background: var(--ivory);
+      border-radius: 0 12px 12px 0;
+      color: #46564E;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* PLATFORM */
+
+    .platform {
+      background: var(--ivory);
+    }
+
+    .platform-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 38px;
+    }
+
+    .platform-top .section-heading {
+      margin-bottom: 0;
+    }
+
+    .platform-note {
+      max-width: 220px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      padding-bottom: 5px;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #DDE6DF;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+    }
+
+    .featured-content {
+      padding: 39px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .available-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 30px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .available-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #23845E;
+    }
+
+    .featured-content h3 {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 19px 0 12px;
+    }
+
+    .featured-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 440px;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 21px 0 25px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      background: #F5F5F0;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #56655D;
+    }
+
+    .featured-visual {
+      min-height: 350px;
+      position: relative;
+      background:
+        linear-gradient(145deg, rgba(18,61,50,.90), rgba(11,44,36,.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+      overflow: hidden;
+    }
+
+    .featured-visual::before,
+    .featured-visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      width: 310px;
+      height: 310px;
+    }
+
+    .featured-visual::after {
+      width: 430px;
+      height: 430px;
+    }
+
+    .audit-preview {
+      z-index: 1;
+      width: min(100%, 340px);
+      padding: 25px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-header strong {
+      font-family: var(--serif);
+      color: var(--green);
+      font-size: 16px;
+    }
+
+    .preview-header span {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .preview-title {
+      margin: 20px 0 15px;
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+
+    .preview-line {
+      height: 8px;
+      background: #EFF2ED;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .preview-line.short {
+      width: 65%;
+    }
+
+    .preview-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 21px;
+      padding: 12px;
+      background: #F7F8F5;
+      border-radius: 9px;
+      font-size: 10px;
+      color: #4B5B52;
+    }
+
+    .preview-status {
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .domain-card {
+      min-height: 220px;
+      padding: 24px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: .25s;
+    }
+
+    .domain-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .domain-number {
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--amber);
+    }
+
+    .domain-card h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      margin: 14px 0 9px;
+    }
+
+    .domain-card p {
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .future-status {
+      align-self: flex-start;
+      margin-top: 19px;
+      padding: 6px 9px;
+      background: #F4F3EF;
+      color: #66736B;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* METHOD */
+
+    .method {
+      background: white;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .method-item {
+      padding-top: 20px;
+      border-top: 2px solid #DCE7DF;
+    }
+
+    .method-item span {
+      color: var(--amber);
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+
+    .method-item h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      margin: 13px 0 9px;
+    }
+
+    .method-item p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--ivory);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 50px;
+      padding: 43px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      font-family: var(--serif);
+      font-size: clamp(29px, 4vw, 39px);
+      margin-top: 15px;
+    }
+
+    .contact-box p {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .contact-person {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-person strong {
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+
+    .contact-person small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .email-box {
+      padding: 24px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .email-box small {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .email-address {
+      display: block;
+      margin: 10px 0 20px;
+      font-size: 14px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .email-box .btn {
+      width: 100%;
+      margin-top: 9px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 25px 0;
+      background: white;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .footer-brand {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(17px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE TABLET */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .vision-grid {
+        gap: 40px;
+      }
+
+      .domains-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .method-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 30px;
+      }
+    }
+
+    /* RESPONSIVE MOBILE */
+
+    @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 75px;
+      }
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .section {
+        padding: 66px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 29px;
+      }
+
+      .header .nav {
+        min-height: 68px;
+      }
+
+      .brand-symbol {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .menu-btn {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 17px 19px 21px;
+        background: var(--ivory);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 20px rgba(0,0,0,.05);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 14px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links .nav-contact {
+        text-align: center;
+        margin-top: 12px;
+        border: none;
+      }
+
+      .hero {
+        padding: 66px 0 75px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 47px;
+      }
+
+      .hero-label {
+        font-size: 9px;
+        max-width: 100%;
+      }
+
+      .hero h1 {
+        font-size: clamp(37px, 10vw, 46px);
+      }
+
+      .hero-description {
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 49px;
+      }
+
+      .visual-frame {
+        min-height: 285px;
+      }
+
+      .visual-frame img {
+        height: 285px;
+      }
+
+      .visual-caption p {
+        font-size: 20px;
+      }
+
+      .floating-card {
+        left: 12px;
+        right: 12px;
+        bottom: -35px;
+        max-width: none;
+        padding: 13px 16px;
+      }
+
+      .floating-card p {
+        font-size: 15px;
+      }
+
+      .vision-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .vision h2 {
+        font-size: 32px;
+      }
+
+      .platform-top {
+        display: block;
+      }
+
+      .platform-note {
+        max-width: 100%;
+        margin-top: 15px;
+      }
+
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-content {
+        padding: 26px 23px 29px;
+      }
+
+      .featured-content h3 {
+        font-size: 29px;
+      }
+
+      .featured-visual {
+        min-height: 285px;
+        padding: 25px;
+      }
+
+      .audit-preview {
+        padding: 19px;
+      }
+
+      .domains-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .domain-card {
+        min-height: 185px;
+        padding: 22px;
+      }
+
+      .method-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 17px;
+      }
+
+      .method-item h3 {
+        font-size: 17px;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 27px 21px;
+        gap: 30px;
+      }
+
+      .email-box {
+        padding: 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .hero h1 {
+        font-size: 35px;
+      }
+
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-<!-- Google Fonts : Fraunces (éditorial) & Plus Jakarta Sans (texte) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Fraunces', 'serif'],
-                    },
-                    colors: {
-                        ivory: {
-                            50: '#FAF9F6',
-                            100: '#F4F1EA',
-                        },
-                        emeraldDeep: {
-                            50: '#ECFDF5',
-                            100: '#D1FAE5',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065F46',
-                        },
-                        amberWarm: {
-                            50: '#FFFBEB',
-                            100: '#FEF3C7',
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        },
-                        ink: {
-                            900: '#14211D',
-                            700: '#2E403A',
-                            500: '#5A6D66',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
-    <style>
-        body {
-            background-color: #FAF9F6;
-            color: #14211D;
-            -webkit-font-smoothing: antialiased;
-        }
-        .glass-nav {
-            background: rgba(250, 249, 246, 0.9);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-        .hero-luminous {
-            background:
-                radial-gradient(circle at 82% 18%, rgba(217, 119, 6, 0.13) 0%, transparent 42%),
-                radial-gradient(circle at 65% 75%, rgba(4, 120, 87, 0.12) 0%, transparent 48%),
-                linear-gradient(180deg, #FAF9F6 0%, #FFFFFF 100%);
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(14px);
-            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-</head>
-<body class="selection:bg-emeraldDeep-100 selection:text-emeraldDeep-800">
+<body>
 
-    <!-- NAVIGATION LUMINEUSE -->
-    <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-stone-200/80">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#accueil" class="flex items-center gap-3 group">
-                <span class="w-9 h-9 rounded-xl bg-emeraldDeep-700 text-ivory-50 font-serif font-semibold text-sm flex items-center justify-center shadow-xs">
-                    IC
-                </span>
-                <span class="font-serif font-semibold text-ink-900 text-lg tracking-tight">
-                    ILBA <span class="font-sans font-normal text-xs uppercase tracking-[0.18em] text-ink-500 ml-1">Conseil</span>
-                </span>
+  <!-- NAVIGATION -->
+  <header class="header">
+    <div class="container nav">
+
+      <a href="#accueil" class="brand" aria-label="ILBA Conseil - Accueil">
+        <span class="brand-symbol">IC</span>
+        <span class="brand-name">
+          ILBA <span>Conseil</span>
+        </span>
+      </a>
+
+      <button class="menu-btn" id="menu-btn"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="nav-links">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#vision">Notre vision</a>
+        <a href="#plateforme">La plateforme</a>
+        <a href="#methode">Notre démarche</a>
+        <a href="#contact" class="nav-contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+
+          <div class="hero-label">
+            <span class="status-dot"></span>
+            CONFORMITÉ · STRUCTURATION · AMÉLIORATION
+          </div>
+
+          <h1>
+            Transformer les exigences en
+            <em>solutions concrètes.</em>
+          </h1>
+
+          <p class="hero-description">
+            ILBA Conseil développe une approche digitale pour rendre
+            les exigences réglementaires et normatives plus lisibles,
+            faciliter leur évaluation et structurer les démarches
+            de conformité et d'amélioration continue.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#plateforme" class="btn btn-primary">
+              Explorer la plateforme <span>→</span>
             </a>
 
-            <!-- Navigation Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-700">
-                <a href="#apropos" class="hover:text-emeraldDeep-700 transition-colors">Vision &amp; Mission</a>
-                <a href="#expertises" class="hover:text-emeraldDeep-700 transition-colors">Domaines</a>
-                <a href="#projet" class="hover:text-emeraldDeep-700 transition-colors">Méthode &amp; Solutions</a>
-                <a href="#contact" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-700 text-white hover:bg-emeraldDeep-800 transition-colors shadow-xs">
-                    Contact
-                </a>
-            </nav>
-
-            <!-- Bouton Menu Mobile -->
-            <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl text-ink-900 hover:bg-stone-100 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
-                    <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-ivory-50 border-b border-stone-200 px-6 py-5 space-y-4">
-            <a href="#apropos" class="block text-sm font-medium text-ink-700 hover:text-emeraldDeep-700">Vision &amp; Mission</a>
-            <a href="#expertises" class="block text-sm font-medium text-ink-700 hover:text-emeraldDeep-700">Domaines</a>
-            <a href="#projet" class="block text-sm font-medium text-ink-700 hover:text-emeraldDeep-700">Méthode &amp; Solutions</a>
-            <a href="#contact" class="block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-emeraldDeep-700 rounded-xl">
-                Contact
+            <a href="#vision" class="btn btn-secondary">
+              Découvrir ILBA Conseil
             </a>
+          </div>
+
         </div>
-    </header>
 
-    <main>
-        <!-- HERO LUMINEUX, CHALEUREUX ET CAPTIVANT -->
-        <section id="accueil" class="hero-luminous relative pt-32 pb-20 md:pt-40 md:pb-28 border-b border-stone-200/70 overflow-hidden">
-            <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                
-                <!-- Colonne Gauche : Message clair et chaleureux -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-amberWarm-600/25 shadow-2xs text-xs font-semibold text-ink-700">
-                        <span class="w-2 h-2 rounded-full bg-amberWarm-600"></span>
-                        ILBA Conseil · Qualité, Conformité ICPE &amp; Structuration Digitale
-                    </div>
+        <div class="hero-visual">
 
-                    <h1 class="font-serif font-semibold text-4xl sm:text-5xl lg:text-[3.35rem] text-ink-900 leading-[1.13] tracking-tight">
-                        Rendre les exigences réglementaires et normatives
-                        <span class="italic text-emeraldDeep-700">lisibles, structurées et utiles.</span>
-                    </h1>
+          <div class="visual-frame">
+            <img
+              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85"
+              alt="Environnement industriel et installations techniques"
+              loading="eager">
 
-                    <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-xl">
-                        Relier la compréhension des textes à la pratique sur site — checklists adaptées (Google Forms, Excel, outil client), calculs automatisés et solutions correctives.
-                    </p>
+            <div class="visual-overlay"></div>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#projet" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-emeraldDeep-700 hover:bg-emeraldDeep-800 text-white text-sm font-semibold transition-all shadow-sm">
-                            Découvrir la démarche
-                        </a>
-                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-amberWarm-50 text-ink-900 border border-stone-300/90 hover:border-amberWarm-600/50 text-sm font-semibold transition-all">
-                            Contacter Ilham BAMALK
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Colonne Droite : Visuel architectural lumineux + Carte progression flottante -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-3xl overflow-hidden border border-stone-200/90 shadow-xl bg-white p-2.5">
-                        <div class="relative rounded-2xl overflow-hidden">
-                            <img
-                                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80"
-                                alt="Structure architecturale lumineuse et rigueur industrielle"
-                                onerror="this.onerror=null;this.src='https://placehold.co/900x560/F4F1EA/047857?text=ILBA+Conseil+%E2%80%94+Structuration+ICPE+%26+ISO';"
-                                class="w-full h-[380px] sm:h-[430px] object-cover object-center"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-ink-900/10 to-transparent"></div>
-
-                            <!-- Badge supérieur discret sur l'image -->
-                            <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-ink-900 text-xs font-semibold shadow-xs flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emeraldDeep-600"></span>
-                                Du texte réglementaire à l'outil terrain
-                            </div>
-                        </div>
-
-                        <!-- Carte flottante élégante de progression -->
-                        <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-6 sm:inset-x-6 rounded-2xl bg-white/95 backdrop-blur-md border border-stone-200/90 p-5 shadow-lg">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-amberWarm-600">
-                                    Progression &amp; Structuration
-                                </span>
-                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emeraldDeep-50 text-emeraldDeep-700 border border-emeraldDeep-100">
-                                    Conception en cours
-                                </span>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink-900">
-                                    <span class="px-2.5 py-1 rounded-lg bg-emeraldDeep-50 text-emeraldDeep-800 border border-emeraldDeep-100">ICPE</span>
-                                    <span class="text-stone-400">·</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-ivory-100 text-ink-700">ISO 9001</span>
-                                    <span class="text-stone-400">·</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-ivory-100 text-ink-700">ISO 14001 &amp; 45001</span>
-                                </div>
-
-                                <div class="hidden sm:flex items-center text-amberWarm-600 font-bold text-sm">
-                                    →
-                                </div>
-
-                                <div class="text-xs font-semibold text-emeraldDeep-800 bg-amberWarm-50 border border-amberWarm-600/25 px-3 py-1.5 rounded-lg">
-                                    Outils terrain &amp; calcul automatisé
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="visual-caption">
+              <span>Une approche structurée</span>
+              <p>Du référentiel à l'action sur le terrain.</p>
             </div>
-        </section>
+          </div>
 
-        <!-- 01 — VISION & MISSION -->
-        <section id="apropos" class="py-20 md:py-28 bg-white border-b border-stone-200/70">
-            <div class="max-w-5xl mx-auto px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
-                    <div class="lg:col-span-5">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberWarm-600">
-                            01 — VISION &amp; MISSION
-                        </span>
-                        <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-ink-900 mt-3 leading-tight">
-                            Relier la compréhension des textes à la pratique sur site.
-                        </h2>
-                        <div class="w-12 h-1 bg-emeraldDeep-700 rounded-full mt-5"></div>
-                    </div>
+          <div class="floating-card">
+            <small>Notre approche</small>
+            <p>Comprendre. Évaluer. Agir. Améliorer.</p>
+          </div>
 
-                    <div class="lg:col-span-7 space-y-4 text-ink-700 text-base leading-relaxed">
-                        <p>
-                            <strong class="font-semibold text-ink-900">ILBA Conseil</strong> est porté par <strong class="font-semibold text-ink-900">Ilham BAMALK</strong> avec une ambition claire : rendre les exigences réglementaires et normatives plus lisibles, structurées et utiles au quotidien.
-                        </p>
-                        <p>
-                            Plutôt que de laisser les textes à l'état de documents complexes, notre démarche repose sur l'analyse méthodique, la structuration des données et la création d'outils concrets — checklists adaptées (Google Forms, Excel, outil client), fichiers de calcul automatisés et propositions de solutions correctives.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
 
-        <!-- 02 — TROIS DOMAINES. UNE MÊME EXIGENCE. -->
-        <section id="expertises" class="py-20 md:py-28 bg-ivory-50 border-b border-stone-200/70">
-            <div class="max-w-5xl mx-auto px-6">
-                <div class="mb-12 reveal">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldDeep-700">
-                        02 — DOMAINES D'EXPERTISE
-                    </span>
-                    <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-ink-900 mt-3">
-                        Trois domaines. Une même exigence.
-                    </h2>
-                </div>
+      </div>
+    </section>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
-                    <!-- Domaine 1 : Réglementation ICPE -->
-                    <div class="bg-white p-8 rounded-2xl border-2 border-emeraldDeep-700/25 shadow-xs flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <span class="w-10 h-10 rounded-xl bg-emeraldDeep-50 text-emeraldDeep-700 font-serif font-semibold flex items-center justify-center">
-                                    01
-                                </span>
-                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amberWarm-50 text-amberWarm-600 border border-amberWarm-600/25">
-                                    Cœur de maîtrise
-                                </span>
-                            </div>
-                            <h3 class="font-serif font-semibold text-xl text-ink-900 mb-3">
-                                Réglementation ICPE
-                            </h3>
-                            <p class="text-ink-700 text-sm leading-relaxed">
-                                Lecture et structuration des prescriptions ICPE, identification des points de contrôle, checklists adaptées au site, calculs bruts automatisés sous Excel et solutions correctives.
-                            </p>
-                        </div>
-                        <div class="mt-7 pt-4 border-t border-stone-100 text-xs font-semibold text-emeraldDeep-700">
-                            Installations Classées · Conformité Opérationnelle
-                        </div>
-                    </div>
+    <!-- VISION -->
+    <section class="section vision" id="vision">
+      <div class="container vision-grid">
 
-                    <!-- Domaine 2 : Management de la qualité -->
-                    <div class="bg-white p-8 rounded-2xl border border-stone-200/90 shadow-2xs flex flex-col justify-between">
-                        <div>
-                            <div class="mb-6">
-                                <span class="w-10 h-10 rounded-xl bg-ivory-100 text-ink-900 font-serif font-semibold flex items-center justify-center">
-                                    02
-                                </span>
-                            </div>
-                            <h3 class="font-serif font-semibold text-xl text-ink-900 mb-3">
-                                Management de la qualité
-                            </h3>
-                            <p class="text-ink-700 text-sm leading-relaxed">
-                                Structuration des processus, clarté documentaire et logique d'amélioration continue pour transformer les exigences en routines de travail simples et fiables.
-                            </p>
-                        </div>
-                        <div class="mt-7 pt-4 border-t border-stone-100 text-xs font-semibold text-ink-500">
-                            ISO 9001 · Organisation &amp; Amélioration
-                        </div>
-                    </div>
+        <div>
+          <span class="eyebrow">01 — Notre vision</span>
 
-                    <!-- Domaine 3 : Environnement & santé-sécurité -->
-                    <div class="bg-white p-8 rounded-2xl border border-stone-200/90 shadow-2xs flex flex-col justify-between">
-                        <div>
-                            <div class="mb-6">
-                                <span class="w-10 h-10 rounded-xl bg-ivory-100 text-ink-900 font-serif font-semibold flex items-center justify-center">
-                                    03
-                                </span>
-                            </div>
-                            <h3 class="font-serif font-semibold text-xl text-ink-900 mb-3">
-                                Environnement &amp; santé-sécurité
-                            </h3>
-                            <p class="text-ink-700 text-sm leading-relaxed">
-                                Articulation cohérente avec les enjeux environnementaux et la prévention des risques sur site, avec une ouverture progressive vers d'autres réglementations à long terme.
-                            </p>
-                        </div>
-                        <div class="mt-7 pt-4 border-t border-stone-100 text-xs font-semibold text-ink-500">
-                            ISO 14001 &amp; ISO 45001 · Approche Évolutive
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+          <h2>
+            Relier les exigences à la réalité opérationnelle.
+          </h2>
+        </div>
 
-        <!-- 03 — MÉTHODE & SOLUTIONS DIGITALES -->
-        <section id="projet" class="py-20 md:py-28 bg-white border-b border-stone-200/70">
-            <div class="max-w-5xl mx-auto px-6 reveal">
-                <div class="max-w-2xl mb-12">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-amberWarm-600">
-                        03 — MÉTHODE &amp; SOLUTIONS DIGITALES
-                    </span>
-                    <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-ink-900 mt-3 leading-tight">
-                        Plateforme digitale en cours de conception et structuration des données.
-                    </h2>
-                    <p class="text-ink-700 mt-4 text-base leading-relaxed">
-                        La plateforme dédiée est en phase de conception et de structuration des données. En attendant son développement complet, chaque démarche s'appuie sur des outils pratiques adaptables au besoin (Google Forms, Excel ou outil client).
-                    </p>
-                </div>
+        <div class="vision-content">
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="p-7 rounded-2xl bg-ivory-50 border border-stone-200/80">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep-700">Étape 01 · Checklists sur mesure</span>
-                        <h3 class="font-serif font-semibold text-lg text-ink-900 mt-2 mb-2">
-                            Grilles adaptées au site et à l'outil
-                        </h3>
-                        <p class="text-sm text-ink-700 leading-relaxed">
-                            Déclinaison des points de contrôle réglementaires et normatifs sous format Google Forms, Excel ou tout support demandé.
-                        </p>
-                    </div>
+          <p>
+            <strong>ILBA Conseil</strong> est une démarche portée
+            par Ilham BAMALK, avec une ambition : faciliter
+            l'appropriation des exigences réglementaires et normatives
+            et leur traduction en outils utilisables.
+          </p>
 
-                    <div class="p-7 rounded-2xl bg-ivory-50 border border-stone-200/80">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amberWarm-600">Étape 02 · Calculs automatisés</span>
-                        <h3 class="font-serif font-semibold text-lg text-ink-900 mt-2 mb-2">
-                            Fichiers Excel pour le calcul brut
-                        </h3>
-                        <p class="text-sm text-ink-700 leading-relaxed">
-                            Traitement structuré des données brutes via des feuilles de calcul automatisées pour faciliter l'évaluation des seuils et de la conformité.
-                        </p>
-                    </div>
+          <p>
+            La démarche repose sur l'analyse des textes,
+            la structuration des exigences, la définition de points
+            de contrôle et l'organisation des résultats.
+            L'objectif est de dépasser la simple lecture documentaire
+            pour construire des supports d'évaluation clairs,
+            cohérents et orientés vers l'action.
+          </p>
 
-                    <div class="p-7 rounded-2xl bg-ivory-50 border border-stone-200/80">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep-700">Étape 03 · Écarts &amp; actions</span>
-                        <h3 class="font-serif font-semibold text-lg text-ink-900 mt-2 mb-2">
-                            Non-conformités et solutions correctives
-                        </h3>
-                        <p class="text-sm text-ink-700 leading-relaxed">
-                            Identification claire des écarts constatés et proposition de solutions correctives pragmatiques pour chaque point de contrôle.
-                        </p>
-                    </div>
+          <div class="vision-note">
+            Une même logique guide les différents domaines :
+            comprendre l'exigence, vérifier son application,
+            identifier les écarts et structurer les actions
+            d'amélioration.
+          </div>
 
-                    <div class="p-7 rounded-2xl bg-ivory-50 border border-stone-200/80">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amberWarm-600">Étape 04 · Structuration digitale</span>
-                        <h3 class="font-serif font-semibold text-lg text-ink-900 mt-2 mb-2">
-                            Préparation de la future plateforme
-                        </h3>
-                        <p class="text-sm text-ink-700 leading-relaxed">
-                            Organisation progressive des données et des référentiels afin de poser des bases solides avant le déploiement de la plateforme.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <!-- 04 — CONTACT -->
-        <section id="contact" class="py-20 md:py-28 bg-ivory-50">
-            <div class="max-w-5xl mx-auto px-6 reveal">
-                <div class="rounded-3xl bg-white border border-stone-200/90 p-8 sm:p-12 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-                    
-                    <div class="max-w-xl">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldDeep-700">
-                            04 — CONTACT
-                        </span>
-                        <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-ink-900 mt-3">
-                            Contacter la fondatrice.
-                        </h2>
-                        <p class="text-ink-700 mt-3 text-base leading-relaxed">
-                            Pour échanger autour d'un recrutement, d'une collaboration ou de l'avancement du projet <strong class="font-semibold text-ink-900">ILBA Conseil</strong>, écrivez-moi directement.
-                        </p>
+    <!-- PLATEFORME -->
+    <section class="section platform" id="plateforme">
+      <div class="container">
 
-                        <div class="mt-6 pt-6 border-t border-stone-100 flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-emeraldDeep-700 text-white font-serif font-semibold text-base flex items-center justify-center shrink-0">
-                                IB
-                            </div>
-                            <div>
-                                <p class="font-serif font-semibold text-lg text-ink-900">Ilham BAMALK</p>
-                                <p class="text-sm text-ink-500">Fondatrice — ILBA Conseil</p>
-                            </div>
-                        </div>
-                    </div>
+        <div class="platform-top">
+          <div class="section-heading">
+            <span class="eyebrow">02 — Explorer la plateforme</span>
 
-                    <!-- Encadré E-mail & Actions -->
-                    <div class="bg-ivory-50 p-6 sm:p-8 rounded-2xl border border-stone-200/90 w-full lg:w-auto lg:min-w-[340px]">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-ink-500 mb-1">
-                            E-mail direct
-                        </p>
-                        <p id="founder-email" class="font-serif font-semibold text-lg text-ink-900 break-all mb-6">
-                            bamalk.ilham@gmail.com
-                        </p>
+            <h2>
+              Des outils structurés autour de vos enjeux de conformité.
+            </h2>
 
-                        <div class="space-y-3">
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=bamalk.ilham%40gmail.com&su=Contact%20-%20ILBA%20Conseil" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emeraldDeep-700 hover:bg-emeraldDeep-800 text-white text-sm font-semibold transition-all">                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
-                                Envoyer un email
-                            </a>
-
-                            <button type="button" onclick="copyEmail()" id="copy-btn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-amberWarm-50 border border-stone-300 text-ink-900 text-xs font-semibold transition-all">
-                                <svg class="w-4 h-4 text-amberWarm-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                                </svg>
-                                <span id="copy-label">Copier</span>
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- PIED DE PAGE -->
-    <footer class="bg-white text-ink-500 py-8 border-t border-stone-200/80">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div>
-                <span class="font-serif font-semibold text-ink-900 text-sm">ILBA Conseil</span>
-                <span class="mx-2 text-stone-300">•</span>
-                <span>Ilham BAMALK — Fondatrice</span>
-            </div>
             <p>
-                Plateforme digitale en cours de conception et structuration des données
+              Un environnement digital évolutif, conçu pour organiser
+              progressivement les référentiels réglementaires,
+              normatifs et les outils d'évaluation associés.
             </p>
+          </div>
+
+          <p class="platform-note">
+            Le développement est progressif.
+            Le premier prototype fonctionnel est consacré à l'ICPE 2925.
+          </p>
         </div>
-    </footer>
 
-    <!-- SCRIPTS -->
-    <script>
-        // Menu mobile
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconOpen = document.getElementById('menu-icon-open');
-        const iconClose = document.getElementById('menu-icon-close');
+        <!-- PREMIER PROTOTYPE -->
+        <article class="featured-card">
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            iconOpen.classList.toggle('hidden');
-            iconClose.classList.toggle('hidden');
+          <div class="featured-content">
+
+            <span class="available-label">
+              Premier prototype développé
+            </span>
+
+            <h3>Conformité réglementaire ICPE</h3>
+
+            <p>
+              Un premier espace d'audit dédié aux ateliers de charge
+              d'accumulateurs relevant de la rubrique ICPE 2925.
+              Les prescriptions sont structurées en questions
+              d'audit, critères de vérification, éléments de preuve
+              et pistes d'actions correctives.
+            </p>
+
+            <div class="featured-meta">
+              <span class="tag">ICPE 2925</span>
+              <span class="tag">Audit réglementaire</span>
+              <span class="tag">Évaluation des écarts</span>
+            </div>
+
+            <a href="./audit/" class="btn btn-primary">
+              Accéder à l'espace d'audit <span>→</span>
+            </a>
+
+          </div>
+
+          <div class="featured-visual">
+
+            <div class="audit-preview">
+
+              <div class="preview-header">
+                <strong>ILBA Audit</strong>
+                <span>ESPACE RÉGLEMENTAIRE</span>
+              </div>
+
+              <div class="preview-title">
+                Audit ICPE 2925
+              </div>
+
+              <div class="preview-line"></div>
+              <div class="preview-line short"></div>
+
+              <div class="preview-question">
+                <span>Exigences et points de contrôle</span>
+                <span class="preview-status">Évaluation</span>
+              </div>
+
+              <div class="preview-line"></div>
+              <div class="preview-line short"></div>
+
+              <div class="preview-question">
+                <span>Écarts et actions correctives</span>
+                <span class="preview-status">Suivi</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- AUTRES DOMAINES -->
+        <div class="domains-grid">
+
+          <article class="domain-card">
+            <div>
+              <span class="domain-number">01 / RÉGLEMENTATION</span>
+              <h3>Autres référentiels ICPE</h3>
+              <p>
+                Déclinaison progressive d'autres rubriques ICPE
+                en espaces de contrôle adaptés aux prescriptions
+                applicables.
+              </p>
+            </div>
+            <span class="future-status">Développement évolutif</span>
+          </article>
+
+          <article class="domain-card">
+            <div>
+              <span class="domain-number">02 / QUALITÉ</span>
+              <h3>Management de la qualité</h3>
+              <p>
+                Structuration des exigences ISO 9001,
+                évaluation des processus, traitement des écarts
+                et amélioration continue.
+              </p>
+            </div>
+            <span class="future-status">Axe de développement</span>
+          </article>
+
+          <article class="domain-card">
+            <div>
+              <span class="domain-number">03 / ENVIRONNEMENT</span>
+              <h3>Management environnemental</h3>
+              <p>
+                Appropriation des exigences ISO 14001,
+                structuration des contrôles et suivi
+                de la conformité environnementale.
+              </p>
+            </div>
+            <span class="future-status">Axe de développement</span>
+          </article>
+
+          <article class="domain-card">
+            <div>
+              <span class="domain-number">04 / SANTÉ-SÉCURITÉ</span>
+              <h3>Prévention des risques</h3>
+              <p>
+                Développement d'outils en lien avec ISO 45001,
+                l'évaluation des risques et la prévention
+                en milieu professionnel.
+              </p>
+            </div>
+            <span class="future-status">Axe de développement</span>
+          </article>
+
+          <article class="domain-card">
+            <div>
+              <span class="domain-number">05 / OUTILS DIGITAUX</span>
+              <h3>Calculs et automatisation</h3>
+              <p>
+                Outils de calcul, structuration des données,
+                tableaux de suivi et supports d'aide
+                à l'évaluation.
+              </p>
+            </div>
+            <span class="future-status">Développement évolutif</span>
+          </article>
+
+          <article class="domain-card">
+            <div>
+              <span class="domain-number">06 / AMÉLIORATION</span>
+              <h3>Plans d'actions et suivi</h3>
+              <p>
+                Organisation des non-conformités,
+                actions correctives, responsabilités
+                et suivi de l'amélioration.
+              </p>
+            </div>
+            <span class="future-status">Évolution de la plateforme</span>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- METHODE -->
+    <section class="section method" id="methode">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">03 — Notre démarche</span>
+
+          <h2>
+            Une méthode claire, de l'exigence à l'amélioration.
+          </h2>
+
+          <p>
+            Chaque outil s'inscrit dans une logique de structuration
+            progressive et de traduction opérationnelle
+            des référentiels.
+          </p>
+        </div>
+
+        <div class="method-grid">
+
+          <article class="method-item">
+            <span>01</span>
+            <h3>Analyser</h3>
+            <p>
+              Comprendre les textes, les exigences et
+              les conditions d'applicabilité.
+            </p>
+          </article>
+
+          <article class="method-item">
+            <span>02</span>
+            <h3>Structurer</h3>
+            <p>
+              Transformer les exigences en critères,
+              questions et points de contrôle.
+            </p>
+          </article>
+
+          <article class="method-item">
+            <span>03</span>
+            <h3>Évaluer</h3>
+            <p>
+              Examiner les pratiques, les preuves
+              et les éventuels écarts.
+            </p>
+          </article>
+
+          <article class="method-item">
+            <span>04</span>
+            <h3>Améliorer</h3>
+            <p>
+              Organiser les actions correctives
+              et faciliter leur suivi.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+
+        <div class="contact-box">
+
+          <div>
+            <span class="eyebrow">04 — Contact</span>
+
+            <h2>
+              Échangeons autour de vos enjeux.
+            </h2>
+
+            <p>
+              Pour toute question concernant la démarche
+              ILBA Conseil, ses outils digitaux ou une éventuelle
+              collaboration, vous pouvez me contacter directement.
+            </p>
+
+            <div class="contact-person">
+              <strong>Ilham BAMALK</strong>
+              <small>Fondatrice — ILBA Conseil</small>
+            </div>
+          </div>
+
+          <div class="email-box">
+
+            <small>Contact direct</small>
+
+            <a class="email-address"
+              href="mailto:bamalk.ilham@gmail.com">
+              bamalk.ilham@gmail.com
+            </a>
+
+            <a class="btn btn-primary"
+              href="mailto:bamalk.ilham@gmail.com?subject=Contact%20-%20ILBA%20Conseil">
+              Envoyer un email →
+            </a>
+
+            <button type="button" class="btn btn-secondary"
+              id="copy-email">
+              Copier l'adresse email
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+
+      <div>
+        <div class="footer-brand">ILBA Conseil</div>
+        <span>Ilham BAMALK · Conformité & structuration digitale</span>
+      </div>
+
+      <p>
+        Une plateforme évolutive au service de la conformité
+        et de l'amélioration continue.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Menu mobile
+    const menuBtn = document.getElementById("menu-btn");
+    const navLinks = document.getElementById("nav-links");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+      );
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+
+    // Fermer le menu après navigation
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Ouvrir le menu");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Apparition progressive des sections
+    const revealElements = document.querySelectorAll(
+      ".section-heading, .vision-grid, .featured-card, .domain-card, .method-item, .contact-box"
+    );
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
         });
+      }, { threshold: 0.08 });
 
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                iconOpen.classList.remove('hidden');
-                iconClose.classList.add('hidden');
-            });
-        });
+      revealElements.forEach(element => {
+        element.classList.add("reveal");
+        observer.observe(element);
+      });
+    }
 
-        // Apparition douce au défilement
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
+    // Copie de l'adresse email
+    document.getElementById("copy-email").addEventListener("click", async () => {
+      const email = "bamalk.ilham@gmail.com";
+      const button = document.getElementById("copy-email");
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      try {
+        await navigator.clipboard.writeText(email);
+        button.textContent = "Adresse copiée !";
+      } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = email;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
 
-        // Copie rapide de l'e-mail
-        function copyEmail() {
-            const emailText = document.getElementById('founder-email').innerText.trim();
-            const copyLabel = document.getElementById('copy-label');
-            const copyBtn = document.getElementById('copy-btn');
+        const copied = document.execCommand("copy");
+        document.body.removeChild(input);
 
-            const tempInput = document.createElement('input');
-            tempInput.value = emailText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+        button.textContent = copied
+          ? "Adresse copiée !"
+          : "Copiez : bamalk.ilham@gmail.com";
+      }
 
-            copyLabel.innerText = 'Copié !';
-            copyBtn.classList.add('border-emeraldDeep-700', 'text-emeraldDeep-700', 'bg-emeraldDeep-50');
+      setTimeout(() => {
+        button.textContent = "Copier l'adresse email";
+      }, 2500);
+    });
+  </script>
 
-            setTimeout(() => {
-                copyLabel.innerText = 'Copier';
-                copyBtn.classList.remove('border-emeraldDeep-700', 'text-emeraldDeep-700', 'bg-emeraldDeep-50');
-            }, 2500);
-        }
-    </script>
 </body>
 </html>
