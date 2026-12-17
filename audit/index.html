@@ -1,19 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123D32">
-
-  <title>ILBA Conseil | Espace Audit</title>
-  <meta name="description" content="Plateforme ILBA Conseil de structuration et d'évaluation de la conformité réglementaire ICPE.">
-
+  <title>ILBA Conseil | Espace Audit ICPE 2925</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* ==========================================================================
+       DESIGN TOKENS - ILBA CONSEIL
+       ========================================================================== */
     :root {
       --green-950: #123D32;
       --green-900: #174B3D;
@@ -23,22 +21,34 @@
       --green-50: #F3F8F5;
 
       --ink: #1D2925;
+      --ink-secondary: #43524C;
       --muted: #73817B;
       --line: #E4EAE6;
+      --line-strong: #CBD6CF;
       --surface: #FFFFFF;
       --page: #F5F7F6;
 
-      --success: #21845B;
+      --success: #1F7A53;
       --success-bg: #EAF6EF;
-      --danger: #C44D4D;
-      --danger-bg: #FCEFEF;
-      --warning: #B77A22;
-      --warning-bg: #FFF5E5;
-      --neutral: #66736D;
-      --neutral-bg: #EFF2F0;
+      --success-border: #C6E6D3;
 
-      --shadow: 0 8px 30px rgba(20, 54, 42, .055);
-      --radius: 14px;
+      --danger: #B83D3D;
+      --danger-bg: #FCEFEF;
+      --danger-border: #F1CECE;
+
+      --warning: #A66E19;
+      --warning-bg: #FFF5E5;
+      --warning-border: #F0DFBC;
+
+      --neutral: #586660;
+      --neutral-bg: #EFF2F0;
+      --neutral-border: #D9E0DC;
+
+      --shadow-sm: 0 2px 8px rgba(18, 61, 50, 0.04);
+      --shadow-md: 0 10px 30px rgba(18, 61, 50, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
     * {
@@ -49,11 +59,13 @@
       margin: 0;
       background: var(--page);
       color: var(--ink);
-      font-family: "DM Sans", sans-serif;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font: inherit;
     }
 
@@ -61,64 +73,126 @@
       cursor: pointer;
     }
 
+    /* ==========================================================================
+       HEADER STICKY
+       ========================================================================== */
     .app-header {
-      height: 68px;
+      min-height: 68px;
       background: var(--green-950);
-      color: white;
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 34px;
+      padding: 8px 24px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 12px rgba(0,0,0,.12);
+      z-index: 30;
+      box-shadow: 0 2px 14px rgba(10, 32, 26, 0.16);
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(255,255,255,.4);
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
       display: grid;
       place-items: center;
       font-family: "Manrope", sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -1px;
     }
 
     .brand-name {
       font-family: "Manrope", sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: .3px;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .brand-subtitle {
-      color: rgba(255,255,255,.65);
+      color: rgba(255, 255, 255, 0.68);
       font-size: 11px;
       margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 3px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .view-tab {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .view-tab:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .view-tab.active {
+      background: #FFFFFF;
+      color: var(--green-950);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .tab-badge {
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      min-width: 18px;
+      text-align: center;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 18px;
-      color: rgba(255,255,255,.8);
+      gap: 12px;
       font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .save-indicator {
       display: flex;
       align-items: center;
       gap: 7px;
+      white-space: nowrap;
+      font-size: 11.5px;
     }
 
     .save-dot {
@@ -126,34 +200,44 @@
       height: 7px;
       background: #79D6A4;
       border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(121, 214, 164, 0.22);
     }
 
-    .module-label {
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 20px;
-      padding: 7px 12px;
-    }
-
+    /* ==========================================================================
+       LAYOUT PRINCIPAL
+       ========================================================================== */
     .layout {
-      max-width: 1600px;
+      max-width: 1560px;
       min-height: calc(100vh - 68px);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
+      grid-template-columns: 300px minmax(0, 1fr);
     }
 
-    /* BARRE LATÉRALE */
+    .layout.full-width {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
+    .layout.full-width .sidebar {
+      display: none;
+    }
+
+    /* ==========================================================================
+       SIDEBAR GAUCHE
+       ========================================================================== */
     .sidebar {
-      background: #FFFFFF;
+      background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 27px 18px 30px;
-      min-height: calc(100vh - 68px);
+      padding: 22px 16px 105px;
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
     }
 
     .sidebar-heading {
-      padding: 0 10px;
-      margin-bottom: 22px;
+      padding: 0 8px;
+      margin-bottom: 16px;
     }
 
     .eyebrow {
@@ -166,31 +250,80 @@
 
     .sidebar-heading h2 {
       font-family: "Manrope", sans-serif;
-      font-size: 18px;
-      margin: 8px 0 5px;
+      font-size: 16px;
+      margin: 4px 0 3px;
       font-weight: 800;
+      color: var(--ink);
     }
 
     .sidebar-heading p {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       margin: 0;
-      line-height: 1.55;
+    }
+
+    /* TOGGLE TYPE INSTALLATION */
+    .scope-card {
+      background: #F8FAF9;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin: 0 4px 16px;
+    }
+
+    .scope-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .scope-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scope-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .scope-btn:hover {
+      border-color: #B4CEC0;
+    }
+
+    .scope-btn.active {
+      background: var(--green-950);
+      border-color: var(--green-950);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     .progress-card {
-      background: var(--green-50);
-      border: 1px solid #E1EEE6;
-      border-radius: 12px;
-      padding: 15px;
-      margin: 0 5px 27px;
+      background: linear-gradient(145deg, var(--green-50), #FFFFFF);
+      border: 1px solid #D9E8DF;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 0 4px 20px;
     }
 
     .progress-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .progress-top span:first-child {
@@ -202,14 +335,14 @@
     .progress-number {
       font-family: "Manrope", sans-serif;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 17px;
       color: var(--green-800);
     }
 
     .progress-track {
       width: 100%;
-      height: 6px;
-      border-radius: 10px;
+      height: 7px;
+      border-radius: 99px;
       background: #DCE9E1;
       overflow: hidden;
     }
@@ -217,20 +350,20 @@
     .progress-fill {
       height: 100%;
       width: 0;
-      background: var(--green-700);
-      border-radius: 10px;
-      transition: width .25s ease;
+      background: linear-gradient(90deg, var(--green-800), var(--green-700));
+      border-radius: 99px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .progress-caption {
-      margin-top: 9px;
+      margin-top: 7px;
       font-size: 11px;
       color: var(--muted);
     }
 
     .nav-title {
       padding: 0 10px;
-      margin-bottom: 11px;
+      margin-bottom: 8px;
       color: var(--muted);
       font-size: 10px;
       font-weight: 700;
@@ -241,54 +374,66 @@
     .category-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 3px;
     }
 
     .category-button {
       width: 100%;
-      border: 0;
+      border: 1px solid transparent;
       background: transparent;
-      color: #53615A;
+      color: var(--ink-secondary);
       text-align: left;
       border-radius: 9px;
-      padding: 12px 10px;
+      padding: 9px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 9px;
-      transition: .15s ease;
+      gap: 8px;
+      transition: all 0.15s ease;
     }
 
-    .category-button:hover {
+    .category-button:hover:not(:disabled) {
       background: #F4F7F5;
+      color: var(--ink);
     }
 
     .category-button.active {
       background: var(--green-100);
+      border-color: #CFE3D8;
       color: var(--green-950);
       font-weight: 700;
     }
 
+    .category-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .category-name {
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.35;
       flex: 1;
     }
 
     .category-count {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
+      background: #F2F5F3;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 600;
       white-space: nowrap;
     }
 
     .category-button.active .category-count {
+      background: #FFFFFF;
       color: var(--green-800);
     }
 
     .sidebar-separator {
       border: 0;
       border-top: 1px solid var(--line);
-      margin: 23px 5px;
+      margin: 18px 6px;
     }
 
     .status-summary {
@@ -299,15 +444,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 13px 0;
+      margin: 9px 0;
       font-size: 12px;
-      color: #65726C;
+      color: var(--ink-secondary);
     }
 
     .status-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .status-dot {
@@ -319,27 +464,46 @@
     .dot-success { background: var(--success); }
     .dot-danger { background: var(--danger); }
     .dot-warning { background: #D89A38; }
-    .dot-neutral { background: #A7B0AA; }
+    .dot-neutral { background: #96A19C; }
 
     .status-count {
-      font-weight: 700;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
       color: var(--ink);
+      font-size: 13px;
     }
 
-    /* CONTENU PRINCIPAL */
-
+    /* ==========================================================================
+       CONTENU PRINCIPAL
+       ========================================================================== */
     .main {
       min-width: 0;
-      padding: 31px 40px 110px;
+      padding: 26px 34px 115px;
+    }
+
+    .mobile-category {
+      display: none;
+      margin-bottom: 14px;
+    }
+
+    .mobile-category select {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--green-950);
+      font-weight: 600;
     }
 
     .breadcrumb {
       color: var(--muted);
       font-size: 12px;
-      margin-bottom: 23px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
     .breadcrumb strong {
@@ -351,16 +515,18 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 20px;
-      margin-bottom: 25px;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
     }
 
     .audit-top h1 {
       font-family: "Manrope", sans-serif;
       font-size: 24px;
-      letter-spacing: -.5px;
-      margin: 0 0 7px;
+      letter-spacing: -0.4px;
+      margin: 0 0 4px;
       font-weight: 800;
+      color: var(--ink);
     }
 
     .audit-top p {
@@ -372,104 +538,115 @@
     .question-position {
       color: var(--green-800);
       background: var(--green-100);
-      border-radius: 8px;
-      padding: 9px 13px;
+      border: 1px solid #CFE3D8;
+      border-radius: 9px;
+      padding: 8px 14px;
       white-space: nowrap;
+      font-family: "Manrope", sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
+    /* CARTE DE QUESTION */
     .workspace {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
       overflow: hidden;
     }
 
     .question-header {
-      padding: 25px 28px 21px;
+      padding: 22px 26px 18px;
       border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FCFDFC 0%, #FFFFFF 100%);
     }
 
     .question-meta {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-bottom: 15px;
-    }
-
-    .question-code {
-      background: #F0F3F1;
-      color: #53635A;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .applicability-tag {
-      color: #53635A;
-      background: #F7F8F7;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 11px;
-    }
-
-    .question-header h2 {
-      font-family: "Manrope", sans-serif;
-      font-size: 21px;
-      line-height: 1.5;
-      font-weight: 700;
-      letter-spacing: -.35px;
-      margin: 0;
-      max-width: 950px;
-    }
-
-    .question-body {
-      padding: 25px 28px 29px;
-    }
-
-    .section-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #35473E;
+      gap: 8px;
       margin-bottom: 13px;
     }
 
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-code { background: var(--green-950); color: #FFFFFF; }
+    .badge-category { background: #F1F5F3; color: var(--ink-secondary); border: 1px solid var(--line); font-weight: 600; }
+    .badge-app-tous { background: #EBF5F0; color: var(--green-800); border: 1px solid #CBE3D6; }
+    .badge-app-industriel { background: #EEF2F8; color: #2B4C7E; border: 1px solid #CFDCEE; }
+    .badge-app-conditionnel { background: #FFF6E6; color: #9A6516; border: 1px solid #F0DCBA; }
+    .badge-status-conforme { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-status-nonconforme { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-status-averifier { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-overdue { background: #B83D3D; color: #FFFFFF; }
+
+    .question-header h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 0;
+      color: var(--ink);
+      max-width: 920px;
+    }
+
+    .question-body {
+      padding: 22px 26px 26px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+
+    /* BOUTONS DE RÉPONSE */
     .answer-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 11px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .answer-option {
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       background: #FFFFFF;
-      min-height: 62px;
-      border-radius: 10px;
-      padding: 12px 10px;
+      min-height: 60px;
+      border-radius: var(--radius-md);
+      padding: 11px 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: #53615A;
-      font-weight: 600;
-      font-size: 12px;
-      transition: .15s ease;
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.16s ease;
     }
 
     .answer-option:hover {
       border-color: #A8C7B5;
-      background: #FAFCFA;
+      background: #FAFDFB;
+      transform: translateY(-1px);
     }
 
     .answer-option.selected {
-      border-width: 1.5px;
-      box-shadow: 0 0 0 2px rgba(29,96,77,.07);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(18, 61, 50, 0.08);
     }
 
     .answer-option[data-status="conforme"].selected {
@@ -493,14 +670,10 @@
     .answer-option[data-status="nonapplicable"].selected {
       color: var(--neutral);
       background: var(--neutral-bg);
-      border-color: #89968F;
+      border-color: #7D8C85;
     }
 
-    .answer-icon {
-      font-size: 16px;
-      line-height: 1;
-    }
-
+    /* ZONE DYNAMIQUE & FORMULAIRES */
     .dynamic-area {
       display: flex;
       flex-direction: column;
@@ -510,97 +683,104 @@
     .notice {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 9px;
-      font-size: 12px;
-      line-height: 1.65;
+      gap: 11px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .notice-icon {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
     }
 
     .notice strong {
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
-    .notice.success {
-      color: #286B4B;
-      background: var(--success-bg);
-      border: 1px solid #D6EBDD;
-    }
-
-    .notice.danger {
-      color: #A23D3D;
-      background: var(--danger-bg);
-      border: 1px solid #F3DCDC;
-    }
-
-    .notice.warning {
-      color: #94651C;
-      background: var(--warning-bg);
-      border: 1px solid #F3E4C8;
-    }
-
-    .notice.neutral {
-      color: #5B6962;
-      background: var(--neutral-bg);
-      border: 1px solid #E0E6E2;
-    }
+    .notice.success { color: #1A6344; background: var(--success-bg); border: 1px solid var(--success-border); }
+    .notice.danger { color: #932F2F; background: var(--danger-bg); border: 1px solid var(--danger-border); }
+    .notice.warning { color: #8A5A12; background: var(--warning-bg); border: 1px solid var(--warning-border); }
+    .notice.neutral { color: #495650; background: var(--neutral-bg); border: 1px solid var(--neutral-border); }
 
     .field-block {
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 17px;
       background: #FFFFFF;
+    }
+
+    .field-block.capa-block {
+      border-color: #EBCBCB;
+      background: #FFFCFC;
     }
 
     .field-block label {
       display: block;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 8px;
-      color: #35473E;
+      margin-bottom: 4px;
+      color: var(--ink);
     }
 
     .field-help {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
-      line-height: 1.55;
-      margin: -3px 0 10px;
+      margin-bottom: 10px;
+    }
+
+    textarea,
+    .input-text,
+    .input-select {
+      display: block;
+      width: 100%;
+      border: 1px solid #D7E0DA;
+      background: #FAFCFB;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.15s ease;
     }
 
     textarea {
-      display: block;
-      width: 100%;
-      min-height: 84px;
+      min-height: 80px;
       resize: vertical;
-      border: 1px solid #DDE5E0;
-      background: #FBFCFB;
-      border-radius: 8px;
-      padding: 11px 12px;
-      color: var(--ink);
-      font-size: 12px;
-      line-height: 1.6;
-      outline: none;
-      transition: border .15s ease;
+      line-height: 1.55;
     }
 
-    textarea:focus {
+    textarea:focus,
+    .input-text:focus,
+    .input-select:focus {
       border-color: var(--green-700);
       background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(40,116,91,.08);
+      box-shadow: 0 0 0 3px rgba(40, 116, 91, 0.1);
     }
 
-    textarea::placeholder {
-      color: #A0AAA4;
+    .capa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    /* INFORMATIONS COMPLÉMENTAIRES */
+    .capa-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
 
+    /* ACCORDÉONS D'AIDE */
     .additional-info {
-      margin-top: 23px;
-      border: 1px solid #E1E9E3;
-      border-radius: 11px;
-      background: #FCFDFC;
+      margin-top: 20px;
+      border: 1px solid #DCE7E0;
+      border-radius: var(--radius-md);
+      background: #F9FBFA;
       overflow: hidden;
     }
 
@@ -610,422 +790,423 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 15px 17px;
-      color: var(--green-900);
+      padding: 13px 17px;
+      color: var(--green-950);
       font-size: 13px;
       font-weight: 700;
+      user-select: none;
     }
 
-    .additional-info > summary::-webkit-details-marker {
-      display: none;
+    .additional-info > summary::-webkit-details-marker { display: none; }
+    .additional-info > summary:hover { background: #F1F6F3; }
+
+    .additional-summary-left { display: flex; align-items: center; gap: 10px; }
+    .additional-icon {
+      width: 26px; height: 26px; display: grid; place-items: center;
+      border-radius: 7px; background: var(--green-100); color: var(--green-800); font-size: 13px;
+    }
+    .chevron { color: var(--muted); transition: transform 0.2s ease; font-size: 13px; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+
+    .additional-content { padding: 0 15px 15px; display: flex; flex-direction: column; gap: 8px; }
+    details.info-panel { border: 1px solid var(--line); border-radius: 9px; background: #FFFFFF; overflow: hidden; }
+    details.info-panel summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; color: var(--ink); font-size: 12.5px; font-weight: 700;
+    }
+    details.info-panel summary::-webkit-details-marker { display: none; }
+    .summary-left { display: flex; align-items: center; gap: 9px; }
+    .summary-icon {
+      width: 23px; height: 23px; display: grid; place-items: center;
+      border-radius: 6px; background: #F0F5F2; color: var(--green-800); font-size: 12px;
+    }
+    .action-panel .summary-icon { background: var(--danger-bg); color: var(--danger); }
+    .panel-content { border-top: 1px solid #EEF2EF; padding: 13px 16px; color: var(--ink-secondary); font-size: 12.5px; line-height: 1.6; }
+    .panel-content p { margin: 0 0 8px; }
+    .panel-content ul { margin: 5px 0; padding-left: 18px; }
+    .panel-content li { margin: 3px 0; }
+
+    /* ==========================================================================
+       VUE SYNTHÈSE & KPI
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
     }
 
-    .additional-info > summary:hover {
-      background: #F6FAF7;
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .additional-summary-left {
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+    .kpi-value { font-family: "Manrope", sans-serif; font-size: 28px; font-weight: 800; color: var(--green-950); line-height: 1.1; }
+    .kpi-value.danger { color: var(--danger); }
+    .kpi-value.warning { color: var(--warning); }
+    .kpi-value.success { color: var(--success); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .panel-card h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 15px;
+      color: var(--ink);
+    }
+
+    .filter-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
-    .additional-icon {
-      width: 27px;
-      height: 27px;
+    .filter-pill {
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover { background: #F3F6F4; }
+    .filter-pill.active {
+      background: var(--green-950);
+      border-color: var(--green-950);
+      color: #FFFFFF;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    table.data-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--line);
+      background: #F9FBFA;
+    }
+
+    table.data-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    table.data-table tr:last-child td { border-bottom: 0; }
+
+    .cat-bar-row { margin-bottom: 13px; }
+    .cat-bar-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; color: var(--ink-secondary); font-weight: 600; }
+    .cat-bar-track { height: 9px; background: #EDF2EE; border-radius: 99px; overflow: hidden; }
+    .cat-bar-fill { height: 100%; background: var(--green-700); border-radius: 99px; transition: width 0.35s ease; }
+
+    /* ==========================================================================
+       VUE CALCULATEUR VENTILATION (ART. 2.6)
+       ========================================================================== */
+    .calc-grid {
       display: grid;
-      place-items: center;
-      border-radius: 7px;
-      background: var(--green-100);
-      color: var(--green-800);
-      font-size: 14px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
     }
 
-    .additional-chevron {
-      color: #87938C;
-      transition: transform .2s ease;
-      font-size: 13px;
+    .calc-field {
+      margin-bottom: 16px;
     }
 
-    .additional-info[open] .additional-chevron {
-      transform: rotate(180deg);
+    .calc-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
 
-    .additional-content {
-      padding: 0 16px 16px;
+    .result-box {
+      border-radius: var(--radius-md);
+      padding: 22px;
+      border: 1.5px solid var(--line);
+      background: #F8FAF9;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .result-box.conforme {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .result-box.nonconforme {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .result-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .result-number {
+      font-family: "Manrope", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--green-950);
+      margin: 6px 0;
+    }
+
+    .result-verdict {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .verdict-ok { background: var(--success); color: #FFFFFF; }
+    .verdict-ko { background: var(--danger); color: #FFFFFF; }
+
+    /* ==========================================================================
+       VUE EXPORT & DONNÉES
+       ========================================================================== */
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .export-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-    }
-
-    details.info-panel {
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #FFFFFF;
-      overflow: hidden;
-    }
-
-    details.info-panel[open] {
-      border-color: #D2E2D8;
-    }
-
-    details.info-panel summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      color: #35473E;
-      font-size: 12px;
-      font-weight: 700;
+      gap: 14px;
     }
 
-    details.info-panel summary::-webkit-details-marker {
-      display: none;
+    .export-card h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 6px;
     }
 
-    details.info-panel summary:hover {
-      background: #FAFCFA;
-    }
-
-    .summary-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .summary-icon {
-      width: 25px;
-      height: 25px;
-      display: grid;
-      place-items: center;
-      border-radius: 7px;
-      background: #F0F5F1;
-      color: var(--green-800);
-      font-size: 13px;
-    }
-
-    .chevron {
-      color: #87938C;
-      transition: transform .2s ease;
-      font-size: 12px;
-    }
-
-    details.info-panel[open] .chevron {
-      transform: rotate(180deg);
-    }
-
-    .panel-content {
-      border-top: 1px solid #EEF1EF;
-      padding: 15px 17px 17px;
-      color: #59665F;
-      font-size: 12px;
-      line-height: 1.75;
-    }
-
-    .panel-content p {
-      margin: 0 0 9px;
-    }
-
-    .panel-content p:last-child {
-      margin-bottom: 0;
-    }
-
-    .panel-content ul,
-    .panel-content ol {
-      margin: 7px 0;
-      padding-left: 20px;
-    }
-
-    .panel-content li {
-      margin: 5px 0;
-    }
-
-    .panel-content strong {
-      color: #35473E;
-    }
-
-    .action-panel {
-      border-color: #F0D9D9 !important;
-    }
-
-    .action-panel .summary-icon {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .empty-state {
-      border: 1px dashed #D6E0D9;
-      border-radius: 9px;
-      padding: 19px;
+    .export-card p {
+      font-size: 12.5px;
       color: var(--muted);
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.6;
-      background: #FAFCFA;
+      margin: 0;
+      line-height: 1.55;
     }
 
-    /* NAVIGATION BASSE */
+    /* ==========================================================================
+       BOUTONS & BARRE BASSE
+       ========================================================================== */
+    .btn {
+      border-radius: 9px;
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: #F4F7F5; border-color: #AAB9B0; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: var(--green-900); border-color: var(--green-900); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--green-800); border-color: var(--green-800); }
+    .btn-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: #F8DFDF; }
+    .btn-sm { padding: 6px 12px; font-size: 11.5px; }
 
     .bottom-navigation {
       position: fixed;
       bottom: 0;
-      left: 280px;
+      left: 300px;
       right: 0;
-      z-index: 15;
-      background: rgba(255,255,255,.96);
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
-      padding: 13px 40px;
+      padding: 13px 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
+      gap: 14px;
     }
 
-    .bottom-info {
+    .bottom-info { color: var(--muted); font-size: 12px; }
+    .bottom-info strong { color: var(--green-950); }
+    .nav-actions { display: flex; gap: 10px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 13px;
     }
 
-    .bottom-info strong {
-      color: var(--green-900);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 9px;
-    }
-
-    .btn {
-      border-radius: 8px;
-      padding: 10px 17px;
-      border: 1px solid var(--line);
-      background: #FFFFFF;
-      color: #53615A;
-      font-weight: 700;
-      font-size: 12px;
-      transition: .15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: #F5F8F6;
-      border-color: #C8D7CE;
-    }
-
-    .btn:disabled {
-      opacity: .4;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--green-900);
-      border-color: var(--green-900);
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      right: 24px;
+      background: var(--green-950);
       color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 50;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--green-800);
-      border-color: var(--green-800);
-      color: #FFFFFF;
-    }
-
-    .btn-finish {
-      background: #246B4F;
-      color: white;
-      border-color: #246B4F;
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .footer-note {
       text-align: center;
-      color: #9AA59E;
-      font-size: 10px;
-      padding: 20px 0 0;
+      color: #93A099;
+      font-size: 11px;
+      margin-top: 26px;
     }
 
-    .mobile-category {
-      display: none;
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-grid, .export-grid { grid-template-columns: 1fr; }
+      .capa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* ERREURS ET CHARGEMENT */
-
-    .loading-error {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 35px;
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.7;
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 240px minmax(0, 1fr); }
+      .bottom-navigation { left: 240px; padding: 12px 20px; }
+      .main { padding: 20px 18px 110px; }
+      .answer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-right { display: none; }
     }
 
-    .loading-error strong {
-      color: var(--green-950);
-      display: block;
-      font-size: 16px;
-      margin-bottom: 8px;
+    @media (max-width: 720px) {
+      .app-header { padding: 10px 14px; }
+      .layout { display: block; }
+      .sidebar { display: none; }
+      .mobile-category { display: block; }
+      .main { padding: 16px 14px 104px; }
+      .capa-grid { grid-template-columns: 1fr; }
+      .bottom-navigation { left: 0; padding: 11px 14px; }
+      .bottom-info { display: none; }
+      .nav-actions { width: 100%; justify-content: space-between; }
     }
 
-    /* RESPONSIVE */
-
-    @media (max-width: 1050px) {
-      .layout {
-        grid-template-columns: 245px minmax(0, 1fr);
+    /* ==========================================================================
+       IMPRESSION / EXPORT PDF
+       ========================================================================== */
+    @media print {
+      .app-header, .sidebar, .bottom-navigation, .filter-bar, .btn, .toast, .mobile-category {
+        display: none !important;
       }
-
-      .bottom-navigation {
-        left: 245px;
-      }
-
-      .main {
-        padding-left: 25px;
-        padding-right: 25px;
-      }
-
-      .answer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 760px) {
-      .app-header {
-        height: 60px;
-        padding: 0 16px;
-      }
-
-      .header-right {
-        gap: 8px;
-      }
-
-      .module-label {
-        display: none;
-      }
-
-      .layout {
-        display: block;
-      }
-
-      .sidebar {
-        display: none;
-      }
-
-      .main {
-        padding: 20px 14px 105px;
-      }
-
-      .mobile-category {
-        display: block;
-        margin-bottom: 18px;
-      }
-
-      .mobile-category select {
-        width: 100%;
-        border: 1px solid var(--line);
-        background: white;
-        border-radius: 9px;
-        padding: 11px;
-        color: var(--green-950);
-        font-weight: 600;
-      }
-
-      .audit-top {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .audit-top h1 {
-        font-size: 21px;
-      }
-
-      .question-header {
-        padding: 19px 17px;
-      }
-
-      .question-header h2 {
-        font-size: 18px;
-      }
-
-      .question-body {
-        padding: 19px 16px 23px;
-      }
-
-      .answer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .answer-option {
-        min-height: 57px;
-        font-size: 11px;
-      }
-
-      .bottom-navigation {
-        left: 0;
-        padding: 11px 14px;
-      }
-
-      .bottom-info {
-        display: none;
-      }
-
-      .nav-actions {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .btn {
-        padding: 10px 13px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .brand-name {
-        font-size: 14px;
-      }
-
-      .brand-subtitle {
-        font-size: 10px;
-      }
-
-      .answer-option {
-        flex-direction: column;
-        gap: 5px;
+      .layout { display: block !important; }
+      .main { padding: 0 !important; }
+      body { background: #FFFFFF !important; }
+      .panel-card, .kpi-card, .workspace {
+        box-shadow: none !important;
+        border: 1px solid #D5DDD8 !important;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
-
 <body>
 
+  <!-- HEADER -->
   <header class="app-header">
     <div class="brand">
       <div class="brand-mark">I</div>
       <div>
         <div class="brand-name">ILBA CONSEIL</div>
-        <div class="brand-subtitle">Réglementation & conformité industrielle</div>
+        <div class="brand-subtitle">Réglementation &amp; conformité industrielle</div>
       </div>
+    </div>
+
+    <div class="header-center" role="tablist" aria-label="Navigation principale">
+      <button type="button" class="view-tab active" data-view="audit">Audit</button>
+      <button type="button" class="view-tab" data-view="summary">
+        Synthèse &amp; KPI
+        <span class="tab-badge" id="headerNcBadge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="view-tab" data-view="calc">Calculateur Ventilation</button>
+      <button type="button" class="view-tab" data-view="export">Export &amp; Données</button>
     </div>
 
     <div class="header-right">
       <div class="save-indicator">
         <span class="save-dot"></span>
-        <span id="saveStatus">Sauvegarde automatique</span>
+        <span id="saveStatus">Sauvegarde auto</span>
       </div>
-      <div class="module-label">Audit ICPE 2925</div>
     </div>
   </header>
 
-  <div class="layout">
-
+  <div class="layout" id="mainLayout">
+    <!-- SIDEBAR (Vue Audit uniquement) -->
     <aside class="sidebar">
       <div class="sidebar-heading">
         <div class="eyebrow">Espace de travail</div>
-        <h2>Audit réglementaire</h2>
-        <p>Évaluation de la conformité de l'installation.</p>
+        <h2>Audit ICPE 2925</h2>
+        <p>Arrêté du 29 mai 2000 modifié.</p>
+      </div>
+
+      <div class="scope-card">
+        <span class="scope-label">Type d'installation (1.0.2)</span>
+        <div class="scope-toggle">
+          <button type="button" class="scope-btn active" id="scopeIndustrial">Batteries industrielles (A+B)</button>
+          <button type="button" class="scope-btn" id="scopeEV">Véhicules électriques (A uniquement)</button>
+        </div>
       </div>
 
       <div class="progress-card">
@@ -1039,7 +1220,7 @@
         <div class="progress-caption" id="progressCaption">0 question traitée sur 0</div>
       </div>
 
-      <div class="nav-title">Plan d'audit</div>
+      <div class="nav-title">Plan d'audit (9 thèmes)</div>
       <nav class="category-list" id="categoryList"></nav>
 
       <hr class="sidebar-separator">
@@ -1047,93 +1228,368 @@
       <div class="nav-title">État des réponses</div>
       <div class="status-summary">
         <div class="status-row">
-          <div class="status-left">
-            <span class="status-dot dot-success"></span>
-            Conforme
-          </div>
+          <div class="status-left"><span class="status-dot dot-success"></span>Conforme</div>
           <span class="status-count" id="countConforme">0</span>
         </div>
-
         <div class="status-row">
-          <div class="status-left">
-            <span class="status-dot dot-danger"></span>
-            Non conforme
-          </div>
+          <div class="status-left"><span class="status-dot dot-danger"></span>Non conforme</div>
           <span class="status-count" id="countNonConforme">0</span>
         </div>
-
         <div class="status-row">
-          <div class="status-left">
-            <span class="status-dot dot-warning"></span>
-            À vérifier
-          </div>
+          <div class="status-left"><span class="status-dot dot-warning"></span>À vérifier</div>
           <span class="status-count" id="countAVerifier">0</span>
         </div>
-
         <div class="status-row">
-          <div class="status-left">
-            <span class="status-dot dot-neutral"></span>
-            Non applicable
-          </div>
+          <div class="status-left"><span class="status-dot dot-neutral"></span>Non applicable</div>
           <span class="status-count" id="countNonApplicable">0</span>
         </div>
       </div>
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main">
-
-      <div class="mobile-category">
-        <select id="mobileCategorySelect" aria-label="Choisir une catégorie"></select>
-      </div>
-
-      <div class="breadcrumb">
-        <span>ILBA Conseil</span>
-        <span>›</span>
-        <span>Audit ICPE</span>
-        <span>›</span>
-        <strong id="breadcrumbCategory">Audit réglementaire</strong>
-      </div>
-
-      <div class="audit-top">
-        <div>
-          <h1>Évaluation de conformité</h1>
-          <p>Examinez chaque exigence et renseignez votre constat d'audit.</p>
+      <!-- VUE 1 : AUDIT -->
+      <section id="view-audit">
+        <div class="mobile-category">
+          <select id="mobileCategorySelect" aria-label="Choisir une catégorie"></select>
         </div>
-        <div class="question-position" id="questionPosition">Question 1 / 1</div>
-      </div>
 
-      <div id="auditApp">
-        <div class="loading-error">
-          Chargement de l'audit...
+        <div class="breadcrumb">
+          <span>ILBA Conseil</span><span>›</span><span>Audit ICPE 2925</span><span>›</span>
+          <strong id="breadcrumbCategory">Chargement…</strong>
         </div>
-      </div>
+
+        <div class="audit-top">
+          <div>
+            <h1>Évaluation de conformité</h1>
+            <p>Examinez chaque exigence réglementaire et renseignez votre constat d'audit.</p>
+          </div>
+          <div class="question-position" id="questionPosition">Question 1 / 12</div>
+        </div>
+
+        <div id="auditApp"></div>
+      </section>
+
+      <!-- VUE 2 : SYNTHÈSE & KPI -->
+      <section id="view-summary" style="display:none;">
+        <div class="breadcrumb">
+          <span>ILBA Conseil</span><span>›</span><span>Audit ICPE 2925</span><span>›</span>
+          <strong>Synthèse &amp; KPI</strong>
+        </div>
+        <div class="audit-top">
+          <div>
+            <h1>Synthèse &amp; Indicateurs de conformité</h1>
+            <p>Pilotage global de la conformité, analyse par thème et suivi du plan d'actions (CAPA).</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+        </div>
+        <div id="summaryApp"></div>
+      </section>
+
+      <!-- VUE 3 : CALCULATEUR VENTILATION (ART. 2.6) -->
+      <section id="view-calc" style="display:none;">
+        <div class="breadcrumb">
+          <span>ILBA Conseil</span><span>›</span><span>Audit ICPE 2925</span><span>›</span>
+          <strong>Calculateur Ventilation (Art. 2.6)</strong>
+        </div>
+        <div class="audit-top">
+          <div>
+            <h1>Calculateur de ventilation — Article 2.6</h1>
+            <p>Vérifiez le débit minimal d'extraction d'air pour prévenir l'accumulation d'hydrogène (H₂).</p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="panel-card">
+            <h3>Paramètres de l'atelier de charge</h3>
+            <div class="calc-field">
+              <label for="calcBatteryType">Technologie des batteries</label>
+              <select id="calcBatteryType" class="input-select">
+                <option value="0.05">Batteries ouvertes (coeff. 0,05)</option>
+                <option value="0.0025">Batteries à recombinaison / étanches (coeff. 0,0025)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calcElements">Nombre total d'éléments chargés simultanément (n)</label>
+              <input type="number" id="calcElements" class="input-text" value="24" min="1" step="1">
+            </div>
+            <div class="calc-field">
+              <label for="calcCurrent">Courant d'électrolyse / charge max (I en Ampères)</label>
+              <input type="number" id="calcCurrent" class="input-text" value="100" min="1" step="1">
+            </div>
+            <div class="calc-field">
+              <label for="calcMeasured">Débit d'extraction réel mesuré (m³/h)</label>
+              <input type="number" id="calcMeasured" class="input-text" value="140" min="0" step="1">
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-card">
+              <h3>Résultat du contrôle</h3>
+              <div class="result-box conforme" id="calcResultBox">
+                <div class="result-label">Débit minimal requis (Q = coeff × n × I)</div>
+                <div class="result-number" id="calcRequired">120,0 m³/h</div>
+                <div id="calcMargin" style="font-size:13px; color:var(--ink-secondary); font-weight:600;">Marge disponible : +20,0 m³/h</div>
+                <div class="result-verdict verdict-ok" id="calcVerdict">CONFORME</div>
+              </div>
+              <div class="notice warning">
+                <span class="notice-icon">⚠</span>
+                <div>
+                  <strong>Rappel sécurité hydrogène — Article 4.9</strong>
+                  Le seuil limite d'hydrogène est fixé à <strong>25 % de la LIE (soit 1 % d'H₂ dans l'air)</strong>. Son dépassement doit déclencher automatiquement l'arrêt de la charge et une alarme (ou, en l'absence de détecteur, l'interruption anormale de l'extraction d'air).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VUE 4 : EXPORT & DONNÉES -->
+      <section id="view-export" style="display:none;">
+        <div class="breadcrumb">
+          <span>ILBA Conseil</span><span>›</span><span>Audit ICPE 2925</span><span>›</span>
+          <strong>Export &amp; Données</strong>
+        </div>
+        <div class="audit-top">
+          <div>
+            <h1>Exportation &amp; Gestion des données locales</h1>
+            <p>Toutes vos données restent 100 % stockées sur votre appareil, sans envoi vers un serveur externe.</p>
+          </div>
+        </div>
+
+        <div class="export-grid">
+          <div class="export-card">
+            <div>
+              <h3>Imprimer / Exporter PDF</h3>
+              <p>Génère un rapport imprimable propre (mise en page épurée sans barre latérale) prêt à être enregistré en PDF depuis votre navigateur.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / Exporter PDF</button>
+          </div>
+
+          <div class="export-card">
+            <div>
+              <h3>Exporter CSV (Excel)</h3>
+              <p>Télécharge un fichier <code>.csv</code> encodé en UTF-8 (avec BOM pour Excel) contenant l'ensemble des questions, statuts, observations et actions CAPA.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnExportCsv">Télécharger le CSV (Excel)</button>
+          </div>
+
+          <div class="export-card">
+            <div>
+              <h3>Sauvegarder l'audit (JSON)</h3>
+              <p>Crée un fichier de sauvegarde local complet de votre session d'audit afin de la conserver ou la transférer sur un autre poste.</p>
+            </div>
+            <button type="button" class="btn" id="btnExportJson">Sauvegarder (.json)</button>
+          </div>
+
+          <div class="export-card">
+            <div>
+              <h3>Restaurer une sauvegarde (JSON)</h3>
+              <p>Charge un fichier de sauvegarde <code>.json</code> précédemment exporté pour reprendre exactement là où vous vous étiez arrêté.</p>
+            </div>
+            <div>
+              <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;">
+              <button type="button" class="btn" id="btnImportJson">Importer un fichier .json</button>
+            </div>
+          </div>
+
+          <div class="export-card" style="grid-column: 1 / -1; border-color: var(--danger-border); background:#FFFCFC;">
+            <div>
+              <h3 style="color:var(--danger);">Réinitialiser l'audit</h3>
+              <p>Efface les réponses, observations et actions CAPA enregistrées localement et recharge la configuration initiale.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-danger" id="btnResetAudit">Réinitialiser l'audit</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div class="footer-note">
-        ILBA Conseil · Outil de structuration et d'évaluation réglementaire
+        ILBA Conseil · Outil de structuration et d'évaluation réglementaire ICPE 2925 · Données stockées localement
       </div>
-
     </main>
   </div>
 
-  <div class="bottom-navigation">
-    <div class="bottom-info" id="bottomInfo">
-      Question <strong>1</strong>
-    </div>
-
+  <!-- BARRE DE NAVIGATION BASSE (Vue Audit) -->
+  <div class="bottom-navigation" id="bottomNav">
+    <div class="bottom-info" id="bottomInfo">Question <strong>1</strong></div>
     <div class="nav-actions">
       <button class="btn" id="previousButton" type="button">← Précédent</button>
       <button class="btn btn-primary" id="nextButton" type="button">Question suivante →</button>
     </div>
   </div>
 
-  <script src="data.js"></script>
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
 
   <script>
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "ilba_audit_2925_v1";
-      const auditApp = document.getElementById("auditApp");
+      const STORAGE_KEY = "ilba_audit_2925_v2";
+
+      /* ======================================================================
+         DONNÉES DE DÉMONSTRATION (compatibles avec window.CATEGORIES / window.QUESTIONS)
+         ====================================================================== */
+      const DEFAULT_CATEGORIES = [
+        { id: 1, name: "Identification & conformité" },
+        { id: 2, name: "Implantation & bâtiments" },
+        { id: 3, name: "Ventilation & ATEX" },
+        { id: 4, name: "Exploitation & entretien" },
+        { id: 5, name: "Prévention des risques" },
+        { id: 6, name: "Gestion de l'eau" },
+        { id: 7, name: "Gestion des déchets" },
+        { id: 8, name: "Bruit et vibrations" },
+        { id: 9, name: "Cessation d'activité" }
+      ];
+
+      const DEFAULT_QUESTIONS = [
+        {
+          id: "Q01",
+          categoryId: 1,
+          applicabilityType: "Tous (1.0.2 a)",
+          scopeGroup: "A",
+          question: "Les caractéristiques de l'installation et des batteries chargées sont-elles identifiées et documentées ?",
+          explanation: "Il est indispensable de recenser les batteries (traction/stationnaires, ouvertes/à recombinaison) et les puissances de charge afin de déterminer le régime réglementaire applicable.",
+          verificationCriteria: ["Type de batteries : traction ou stationnaires.", "Technologie : ouvertes (dégagement H₂) ou à recombinaison.", "Puissance maximale de charge (kW)."],
+          evidence: ["Inventaire des batteries et chargeurs.", "Fiches techniques constructeurs."],
+          correctiveActions: ["Mettre à jour l'inventaire technique des équipements de charge."],
+          reference: "Cadrage général & article 1.0.2 (Arrêté du 29 mai 2000)"
+        },
+        {
+          id: "Q02",
+          categoryId: 1,
+          applicabilityType: "Tous (1.0.2 a)",
+          scopeGroup: "A",
+          question: "L'installation est-elle implantée, réalisée et exploitée conformément aux plans joints à la déclaration ?",
+          explanation: "La configuration réelle du site doit correspondre exactement au dossier transmis à l'administration.",
+          verificationCriteria: ["Concordance entre les plans déclarés et la situation terrain."],
+          evidence: ["Récépissé de déclaration.", "Plans de masse à jour."],
+          correctiveActions: ["Mettre à jour les plans ou déposer un porter-à-connaissance."],
+          reference: "Article 1.1"
+        },
+        {
+          id: "Q04",
+          categoryId: 1,
+          applicabilityType: "Tous (1.0.2 a)",
+          scopeGroup: "A",
+          question: "Le dossier ICPE est-il complet, actualisé et tenu à disposition de l'inspection ?",
+          explanation: "Le dossier regroupe la déclaration, le récépissé, les plans à jour et l'ensemble des justificatifs exigés aux points 3.5, 3.6, 4.3, 4.7, 4.8, 5.1 et 7.4.",
+          verificationCriteria: ["Présence du récépissé et des arrêtés préfectoraux.", "Centralisation des rapports de vérifications périodiques."],
+          evidence: ["Classeur ou espace numérique ICPE accessible."],
+          correctiveActions: ["Collecter et archiver les justificatifs manquants."],
+          reference: "Articles 1.3 et 1.4"
+        },
+        {
+          id: "Q07",
+          categoryId: 2,
+          applicabilityType: "Industriel (1.0.2 b)",
+          scopeGroup: "B",
+          question: "L'installation respecte-t-elle la distance minimale de 5 mètres par rapport aux limites de propriété ?",
+          explanation: "Applicable aux ateliers de charge de batteries industrielles lorsque les conditions de l'article 2 sont réunies.",
+          verificationCriteria: ["Mesure entre les locaux concernés et les limites de propriété."],
+          evidence: ["Plan de masse coté.", "Relevé de distance terrain."],
+          correctiveActions: ["Évaluer l'écart et définir les mesures compensatoires adaptées."],
+          reference: "Article 2.1"
+        },
+        {
+          id: "Q09",
+          categoryId: 2,
+          applicabilityType: "Tous (1.0.2 a)",
+          scopeGroup: "A",
+          question: "Les locaux respectent-ils les exigences de résistance et de réaction au feu des bâtiments ?",
+          explanation: "Murs et planchers hauts coupe-feu 2h, couverture incombustible, portes intérieures coupe-feu 30 min à fermeture automatique, porte extérieure pare-flamme 30 min, autres matériaux M0.",
+          verificationCriteria: ["PV de classement au feu.", "Bon état des ferme-portes automatiques."],
+          evidence: ["Certificats coupe-feu et constat visuel."],
+          correctiveActions: ["Réparer ou remplacer les éléments non conformes."],
+          reference: "Article 2.4.1"
+        },
+        {
+          id: "Q12",
+          categoryId: 3,
+          applicabilityType: "Industriel (1.0.2 b)",
+          scopeGroup: "B",
+          question: "Le débit minimal de ventilation respecte-t-il la formule réglementaire Q = coeff × n × I ?",
+          explanation: "Le débit d'extraction doit empêcher l'accumulation d'hydrogène (coeff 0,05 pour batteries ouvertes ; 0,0025 pour batteries à recombinaison).",
+          verificationCriteria: ["Utiliser l'onglet Calculateur Ventilation.", "Comparer le débit requis au débit réel mesuré."],
+          evidence: ["Note de calcul et rapport de mesure aéraulique."],
+          correctiveActions: ["Adapter le groupe d'extraction et programmer un contrôle périodique."],
+          reference: "Article 2.6"
+        },
+        {
+          id: "Q15",
+          categoryId: 3,
+          applicabilityType: "Industriel (1.0.2 b)",
+          scopeGroup: "B",
+          question: "Les aires de stockage/manipulation disposent-elles d'un sol étanche, incombustible et d'une rétention adaptée ?",
+          explanation: "Permet de retenir tout déversement accidentel d'électrolyte ou d'eau de lavage.",
+          verificationCriteria: ["Absence de fissures sur le sol.", "Capacité de rétention suffisante."],
+          evidence: ["Constat visuel et fiches techniques des bacs de rétention."],
+          correctiveActions: ["Réparer l'étanchéité et installer une rétention conforme."],
+          reference: "Article 2.9"
+        },
+        {
+          id: "Q19",
+          categoryId: 4,
+          applicabilityType: "Tous (1.0.2 a)",
+          scopeGroup: "A",
+          question: "Les installations électriques sont-elles entretenues et vérifiées périodiquement ?",
+          explanation: "Des contrôles après installation, modification et à fréquence périodique doivent être réalisés par une personne compétente.",
+          verificationCriteria: ["Date du dernier rapport Q18 / vérification électrique.", "Traitement des anomalies relevées."],
+          evidence: ["Rapport de vérification électrique périodique."],
+          correctiveActions: ["Lever les observations du rapport de contrôle électrique."],
+          reference: "Article 3.6"
+        },
+        {
+          id: "Q21",
+          categoryId: 5,
+          applicabilityType: "Tous (1.0.2 a)",
+          scopeGroup: "A",
+          question: "Les moyens de lutte contre l'incendie sont-ils adaptés et vérifiés au moins annuellement ?",
+          explanation: "Extincteurs adaptés aux risques électriques/chimiques, points d'eau, moyens d'alerte et plans d'intervention doivent rester accessibles.",
+          verificationCriteria: ["Vérification annuelle à jour.", "Signalisation et dégagement des extincteurs."],
+          evidence: ["Registre de sécurité incendie et étiquettes de contrôle."],
+          correctiveActions: ["Programmer la vérification annuelle et dégager les accès."],
+          reference: "Article 4.2"
+        },
+        {
+          id: "Q28",
+          categoryId: 5,
+          applicabilityType: "Conditionnel",
+          scopeGroup: "B",
+          question: "L'arrêt automatique de la charge et l'alarme sont-ils asservis au seuil de 25 % de la LIE (1 % H₂) ou à l'arrêt d'extraction ?",
+          explanation: "En cas de détection à 1 % d'H₂ dans l'air (25 % de la LIE), ou d'arrêt anormal de l'extraction d'air en l'absence de détecteur, la charge doit s'arrêter automatiquement avec alarme.",
+          verificationCriteria: ["Seuil réglé à 25 % de la LIE.", "Essai fonctionnel de la coupure automatique."],
+          evidence: ["Rapport d'étalonnage du détecteur H₂.", "Compte rendu d'essai d'asservissement."],
+          correctiveActions: ["Remettre en conformité l'asservissement et sécuriser la zone."],
+          reference: "Article 4.9"
+        },
+        {
+          id: "Q36",
+          categoryId: 7,
+          applicabilityType: "Industriel (1.0.2 b)",
+          scopeGroup: "B",
+          question: "Les accumulateurs usagés sont-ils éliminés en filière autorisée avec justificatifs conservés 3 ans ?",
+          explanation: "Traçabilité obligatoire des déchets industriels spéciaux (batteries au plomb, électrolytes).",
+          verificationCriteria: ["Bordereaux de suivi des déchets (BSD) archivés 3 ans."],
+          evidence: ["Registre déchets et justificatifs d'élimination."],
+          correctiveActions: ["Formaliser la filière agréée et classer les justificatifs."],
+          reference: "Article 7.4"
+        },
+        {
+          id: "Q41",
+          categoryId: 9,
+          applicabilityType: "Conditionnel",
+          scopeGroup: "A",
+          question: "En cas de cessation d'activité, la notification est-elle transmise au préfet au moins 1 mois avant l'arrêt ?",
+          explanation: "Doit préciser les mesures de remise en état et d'évacuation des produits dangereux prévues ou réalisées.",
+          verificationCriteria: ["Procédure identifiée ou mention N/A si site en activité."],
+          evidence: ["Notification préfectorale ou justification N/A."],
+          correctiveActions: ["Préparer le dossier de notification et le plan de remise en état."],
+          reference: "Article 1.7"
+        }
+      ];
 
       const ANSWERS = [
         { label: "Conforme", status: "conforme", icon: "✓" },
@@ -1142,41 +1598,72 @@
         { label: "Non applicable", status: "nonapplicable", icon: "—" }
       ];
 
-      let categories = [];
-      let questions = [];
-      let currentIndex = 0;
-      let answers = {};
-      let observations = {};
-      let actionNotes = {};
-
-      /* OUTILS DE LECTURE DES DONNÉES */
-
-      function getValue(object, keys, fallback = "") {
-        if (!object) return fallback;
-
-        for (const key of keys) {
-          if (
-            object[key] !== undefined &&
-            object[key] !== null &&
-            object[key] !== ""
-          ) {
-            return object[key];
+      // Données de démo pré-remplies (pour un rendu immédiatement vivant)
+      const DEMO_STATE = {
+        installationScope: "industrial",
+        currentIndex: 0,
+        answers: {
+          "Q01": "Conforme",
+          "Q02": "Conforme",
+          "Q04": "Conforme",
+          "Q09": "Conforme",
+          "Q12": "Non conforme",
+          "Q15": "À vérifier",
+          "Q21": "Conforme",
+          "Q28": "Non conforme"
+        },
+        observations: {
+          "Q01": "Inventaire des 24 batteries plomb ouvertes et 6 chargeurs vérifié sur site.",
+          "Q12": "Débit réel mesuré à 95 m³/h pour 120 m³/h requis selon l'article 2.6.",
+          "Q15": "Fissure mineure détectée près de la rigole, vérification d'étanchéité planifiée.",
+          "Q28": "Alarme sonore opérationnelle mais la coupure automatique de charge ne se déclenche pas lors du test."
+        },
+        capaData: {
+          "Q12": {
+            action: "Remplacer la turbine d'extraction et recalibrer le variateur à 150 m³/h.",
+            cause: "Matériel",
+            owner: "Resp. Maintenance",
+            dueDate: "2026-11-15",
+            criticality: "Critique",
+            status: "En cours"
+          },
+          "Q15": {
+            action: "Appliquer une résine anti-acide et tester l'étanchéité de la rétention.",
+            cause: "Milieu",
+            owner: "Service Travaux",
+            dueDate: "2027-01-30",
+            criticality: "Mineure",
+            status: "À faire"
+          },
+          "Q28": {
+            action: "Recâbler le relais d'asservissement entre la centrale H₂ et le tableau des chargeurs.",
+            cause: "Méthode",
+            owner: "Resp. HSE",
+            dueDate: "2026-12-01",
+            criticality: "Critique",
+            status: "À faire"
           }
         }
+      };
 
-        return fallback;
-      }
+      /* ======================================================================
+         ÉTAT GLOBAL
+         ====================================================================== */
+      let categories = [];
+      let questions = [];
+      let installationScope = "industrial"; // "industrial" (A+B) | "ev" (A)
+      let currentIndex = 0;
+      let activeView = "audit";
+      let summaryFilter = "Tous";
+      let answers = {};
+      let observations = {};
+      let capaData = {};
 
-      function normalize(value) {
-        return String(value || "")
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[^a-z0-9]/g, "");
-      }
-
-      function escapeHTML(value) {
-        return String(value ?? "")
+      /* ======================================================================
+         UTILITAIRES
+         ====================================================================== */
+      function escapeHTML(val) {
+        return String(val ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -1184,102 +1671,199 @@
           .replace(/'/g, "&#039;");
       }
 
-      function getQuestionId(question, index) {
-        return String(getValue(question, ["id"], `Q${index + 1}`));
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
       }
 
-      function getQuestionTitle(question) {
-        return getValue(
-          question,
-          ["question", "title", "label", "text"],
-          "Question d'audit"
-        );
+      function identifyStatus(label) {
+        const s = String(label || "").toLowerCase();
+        if (s.includes("non conforme")) return "nonconforme";
+        if (s.includes("vérifier") || s.includes("verifier")) return "averifier";
+        if (s.includes("non applicable")) return "nonapplicable";
+        if (s.includes("conforme")) return "conforme";
+        return "";
       }
 
-      function getCategoryId(question) {
-        return String(
-          getValue(question, ["categoryId", "category_id", "category"], "")
-        );
+      function isOverdue(dateStr, actionStatus) {
+        if (!dateStr || actionStatus === "Clôturé") return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const due = new Date(dateStr + "T00:00:00");
+        return due < today;
       }
 
-      function getCategoryName(category) {
-        return getValue(
-          category,
-          ["name", "title", "label", "category"],
-          "Catégorie"
-        );
+      function getCategoryName(catId) {
+        const found = categories.find(c => String(c.id) === String(catId));
+        return found ? found.name : "Catégorie";
       }
 
-      function getQuestionCategory(question) {
-        const categoryId = getCategoryId(question);
+      function getEffectiveAnswer(q) {
+        if (installationScope === "ev" && q.scopeGroup === "B") {
+          return "Non applicable";
+        }
+        return answers[q.id] || "";
+      }
 
-        let found = categories.find(category => {
-          const id = String(
-            getValue(category, ["id", "categoryId", "value"], "")
-          );
-          return id === categoryId;
+      function getAppBadgeClass(q) {
+        const t = String(q.applicabilityType || "").toLowerCase();
+        if (t.includes("industriel")) return "badge-app-industriel";
+        if (t.includes("conditionnel")) return "badge-app-conditionnel";
+        return "badge-app-tous";
+      }
+
+      /* ======================================================================
+         STOCKAGE LOCAL
+         ====================================================================== */
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            installationScope, answers, observations, capaData, currentIndex, updatedAt: new Date().toISOString()
+          }));
+          const el = document.getElementById("saveStatus");
+          if (el) el.textContent = "Sauvegarde auto";
+        } catch (e) {
+          console.warn("Sauvegarde impossible", e);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const data = raw ? JSON.parse(raw) : DEMO_STATE;
+          installationScope = data.installationScope || "industrial";
+          answers = { ...(data.answers || {}) };
+          observations = { ...(data.observations || {}) };
+          capaData = { ...(data.capaData || {}) };
+          currentIndex = Number.isInteger(data.currentIndex) && data.currentIndex < questions.length ? data.currentIndex : 0;
+        } catch (e) {
+          answers = { ...DEMO_STATE.answers };
+          observations = { ...DEMO_STATE.observations };
+          capaData = { ...DEMO_STATE.capaData };
+        }
+      }
+
+      /* ======================================================================
+         CALCULS & KPI
+         ====================================================================== */
+      function computeStats() {
+        const stats = {
+          total: questions.length, traitees: 0, conforme: 0, nonconforme: 0,
+          averifier: 0, nonapplicable: 0, criticalCount: 0, overdueCount: 0
+        };
+        questions.forEach(q => {
+          const st = identifyStatus(getEffectiveAnswer(q));
+          if (!st) return;
+          stats.traitees++;
+          stats[st]++;
+          if (st === "nonconforme" || st === "averifier") {
+            const c = capaData[q.id] || {};
+            if (c.criticality === "Critique" && st === "nonconforme") stats.criticalCount++;
+            if (isOverdue(c.dueDate, c.status)) stats.overdueCount++;
+          }
+        });
+        const applicables = stats.conforme + stats.nonconforme + stats.averifier;
+        stats.complianceRate = applicables ? Math.round((stats.conforme / applicables) * 100) : 0;
+        return stats;
+      }
+
+      function updateSidebarStats() {
+        const stats = computeStats();
+        const pct = stats.total ? Math.round((stats.traitees / stats.total) * 100) : 0;
+        document.getElementById("progressPercent").textContent = pct + " %";
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressCaption").textContent =
+          `${stats.traitees} question${stats.traitees > 1 ? "s" : ""} traitée${stats.traitees > 1 ? "s" : ""} sur ${stats.total}`;
+        document.getElementById("countConforme").textContent = stats.conforme;
+        document.getElementById("countNonConforme").textContent = stats.nonconforme;
+        document.getElementById("countAVerifier").textContent = stats.averifier;
+        document.getElementById("countNonApplicable").textContent = stats.nonapplicable;
+
+        const badge = document.getElementById("headerNcBadge");
+        if (stats.nonconforme > 0) {
+          badge.style.display = "inline-block";
+          badge.textContent = stats.nonconforme;
+        } else {
+          badge.style.display = "none";
+        }
+
+        document.getElementById("scopeIndustrial").classList.toggle("active", installationScope === "industrial");
+        document.getElementById("scopeEV").classList.toggle("active", installationScope === "ev");
+      }
+
+      /* ======================================================================
+         NAVIGATION & CATÉGORIES
+         ====================================================================== */
+      function renderCategories() {
+        const list = document.getElementById("categoryList");
+        const mobileSelect = document.getElementById("mobileCategorySelect");
+        const currentCatId = questions[currentIndex] ? questions[currentIndex].categoryId : null;
+
+        list.innerHTML = "";
+        mobileSelect.innerHTML = "";
+
+        categories.forEach(cat => {
+          const catQuestions = questions.filter(q => String(q.categoryId) === String(cat.id));
+          const answered = catQuestions.filter(q => Boolean(identifyStatus(getEffectiveAnswer(q)))).length;
+          const firstIdx = questions.findIndex(q => String(q.categoryId) === String(cat.id));
+          const isActive = activeView === "audit" && String(cat.id) === String(currentCatId);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `category-button${isActive ? " active" : ""}`;
+          btn.disabled = firstIdx < 0;
+          btn.innerHTML = `
+            <span class="category-name">${escapeHTML(cat.name)}</span>
+            <span class="category-count">${answered}/${catQuestions.length}</span>
+          `;
+          btn.addEventListener("click", () => {
+            currentIndex = firstIdx;
+            saveState();
+            renderAll();
+          });
+          list.appendChild(btn);
+
+          if (firstIdx >= 0) {
+            const opt = document.createElement("option");
+            opt.value = String(firstIdx);
+            opt.textContent = `${cat.name} (${answered}/${catQuestions.length})`;
+            if (isActive) opt.selected = true;
+            mobileSelect.appendChild(opt);
+          }
         });
 
-        if (!found) {
-          found = categories.find(category =>
-            normalize(getCategoryName(category)) === normalize(categoryId)
-          );
-        }
-
-        return found
-          ? getCategoryName(found)
-          : (categoryId || "Autres exigences");
+        mobileSelect.onchange = e => {
+          currentIndex = Number(e.target.value);
+          saveState();
+          renderAll();
+        };
       }
 
-      /* AFFICHAGE DES CONTENUS */
-
-      function renderContent(value) {
-        if (value === undefined || value === null || value === "") {
-          return "";
-        }
-
-        if (Array.isArray(value)) {
-          return "<ul>" + value.map(item => {
-            if (typeof item === "object" && item !== null) {
-              return `<li>${renderObject(item)}</li>`;
-            }
-            return `<li>${escapeHTML(item)}</li>`;
-          }).join("") + "</ul>";
-        }
-
-        if (typeof value === "object") {
-          return renderObject(value);
-        }
-
-        return `<p>${escapeHTML(value).replace(/\n/g, "<br>")}</p>`;
+      function switchView(view) {
+        activeView = view;
+        document.querySelectorAll(".view-tab").forEach(tab => {
+          tab.classList.toggle("active", tab.getAttribute("data-view") === view);
+        });
+        ["audit", "summary", "calc", "export"].forEach(v => {
+          document.getElementById(`view-${v}`).style.display = v === view ? "block" : "none";
+        });
+        document.getElementById("mainLayout").classList.toggle("full-width", view !== "audit");
+        document.getElementById("bottomNav").style.display = view === "audit" ? "flex" : "none";
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function renderObject(object) {
-        return Object.entries(object).map(([key, value]) => {
-          const label = escapeHTML(key);
-
-          if (Array.isArray(value)) {
-            return `<p><strong>${label}</strong></p>${renderContent(value)}`;
-          }
-
-          if (typeof value === "object" && value !== null) {
-            return `<p><strong>${label}</strong></p>${renderObject(value)}`;
-          }
-
-          return `<p><strong>${label} :</strong> ${escapeHTML(value)}</p>`;
-        }).join("");
-      }
-
-      function createInfoPanel(title, icon, content, extraClass = "") {
-        if (
-          content === undefined ||
-          content === null ||
-          content === "" ||
-          (Array.isArray(content) && content.length === 0)
-        ) {
-          return "";
-        }
-
+      /* ======================================================================
+         VUE 1 : QUESTION D'AUDIT
+         ====================================================================== */
+      function renderInfoSubPanel(title, icon, content, extraClass = "") {
+        if (!content || (Array.isArray(content) && !content.length)) return "";
+        const body = Array.isArray(content)
+          ? `<ul>${content.map(i => `<li>${escapeHTML(i)}</li>`).join("")}</ul>`
+          : `<p>${escapeHTML(content)}</p>`;
         return `
           <details class="info-panel ${extraClass}">
             <summary>
@@ -1289,679 +1873,482 @@
               </span>
               <span class="chevron">⌄</span>
             </summary>
-            <div class="panel-content">
-              ${renderContent(content)}
-            </div>
+            <div class="panel-content">${body}</div>
           </details>
         `;
       }
 
-      /* RECONNAISSANCE DES RÉPONSES */
+      function renderQuestion() {
+        const container = document.getElementById("auditApp");
+        const q = questions[currentIndex];
+        if (!q) return;
 
-      function identifyStatus(value) {
-        const normalized = normalize(value);
-
-        if (
-          normalized.includes("nonconforme") ||
-          normalized === "nc"
-        ) {
-          return "nonconforme";
-        }
-
-        if (
-          normalized.includes("averifier") ||
-          normalized.includes("verification") ||
-          normalized === "av"
-        ) {
-          return "averifier";
-        }
-
-        if (
-          normalized.includes("nonapplicable") ||
-          normalized === "na"
-        ) {
-          return "nonapplicable";
-        }
-
-        if (
-          normalized.includes("conforme") ||
-          normalized === "c"
-        ) {
-          return "conforme";
-        }
-
-        return "";
-      }
-
-      function getQuestionAnswerOptions() {
-        if (Array.isArray(window.ANSWER_OPTIONS) && window.ANSWER_OPTIONS.length) {
-          return window.ANSWER_OPTIONS.map(option => {
-            if (typeof option === "string") {
-              return {
-                label: option,
-                status: identifyStatus(option),
-                icon: ""
-              };
-            }
-
-            const label = getValue(option, ["label", "name", "text", "value"], "");
-
-            return {
-              label,
-              status: identifyStatus(label),
-              icon: ""
-            };
-          });
-        }
-
-        return ANSWERS;
-      }
-
-      /* SAUVEGARDE LOCALE */
-
-      function saveData() {
-        try {
-          const data = {
-            answers,
-            observations,
-            actionNotes,
-            currentIndex,
-            updatedAt: new Date().toISOString()
-          };
-
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-
-          const status = document.getElementById("saveStatus");
-          if (status) status.textContent = "Modifications enregistrées";
-        } catch (error) {
-          console.warn("Sauvegarde locale impossible :", error);
-          const status = document.getElementById("saveStatus");
-          if (status) status.textContent = "Sauvegarde indisponible";
-        }
-      }
-
-      function loadData() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (!saved) return;
-
-          const data = JSON.parse(saved);
-
-          answers = data.answers || {};
-          observations = data.observations || {};
-          actionNotes = data.actionNotes || {};
-
-          if (
-            Number.isInteger(data.currentIndex) &&
-            data.currentIndex >= 0
-          ) {
-            currentIndex = data.currentIndex;
-          }
-        } catch (error) {
-          console.warn("Impossible de récupérer la sauvegarde :", error);
-        }
-      }
-
-      /* PROGRESSION ET COMPTEURS */
-
-      function getStats() {
-        const stats = {
-          total: questions.length,
-          traitees: 0,
-          conforme: 0,
-          nonconforme: 0,
-          averifier: 0,
-          nonapplicable: 0
+        const isAutoNA = installationScope === "ev" && q.scopeGroup === "B";
+        const effectiveLabel = getEffectiveAnswer(q);
+        const status = identifyStatus(effectiveLabel);
+        const catName = getCategoryName(q.categoryId);
+        const capa = capaData[q.id] || {
+          action: "", cause: "Méthode", owner: "", dueDate: "", criticality: "Majeure", status: "À faire"
         };
 
-        questions.forEach((question, index) => {
-          const id = getQuestionId(question, index);
-          const status = identifyStatus(answers[id]);
+        document.getElementById("breadcrumbCategory").textContent = catName;
+        document.getElementById("questionPosition").textContent = `Question ${currentIndex + 1} / ${questions.length}`;
+        document.getElementById("bottomInfo").innerHTML =
+          `Question <strong>${currentIndex + 1}</strong> sur <strong>${questions.length}</strong> · <strong>${escapeHTML(q.id)}</strong>`;
 
-          if (!status) return;
-
-          stats.traitees++;
-          stats[status]++;
-        });
-
-        return stats;
-      }
-
-      function updateProgress() {
-        const stats = getStats();
-
-        const percentage = stats.total
-          ? Math.round((stats.traitees / stats.total) * 100)
-          : 0;
-
-        document.getElementById("progressPercent").textContent =
-          percentage + " %";
-
-        document.getElementById("progressFill").style.width =
-          percentage + "%";
-
-        document.getElementById("progressCaption").textContent =
-          `${stats.traitees} question${stats.traitees > 1 ? "s" : ""} traitée${stats.traitees > 1 ? "s" : ""} sur ${stats.total}`;
-
-        document.getElementById("countConforme").textContent = stats.conforme;
-        document.getElementById("countNonConforme").textContent = stats.nonconforme;
-        document.getElementById("countAVerifier").textContent = stats.averifier;
-        document.getElementById("countNonApplicable").textContent = stats.nonapplicable;
-
-        renderCategoryNavigation();
-      }
-
-      /* NAVIGATION DES CATÉGORIES */
-
-      function getCategoryQuestions(category) {
-        return questions
-          .map((question, index) => ({ question, index }))
-          .filter(item => getQuestionCategory(item.question) === category);
-      }
-
-      function renderCategoryNavigation() {
-        const list = document.getElementById("categoryList");
-        const mobileSelect = document.getElementById("mobileCategorySelect");
-
-        const categoryNames = [
-          ...new Set(questions.map(getQuestionCategory))
-        ];
-
-        list.innerHTML = "";
-        mobileSelect.innerHTML = "";
-
-        categoryNames.forEach(categoryName => {
-          const items = getCategoryQuestions(categoryName);
-
-          const done = items.filter(item => {
-            const id = getQuestionId(item.question, item.index);
-            return Boolean(identifyStatus(answers[id]));
-          }).length;
-
-          const active = items.some(item => item.index === currentIndex);
-
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "category-button" + (active ? " active" : "");
-
-          button.innerHTML = `
-            <span class="category-name">${escapeHTML(categoryName)}</span>
-            <span class="category-count">${done}/${items.length}</span>
-          `;
-
-          button.addEventListener("click", () => {
-            if (items.length) goToQuestion(items[0].index);
-          });
-
-          list.appendChild(button);
-
-          const option = document.createElement("option");
-          option.value = categoryName;
-          option.textContent = categoryName;
-          option.selected = active;
-          mobileSelect.appendChild(option);
-        });
-      }
-
-      document.getElementById("mobileCategorySelect")
-        .addEventListener("change", event => {
-          const items = getCategoryQuestions(event.target.value);
-          if (items.length) goToQuestion(items[0].index);
-        });
-
-      /* AFFICHAGE DE LA QUESTION */
-
-      function renderQuestion() {
-        if (!questions.length) {
-          auditApp.innerHTML = `
-            <div class="loading-error">
-              <strong>Aucune question disponible</strong>
-              Vérifie que le fichier data.js contient bien les tableaux
-              CATEGORIES et QUESTIONS.
-            </div>
-          `;
-          return;
+        let bannerHTML = "";
+        if (isAutoNA) {
+          bannerHTML = `<div class="notice neutral"><span class="notice-icon">—</span><div><strong>Non applicable automatiquement (Mode Véhicules électriques)</strong>Cet article relève du point 1.0.2 b réservé aux ateliers de batteries industrielles.</div></div>`;
+        } else if (status === "conforme") {
+          bannerHTML = `<div class="notice success"><span class="notice-icon">✓</span><div><strong>Exigence jugée conforme</strong>Pensez à noter les éléments de preuve consultés ou observés.</div></div>`;
+        } else if (status === "nonconforme") {
+          bannerHTML = `<div class="notice danger"><span class="notice-icon">✕</span><div><strong>Non-conformité identifiée</strong>Documentez l'écart et renseignez le plan d'action correctif (CAPA) ci-dessous.</div></div>`;
+        } else if (status === "averifier") {
+          bannerHTML = `<div class="notice warning"><span class="notice-icon">⌕</span><div><strong>Point à vérifier</strong>Complément d'investigation requis avant validation définitive.</div></div>`;
+        } else if (status === "nonapplicable") {
+          bannerHTML = `<div class="notice neutral"><span class="notice-icon">—</span><div><strong>Exigence non applicable</strong>Indiquez la justification ci-dessous.</div></div>`;
         }
 
-        currentIndex = Math.max(
-          0,
-          Math.min(currentIndex, questions.length - 1)
-        );
+        const buttonsHTML = ANSWERS.map(opt => `
+          <button type="button" class="answer-option${status === opt.status ? " selected" : ""}" data-status="${opt.status}" data-label="${opt.label}" ${isAutoNA ? "disabled" : ""}>
+            <span>${opt.icon}</span><span>${escapeHTML(opt.label)}</span>
+          </button>
+        `).join("");
 
-        const question = questions[currentIndex];
-        const id = getQuestionId(question, currentIndex);
-        const title = getQuestionTitle(question);
-        const categoryName = getQuestionCategory(question);
+        const showCapa = !isAutoNA && (status === "nonconforme" || status === "averifier");
 
-        const applicability = getValue(
-          question,
-          ["applicability", "applicabilite", "scope"],
-          ""
-        );
-
-        const explanation = getValue(
-          question,
-          ["explanation", "understanding", "comprehension"],
-          ""
-        );
-
-        const criteria = getValue(
-          question,
-          ["verificationCriteria", "verification_criteria", "criteria", "criteres"],
-          ""
-        );
-
-        const evidence = getValue(
-          question,
-          ["evidence", "proof", "preuves", "documents"],
-          ""
-        );
-
-        const actions = getValue(
-          question,
-          ["correctiveActions", "corrective_actions", "actions", "actionsCorrectives"],
-          ""
-        );
-
-        const reference = getValue(
-          question,
-          ["reference", "regulatoryReference", "regulatory_reference", "reglementation"],
-          ""
-        );
-
-        const conditionalDetails = getValue(
-          question,
-          ["conditionalDetails", "conditional_details", "details"],
-          ""
-        );
-
-        const selectedStatus = identifyStatus(answers[id]);
-        const answerOptions = getQuestionAnswerOptions();
-
-        const answerButtons = answerOptions.map(option => {
-          const status = option.status || identifyStatus(option.label);
-          const selected = status && status === selectedStatus;
-
-          return `
-            <button
-              type="button"
-              class="answer-option ${selected ? "selected" : ""}"
-              data-answer="${escapeHTML(option.label)}"
-              data-status="${escapeHTML(status)}"
-              aria-pressed="${selected ? "true" : "false"}"
-            >
-              ${option.icon ? `<span class="answer-icon">${escapeHTML(option.icon)}</span>` : ""}
-              <span>${escapeHTML(option.label)}</span>
-            </button>
-          `;
-        }).join("");
-
-        let dynamicHTML = "";
-
-        if (selectedStatus === "conforme") {
-          dynamicHTML = `
-            <div class="notice success">
-              <div>✓</div>
-              <div>
-                <strong>Exigence déclarée conforme</strong>
-                Vous pouvez ajouter une observation ou une preuve si nécessaire.
-              </div>
-            </div>
-
-            <div class="field-block">
-              <label for="observationField">Observation / Commentaire</label>
-              <p class="field-help">
-                Facultatif : précisez les éléments constatés ou les documents consultés.
-              </p>
-              <textarea
-                id="observationField"
-                data-field="observation"
-                placeholder="Saisir une observation..."
-              >${escapeHTML(observations[id] || "")}</textarea>
-            </div>
-          `;
-        }
-
-        else if (selectedStatus === "nonconforme") {
-          dynamicHTML = `
-            <div class="notice danger">
-              <div>!</div>
-              <div>
-                <strong>Non-conformité identifiée</strong>
-                Décrivez précisément l'écart constaté et renseignez les actions retenues.
-                Les critères, preuves et propositions sont disponibles dans les informations complémentaires.
-              </div>
-            </div>
-
-            <div class="field-block">
-              <label for="observationField">Description de la non-conformité *</label>
-              <p class="field-help">
-                Décrivez le constat, les éléments observés et les justificatifs manquants.
-              </p>
-              <textarea
-                id="observationField"
-                data-field="observation"
-                placeholder="Décrire l'écart constaté..."
-              >${escapeHTML(observations[id] || "")}</textarea>
-            </div>
-
-            <div class="field-block">
-              <label for="actionField">Actions à mettre en œuvre</label>
-              <p class="field-help">
-                Précisez les mesures correctives retenues, le responsable ou l'échéance si connus.
-              </p>
-              <textarea
-                id="actionField"
-                data-field="action"
-                placeholder="Décrire les actions retenues..."
-              >${escapeHTML(actionNotes[id] || "")}</textarea>
-            </div>
-          `;
-        }
-
-        else if (selectedStatus === "averifier") {
-          dynamicHTML = `
-            <div class="notice warning">
-              <div>⌕</div>
-              <div>
-                <strong>Vérification complémentaire nécessaire</strong>
-                Consultez les informations complémentaires pour confirmer la situation.
-              </div>
-            </div>
-
-            <div class="field-block">
-              <label for="observationField">Vérifications à réaliser / Observations</label>
-              <p class="field-help">
-                Indiquez les documents à consulter, les personnes à interroger ou les contrôles restant à effectuer.
-              </p>
-              <textarea
-                id="observationField"
-                data-field="observation"
-                placeholder="Préciser les vérifications nécessaires..."
-              >${escapeHTML(observations[id] || "")}</textarea>
-            </div>
-          `;
-        }
-
-        else if (selectedStatus === "nonapplicable") {
-          dynamicHTML = `
-            <div class="notice neutral">
-              <div>—</div>
-              <div>
-                <strong>Exigence déclarée non applicable</strong>
-                Justifiez pourquoi cette exigence ne concerne pas l'installation auditée.
-              </div>
-            </div>
-
-            <div class="field-block">
-              <label for="observationField">Justification de la non-applicabilité *</label>
-              <p class="field-help">
-                Expliquez les raisons pour lesquelles cette exigence ne s'applique pas.
-              </p>
-              <textarea
-                id="observationField"
-                data-field="observation"
-                placeholder="Justifier la non-applicabilité..."
-              >${escapeHTML(observations[id] || "")}</textarea>
-            </div>
-          `;
-        }
-
-        else {
-          dynamicHTML = `
-            <div class="empty-state">
-              Sélectionnez une réponse pour afficher les champs adaptés à votre évaluation.
-              Les critères, preuves et références restent accessibles dans les informations complémentaires.
-            </div>
-          `;
-        }
-
-        /*
-          Tous les détails sont regroupés ici.
-          Ils sont masqués par défaut et ne sont donc plus répétés
-          dans la zone dynamique en cas de non-conformité.
-        */
-
-        const additionalPanels = `
-          ${createInfoPanel("Comprendre l'exigence", "i", explanation)}
-          ${createInfoPanel("Critères de vérification", "☷", criteria)}
-          ${createInfoPanel("Éléments de preuve attendus", "▤", evidence)}
-          ${createInfoPanel("Actions correctives proposées", "↗", actions, "action-panel")}
-          ${createInfoPanel("Référence réglementaire", "§", reference)}
-          ${createInfoPanel("Précisions et conditions d'application", "⌕", conditionalDetails)}
-        `;
-
-        const hasAdditionalInfo = Boolean(additionalPanels.trim());
-
-        auditApp.innerHTML = `
+        container.innerHTML = `
           <section class="workspace">
-
             <div class="question-header">
               <div class="question-meta">
-                <span class="question-code">${escapeHTML(id)}</span>
-                ${applicability
-                  ? `<span class="applicability-tag">${escapeHTML(applicability)}</span>`
-                  : ""}
+                <span class="badge badge-code">${escapeHTML(q.id)}</span>
+                <span class="badge badge-category">${escapeHTML(catName)}</span>
+                <span class="badge ${getAppBadgeClass(q)}">${escapeHTML(q.applicabilityType || "Tous (1.0.2 a)")}</span>
               </div>
-
-              <h2>${escapeHTML(title)}</h2>
+              <h2>${escapeHTML(q.question)}</h2>
             </div>
 
             <div class="question-body">
-
-              <div class="section-label">Votre évaluation</div>
-
-              <div class="answer-grid">
-                ${answerButtons}
-              </div>
+              <div class="section-label">Évaluation de l'exigence</div>
+              <div class="answer-grid">${buttonsHTML}</div>
 
               <div class="dynamic-area">
-                ${dynamicHTML}
+                ${bannerHTML}
+
+                <div class="field-block">
+                  <label for="obsInput">Constat d'audit / Observations / Justification</label>
+                  <div class="field-help">Notez les preuves consultées, les relevés terrain ou la justification N/A.</div>
+                  <textarea id="obsInput" placeholder="Ex. : Registre vérifié le..., contrôle électrique conforme..."></textarea>
+                </div>
+
+                ${showCapa ? `
+                  <div class="field-block capa-block">
+                    <label for="capaAction">Plan d'action correctif / préventif (CAPA)</label>
+                    <div class="field-help">Synchronisé automatiquement avec l'onglet Synthèse &amp; KPI.</div>
+                    <textarea id="capaAction" placeholder="Décrivez l'action corrective à mettre en œuvre..."></textarea>
+                    <div class="capa-grid">
+                      <div class="capa-field">
+                        <label for="capaCause">Cause (5M)</label>
+                        <select id="capaCause" class="input-select">
+                          <option value="Main-d'œuvre">Main-d'œuvre</option>
+                          <option value="Matériel">Matériel</option>
+                          <option value="Méthode">Méthode</option>
+                          <option value="Milieu">Milieu</option>
+                          <option value="Matière">Matière</option>
+                        </select>
+                      </div>
+                      <div class="capa-field">
+                        <label for="capaOwner">Pilote</label>
+                        <input type="text" id="capaOwner" class="input-text" placeholder="Ex. : Resp. HSE">
+                      </div>
+                      <div class="capa-field">
+                        <label for="capaDate">Échéance</label>
+                        <input type="date" id="capaDate" class="input-text">
+                      </div>
+                      <div class="capa-field">
+                        <label for="capaCrit">Criticité</label>
+                        <select id="capaCrit" class="input-select">
+                          <option value="Mineure">Mineure</option>
+                          <option value="Majeure">Majeure</option>
+                          <option value="Critique">Critique</option>
+                        </select>
+                      </div>
+                      <div class="capa-field">
+                        <label for="capaStatus">Statut de l'action</label>
+                        <select id="capaStatus" class="input-select">
+                          <option value="À faire">À faire</option>
+                          <option value="En cours">En cours</option>
+                          <option value="Clôturé">Clôturé</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                ` : ""}
               </div>
 
-              ${hasAdditionalInfo ? `
-                <details class="additional-info">
-                  <summary>
-                    <span class="additional-summary-left">
-                      <span class="additional-icon">☷</span>
-                      <span>Informations complémentaires</span>
-                    </span>
-                    <span class="additional-chevron">⌄</span>
-                  </summary>
-
-                  <div class="additional-content">
-                    ${additionalPanels}
-                  </div>
-                </details>
-              ` : ""}
-
+              <details class="additional-info">
+                <summary>
+                  <span class="additional-summary-left">
+                    <span class="additional-icon">☰</span>
+                    <span>Aide réglementaire, preuves et conduite à tenir</span>
+                  </span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="additional-content">
+                  ${renderInfoSubPanel("Explication & contexte", "ℹ", q.explanation)}
+                  ${renderInfoSubPanel("Critères de vérification", "☑", q.verificationCriteria)}
+                  ${renderInfoSubPanel("Preuves attendues", "▤", q.evidence)}
+                  ${renderInfoSubPanel("Conduite à tenir / Actions correctives", "!", q.correctiveActions, "action-panel")}
+                  ${renderInfoSubPanel("Référence réglementaire", "§", q.reference)}
+                </div>
+              </details>
             </div>
           </section>
         `;
 
-        document.getElementById("breadcrumbCategory").textContent = categoryName;
-
-        document.getElementById("questionPosition").textContent =
-          `Question ${currentIndex + 1} / ${questions.length}`;
-
-        document.getElementById("bottomInfo").innerHTML =
-          `Question <strong>${currentIndex + 1}</strong> sur ${questions.length}`;
-
-        document.getElementById("previousButton").disabled =
-          currentIndex === 0;
-
-        const nextButton = document.getElementById("nextButton");
-        nextButton.style.display = "";
-
-        if (currentIndex === questions.length - 1) {
-          nextButton.textContent = "Terminer l'audit";
-          nextButton.classList.add("btn-finish");
-        } else {
-          nextButton.textContent = "Question suivante →";
-          nextButton.classList.remove("btn-finish");
-        }
-
-        renderCategoryNavigation();
-        updateProgress();
-      }
-
-      /* INTERACTIONS */
-
-      auditApp.addEventListener("click", event => {
-        const button = event.target.closest("[data-answer]");
-        if (!button) return;
-
-        const question = questions[currentIndex];
-        const id = getQuestionId(question, currentIndex);
-
-        answers[id] = button.dataset.answer;
-
-        saveData();
-        renderQuestion();
-      });
-
-      auditApp.addEventListener("input", event => {
-        const field = event.target.dataset.field;
-        if (!field) return;
-
-        const question = questions[currentIndex];
-        const id = getQuestionId(question, currentIndex);
-
-        if (field === "observation") {
-          observations[id] = event.target.value;
-        }
-
-        if (field === "action") {
-          actionNotes[id] = event.target.value;
-        }
-
-        const status = document.getElementById("saveStatus");
-        if (status) status.textContent = "Enregistrement...";
-
-        saveData();
-      });
-
-      function goToQuestion(index) {
-        if (index < 0 || index >= questions.length) return;
-
-        currentIndex = index;
-        saveData();
-        renderQuestion();
-
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      }
-
-      document.getElementById("previousButton")
-        .addEventListener("click", () => {
-          goToQuestion(currentIndex - 1);
+        const obsInput = document.getElementById("obsInput");
+        obsInput.value = observations[q.id] || "";
+        obsInput.addEventListener("input", e => {
+          observations[q.id] = e.target.value;
+          saveState();
         });
 
-      document.getElementById("nextButton")
-        .addEventListener("click", () => {
-          if (currentIndex < questions.length - 1) {
-            goToQuestion(currentIndex + 1);
-            return;
-          }
+        if (showCapa) {
+          const actionEl = document.getElementById("capaAction");
+          const causeEl = document.getElementById("capaCause");
+          const ownerEl = document.getElementById("capaOwner");
+          const dateEl = document.getElementById("capaDate");
+          const critEl = document.getElementById("capaCrit");
+          const statusEl = document.getElementById("capaStatus");
 
-          const stats = getStats();
+          actionEl.value = capa.action || "";
+          causeEl.value = capa.cause || "Méthode";
+          ownerEl.value = capa.owner || "";
+          dateEl.value = capa.dueDate || "";
+          critEl.value = capa.criticality || "Majeure";
+          statusEl.value = capa.status || "À faire";
 
-          auditApp.innerHTML = `
-            <section class="workspace">
-              <div class="question-body" style="padding:30px">
-                <div class="notice success">
-                  <div>✓</div>
-                  <div>
-                    <strong>Vous avez atteint la fin de l'audit.</strong>
-                    Vos réponses sont enregistrées dans ce navigateur.
-                  </div>
-                </div>
+          const sync = () => {
+            capaData[q.id] = {
+              action: actionEl.value,
+              cause: causeEl.value,
+              owner: ownerEl.value,
+              dueDate: dateEl.value,
+              criticality: critEl.value,
+              status: statusEl.value
+            };
+            saveState();
+          };
+          [actionEl, causeEl, ownerEl, dateEl, critEl, statusEl].forEach(el => el.addEventListener("input", sync));
+        }
 
-                <h2 style="font-family:Manrope,sans-serif;font-size:19px;margin:25px 0 15px">
-                  Synthèse des réponses
-                </h2>
+        container.querySelectorAll(".answer-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (isAutoNA) return;
+            const label = btn.getAttribute("data-label");
+            if (answers[q.id] === label) delete answers[q.id];
+            else answers[q.id] = label;
+            saveState();
+            renderAll();
+          });
+        });
 
-                <div class="details-list">
-                  <div class="field-block">
-                    <strong>${stats.traitees} / ${stats.total}</strong>
-                    <p class="field-help">Questions traitées</p>
-                  </div>
-                  <div class="field-block">
-                    <strong>${stats.conforme}</strong>
-                    <p class="field-help">Conformes</p>
-                  </div>
-                  <div class="field-block">
-                    <strong>${stats.nonconforme}</strong>
-                    <p class="field-help">Non conformes</p>
-                  </div>
-                  <div class="field-block">
-                    <strong>${stats.averifier}</strong>
-                    <p class="field-help">À vérifier</p>
-                  </div>
-                  <div class="field-block">
-                    <strong>${stats.nonapplicable}</strong>
-                    <p class="field-help">Non applicables</p>
-                  </div>
-                  <div class="field-block">
-                    <strong>${stats.total - stats.traitees}</strong>
-                    <p class="field-help">Sans réponse</p>
-                  </div>
-                </div>
+        document.getElementById("previousButton").disabled = currentIndex === 0;
+        document.getElementById("nextButton").textContent =
+          currentIndex >= questions.length - 1 ? "Voir la synthèse →" : "Question suivante →";
+      }
 
-                <p style="color:#73817B;font-size:12px;line-height:1.6;margin-top:18px">
-                  Cette synthèse est indicative. Elle ne constitue pas un rapport d'audit final.
-                </p>
+      /* ======================================================================
+         VUE 2 : SYNTHÈSE & KPI
+         ====================================================================== */
+      function renderSummary() {
+        const stats = computeStats();
+        const container = document.getElementById("summaryApp");
 
-                <button class="btn btn-primary" id="returnToAudit" type="button">
-                  Revenir à l'audit
-                </button>
+        const catBarsHTML = categories.map(cat => {
+          const qs = questions.filter(q => String(q.categoryId) === String(cat.id));
+          if (!qs.length) return "";
+          const appQs = qs.filter(q => {
+            const st = identifyStatus(getEffectiveAnswer(q));
+            return st === "conforme" || st === "nonconforme" || st === "averifier";
+          });
+          const okQs = appQs.filter(q => identifyStatus(getEffectiveAnswer(q)) === "conforme").length;
+          const pct = appQs.length ? Math.round((okQs / appQs.length) * 100) : 0;
+          return `
+            <div class="cat-bar-row">
+              <div class="cat-bar-top">
+                <span>${escapeHTML(cat.name)}</span>
+                <span>${appQs.length ? `${pct} % conforme (${okQs}/${appQs.length})` : "Non évalué"}</span>
               </div>
-            </section>
-          `;
-
-          document.getElementById("returnToAudit")
-            .addEventListener("click", () => {
-              goToQuestion(0);
-            });
-
-          document.getElementById("previousButton").disabled = false;
-          document.getElementById("nextButton").style.display = "none";
-        });
-
-      /* INITIALISATION */
-
-      function initialize() {
-        if (!Array.isArray(window.QUESTIONS) || !window.QUESTIONS.length) {
-          auditApp.innerHTML = `
-            <div class="loading-error">
-              <strong>Les questions n'ont pas été chargées.</strong>
-              Vérifie que le fichier data.js se trouve dans le même dossier
-              que index.html et qu'il contient bien le tableau QUESTIONS.
+              <div class="cat-bar-track">
+                <div class="cat-bar-fill" style="width:${pct}%"></div>
+              </div>
             </div>
           `;
-          return;
-        }
+        }).join("");
 
-        questions = window.QUESTIONS;
+        const allFlagged = questions.filter(q => {
+          const st = identifyStatus(getEffectiveAnswer(q));
+          return st === "nonconforme" || st === "averifier";
+        });
 
-        categories = Array.isArray(window.CATEGORIES)
-          ? window.CATEGORIES
-          : [];
+        const filteredFlagged = allFlagged.filter(q => {
+          const st = identifyStatus(getEffectiveAnswer(q));
+          const c = capaData[q.id] || {};
+          if (summaryFilter === "Non conforme") return st === "nonconforme";
+          if (summaryFilter === "À vérifier") return st === "averifier";
+          if (summaryFilter === "Critique") return c.criticality === "Critique";
+          if (summaryFilter === "En retard") return isOverdue(c.dueDate, c.status);
+          return true;
+        });
 
-        loadData();
+        const filters = ["Tous", "Non conforme", "À vérifier", "Critique", "En retard"];
+        const filterBarHTML = filters.map(f =>
+          `<button type="button" class="filter-pill${summaryFilter === f ? " active" : ""}" data-filter="${f}">${f}</button>`
+        ).join("");
 
-        currentIndex = Math.min(currentIndex, questions.length - 1);
+        const rowsHTML = filteredFlagged.length
+          ? `<div class="table-wrap"><table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code / Thème</th>
+                  <th>Statut</th>
+                  <th>Criticité</th>
+                  <th>Pilote</th>
+                  <th>Échéance</th>
+                  <th>Action corrective (5M)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredFlagged.map(q => {
+                  const st = identifyStatus(getEffectiveAnswer(q));
+                  const c = capaData[q.id] || {};
+                  const overdue = isOverdue(c.dueDate, c.status);
+                  const idx = questions.findIndex(x => x.id === q.id);
+                  return `
+                    <tr>
+                      <td><strong>${escapeHTML(q.id)}</strong><br><span style="color:var(--muted);font-size:11px;">${escapeHTML(getCategoryName(q.categoryId))}</span></td>
+                      <td><span class="badge ${st === "nonconforme" ? "badge-status-nonconforme" : "badge-status-averifier"}">${escapeHTML(getEffectiveAnswer(q))}</span></td>
+                      <td><span class="badge ${c.criticality === "Critique" ? "badge-status-nonconforme" : "badge-category"}">${escapeHTML(c.criticality || "—")}</span></td>
+                      <td>${escapeHTML(c.owner || "—")}</td>
+                      <td>${escapeHTML(c.dueDate || "—")}${overdue ? `<br><span class="badge badge-overdue" style="margin-top:4px;">EN RETARD</span>` : ""}</td>
+                      <td>${escapeHTML(c.action || "—")}${c.cause ? `<br><span style="color:var(--muted);font-size:11px;">Cause : ${escapeHTML(c.cause)}</span>` : ""}</td>
+                      <td><button type="button" class="btn btn-sm" data-jump="${idx}">Ouvrir →</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table></div>`
+          : `<div class="empty-state">Aucun écart ne correspond au filtre sélectionné.</div>`;
 
-        renderQuestion();
-        updateProgress();
+        container.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Taux de conformité global</div>
+              <div class="kpi-value success">${stats.complianceRate} %</div>
+              <div class="kpi-sub">Sur les exigences applicables évaluées</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Non-conformités critiques</div>
+              <div class="kpi-value danger">${stats.criticalCount}</div>
+              <div class="kpi-sub">Priorité immédiate</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Actions en retard</div>
+              <div class="kpi-value warning">${stats.overdueCount}</div>
+              <div class="kpi-sub">Échéance dépassée (non clôturée)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avancement</div>
+              <div class="kpi-value">${stats.traitees} / ${stats.total}</div>
+              <div class="kpi-sub">Questions traitées</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Taux de conformité par thème</h3>
+            ${catBarsHTML}
+          </div>
+
+          <div class="panel-card">
+            <h3>Table des écarts &amp; Plan d'actions (CAPA)</h3>
+            <div class="filter-bar">${filterBarHTML}</div>
+            ${rowsHTML}
+          </div>
+        `;
+
+        container.querySelectorAll("[data-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            summaryFilter = btn.getAttribute("data-filter");
+            renderSummary();
+          });
+        });
+        container.querySelectorAll("[data-jump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentIndex = Number(btn.getAttribute("data-jump"));
+            switchView("audit");
+          });
+        });
       }
 
-      initialize();
+      /* ======================================================================
+         VUE 3 : CALCULATEUR VENTILATION
+         ====================================================================== */
+      function updateCalculator() {
+        const coeff = parseFloat(document.getElementById("calcBatteryType").value) || 0.05;
+        const n = parseFloat(document.getElementById("calcElements").value) || 0;
+        const I = parseFloat(document.getElementById("calcCurrent").value) || 0;
+        const measured = parseFloat(document.getElementById("calcMeasured").value) || 0;
 
+        const required = coeff * n * I;
+        const diff = measured - required;
+        const isOk = measured >= required && required > 0;
+
+        document.getElementById("calcRequired").textContent = required.toFixed(1).replace(".", ",") + " m³/h";
+        document.getElementById("calcMargin").textContent =
+          (diff >= 0 ? "Marge disponible : +" : "Déficit d'extraction : ") +
+          diff.toFixed(1).replace(".", ",") + " m³/h";
+
+        const box = document.getElementById("calcResultBox");
+        const verdict = document.getElementById("calcVerdict");
+        box.className = "result-box " + (isOk ? "conforme" : "nonconforme");
+        verdict.className = "result-verdict " + (isOk ? "verdict-ok" : "verdict-ko");
+        verdict.textContent = isOk ? "CONFORME" : "NON-CONFORME";
+      }
+
+      /* ======================================================================
+         VUE 4 : EXPORTS CSV & JSON
+         ====================================================================== */
+      function exportCSV() {
+        const headers = ["Code", "Thème", "Applicabilité", "Question", "Statut", "Observation", "Action CAPA", "Cause 5M", "Pilote", "Échéance", "Criticité", "Statut Action"];
+        const rows = questions.map(q => {
+          const c = capaData[q.id] || {};
+          return [
+            q.id, getCategoryName(q.categoryId), q.applicabilityType || "", q.question,
+            getEffectiveAnswer(q) || "Non évalué", observations[q.id] || "",
+            c.action || "", c.cause || "", c.owner || "", c.dueDate || "", c.criticality || "", c.status || ""
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(";");
+        });
+        const csv = "\uFEFF" + headers.join(";") + "\n" + rows.join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ILBA_Conseil_Audit_ICPE_2925_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Export CSV (Excel) téléchargé !");
+      }
+
+      function exportJSON() {
+        const payload = { installationScope, answers, observations, capaData, exportedAt: new Date().toISOString() };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ILBA_Conseil_Sauvegarde_2925_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Sauvegarde JSON téléchargée !");
+      }
+
+      /* ======================================================================
+         RENDU GLOBAL & ÉCOUTEURS
+         ====================================================================== */
+      function renderAll() {
+        updateSidebarStats();
+        renderCategories();
+        if (activeView === "audit") renderQuestion();
+        if (activeView === "summary") renderSummary();
+        if (activeView === "calc") updateCalculator();
+      }
+
+      document.querySelectorAll(".view-tab").forEach(tab => {
+        tab.addEventListener("click", () => switchView(tab.getAttribute("data-view")));
+      });
+
+      document.getElementById("scopeIndustrial").addEventListener("click", () => {
+        installationScope = "industrial";
+        saveState();
+        renderAll();
+        showToast("Mode : Batteries industrielles (A+B)");
+      });
+
+      document.getElementById("scopeEV").addEventListener("click", () => {
+        installationScope = "ev";
+        saveState();
+        renderAll();
+        showToast("Mode : Véhicules électriques (A uniquement)");
+      });
+
+      document.getElementById("previousButton").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("nextButton").addEventListener("click", () => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          switchView("summary");
+        }
+      });
+
+      ["calcBatteryType", "calcElements", "calcCurrent", "calcMeasured"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateCalculator);
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", exportCSV);
+      document.getElementById("btnExportJson").addEventListener("click", exportJSON);
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        document.getElementById("inputImportJson").click();
+      });
+      document.getElementById("inputImportJson").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            installationScope = data.installationScope || "industrial";
+            answers = data.answers || {};
+            observations = data.observations || {};
+            capaData = data.capaData || {};
+            saveState();
+            renderAll();
+            showToast("Sauvegarde restaurée avec succès !");
+          } catch (err) {
+            showToast("Fichier JSON invalide.");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnResetAudit").addEventListener("click", () => {
+        answers = {};
+        observations = {};
+        capaData = {};
+        currentIndex = 0;
+        saveState();
+        renderAll();
+        showToast("Audit réinitialisé.");
+      });
+
+      // Chargement transparent depuis window.CATEGORIES / window.QUESTIONS si data.js externe présent
+      categories = Array.isArray(window.CATEGORIES) ? window.CATEGORIES : DEFAULT_CATEGORIES;
+      questions = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : DEFAULT_QUESTIONS;
+
+      loadState();
+      renderAll();
     })();
   </script>
-
 </body>
 </html>
