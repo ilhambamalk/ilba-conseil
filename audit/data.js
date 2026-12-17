@@ -1043,7 +1043,244 @@ const QUESTIONS = [
   ],
   reference: "Article 7.3 – Industriel",
   conditionalDetails: ""
+},
+  
+{
+  id: "Q36",
+  categoryId: 7,
+  question: "Élimination des déchets industriels spéciaux et des accumulateurs usagés",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 7.4.",
+  explanation: "Les déchets dangereux et les accumulateurs usagés doivent être confiés à des installations autorisées ou à des filières réglementairement adaptées. L'exploitant doit pouvoir justifier de leur devenir.",
+  verificationCriteria: [
+    "Identification des déchets industriels spéciaux.",
+    "Identification des accumulateurs usagés.",
+    "Organisation de leur collecte séparée.",
+    "Vérification de la destination des déchets.",
+    "Vérification des autorisations ou du statut réglementaire des installations destinataires.",
+    "Conservation des justificatifs pendant trois ans, conformément à la prescription."
+  ],
+  evidence: [
+    "Registre des déchets.",
+    "Bordereaux de suivi lorsque requis.",
+    "Contrats avec les prestataires.",
+    "Justificatifs de réception et de traitement.",
+    "Documents attestant de la destination des accumulateurs usagés."
+  ],
+  correctiveActions: [
+    "Identifier les déchets dont la destination n'est pas justifiée.",
+    "Faire appel à des filières adaptées.",
+    "Régulariser les documents de suivi.",
+    "Mettre en place un système d'archivage des justificatifs."
+  ],
+  reference: "Article 7.4 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q37",
+  categoryId: 7,
+  question: "Interdiction du brûlage des déchets",
+  applicability: "Tous les ateliers concernés.",
+  explanation: "Les déchets produits par l'installation ne doivent pas être éliminés par brûlage à l'air libre, afin d'éviter les émissions polluantes et les risques d'incendie.",
+  verificationCriteria: [
+    "Absence de pratique de brûlage à l'air libre.",
+    "Absence de zone dédiée à cette pratique.",
+    "Organisation d'une collecte adaptée des déchets.",
+    "Vérification des pratiques de gestion des déchets sur site."
+  ],
+  evidence: [
+    "Observation sur site.",
+    "Registre des déchets.",
+    "Contrats de collecte.",
+    "Justificatifs d'évacuation."
+  ],
+  correctiveActions: [
+    "Faire cesser toute pratique de brûlage à l'air libre.",
+    "Évacuer les déchets vers des filières adaptées.",
+    "Informer le personnel de l'interdiction.",
+    "Mettre en place un suivi de la gestion des déchets."
+  ],
+  reference: "Article 7.5 – Tous",
+  conditionalDetails: ""
+},
+{
+  id: "Q38",
+  categoryId: 8,
+  question: "Limitation des émissions sonores",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 8.1.",
+  explanation: "Le fonctionnement de l'installation ne doit pas provoquer de nuisances sonores dépassant les limites réglementaires applicables au voisinage.",
+  verificationCriteria: [
+    "Identification des sources de bruit.",
+    "Vérification des niveaux sonores en limite de propriété.",
+    "Vérification de l'émergence dans les zones réglementées.",
+    "Prise en compte des périodes diurne et nocturne.",
+    "Vérification des seuils applicables selon le bruit ambiant et le bruit résiduel.",
+    "Prise en compte des limites de 70 dB(A) le jour et 60 dB(A) la nuit, sous réserve des conditions réglementaires."
+  ],
+  evidence: [
+    "Rapports de mesures acoustiques.",
+    "Études acoustiques.",
+    "Identification des sources sonores.",
+    "Registre des plaintes éventuelles.",
+    "Plans de localisation des équipements bruyants."
+  ],
+  correctiveActions: [
+    "Identifier les sources de dépassement.",
+    "Installer des dispositifs d'atténuation acoustique.",
+    "Entretenir les équipements bruyants.",
+    "Réaliser de nouvelles mesures après intervention."
+  ],
+  reference: "Article 8.1 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q39",
+  categoryId: 8,
+  question: "Nuisances sonores des véhicules et appareils",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 8.2.",
+  explanation: "Les équipements et moyens de communication utilisés sur le site doivent respecter les exigences applicables afin de limiter les nuisances sonores.",
+  verificationCriteria: [
+    "État général des véhicules et engins.",
+    "Absence de dispositifs d'échappement anormalement bruyants.",
+    "Conformité des appareils de communication acoustique.",
+    "Respect des prescriptions relatives à leur utilisation."
+  ],
+  evidence: [
+    "Registre de maintenance des véhicules et engins.",
+    "Fiches techniques des équipements.",
+    "Observation sur site.",
+    "Registre des éventuelles plaintes."
+  ],
+  correctiveActions: [
+    "Faire réparer les équipements bruyants.",
+    "Remplacer les dispositifs non conformes.",
+    "Sensibiliser les utilisateurs.",
+    "Renforcer les opérations de maintenance."
+  ],
+  reference: "Article 8.2 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q40",
+  categoryId: 8,
+  question: "Prévention des vibrations",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 8.3.",
+  explanation: "Les équipements susceptibles de produire des vibrations doivent être installés et exploités dans des conditions permettant de limiter les nuisances et les effets sur l'environnement.",
+  verificationCriteria: [
+    "Identification des équipements générateurs de vibrations.",
+    "Vérification de leur installation.",
+    "Vérification de leur fixation et de leur stabilité.",
+    "Recherche de vibrations anormales.",
+    "Vérification des dispositifs de limitation des vibrations lorsque nécessaires."
+  ],
+  evidence: [
+    "Documentation technique.",
+    "Rapports de contrôle.",
+    "Registres de maintenance.",
+    "Observation des équipements.",
+    "Mesures vibratoires lorsque nécessaires."
+  ],
+  correctiveActions: [
+    "Identifier les sources de vibrations anormales.",
+    "Réparer ou remplacer les équipements défectueux.",
+    "Adapter les systèmes de fixation.",
+    "Mettre en place des dispositifs antivibratoires lorsque nécessaires."
+  ],
+  reference: "Article 8.3 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q41",
+  categoryId: 9,
+  question: "Déclaration de cessation d'activité",
+  applicability: "Tous les ateliers concernés, lorsqu'une cessation définitive d'activité est envisagée.",
+  explanation: "L'arrêt définitif de l'installation doit être signalé à l'administration dans les délais prévus. L'exploitant doit également présenter les mesures envisagées pour assurer la remise en état du site.",
+  verificationCriteria: [
+    "Identification de la date prévue de cessation.",
+    "Information du préfet au moins un mois avant l'arrêt définitif, selon la prescription.",
+    "Présence des mesures prévues pour la remise en état.",
+    "Identification des éventuels produits dangereux et déchets présents.",
+    "Traçabilité des démarches administratives."
+  ],
+  evidence: [
+    "Déclaration de cessation d'activité.",
+    "Accusé de réception.",
+    "Programme de remise en état.",
+    "Inventaire des produits dangereux et déchets.",
+    "Documents relatifs à la sécurisation du site."
+  ],
+  correctiveActions: [
+    "Effectuer la déclaration manquante.",
+    "Formaliser les mesures de remise en état.",
+    "Organiser l'évacuation des produits et déchets.",
+    "Assurer le suivi des opérations de cessation."
+  ],
+  reference: "Article 1.7 – Tous",
+  conditionalDetails: ""
+},
+{
+  id: "Q42",
+  categoryId: 9,
+  question: "Évacuation des produits dangereux et des déchets en fin d'exploitation",
+  applicability: "Tous les ateliers concernés, lors de la cessation de l'exploitation.",
+  explanation: "À la fin de l'exploitation, les produits dangereux et les déchets ne doivent pas être abandonnés sur le site. Ils doivent être valorisés ou évacués vers des filières adaptées.",
+  verificationCriteria: [
+    "Inventaire des produits dangereux restants.",
+    "Inventaire des déchets présents.",
+    "Organisation de leur évacuation.",
+    "Vérification des destinations.",
+    "Absence de produits dangereux ou de déchets abandonnés.",
+    "Conservation des justificatifs."
+  ],
+  evidence: [
+    "Inventaire de fin d'exploitation.",
+    "Bordereaux de suivi des déchets lorsque requis.",
+    "Justificatifs de valorisation.",
+    "Certificats ou attestations de traitement.",
+    "Contrats avec les prestataires."
+  ],
+  correctiveActions: [
+    "Identifier les produits et déchets restants.",
+    "Organiser leur évacuation.",
+    "Faire appel à des filières adaptées.",
+    "Conserver les justificatifs de traitement."
+  ],
+  reference: "Article 9.1 – Tous",
+  conditionalDetails: ""
+},
+{
+  id: "Q43",
+  categoryId: 9,
+  question: "Gestion des cuves en fin d'exploitation",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 9.2, lorsqu'ils disposent des cuves visées.",
+  explanation: "Les cuves ayant contenu des produits susceptibles de polluer les eaux doivent être mises en sécurité et traitées de manière à éviter toute pollution résiduelle après la cessation de l'activité.",
+  verificationCriteria: [
+    "Identification des cuves concernées.",
+    "Vidange complète.",
+    "Nettoyage.",
+    "Dégazage.",
+    "Décontamination lorsque nécessaire.",
+    "Enlèvement des cuves ou neutralisation selon les prescriptions.",
+    "Traçabilité des opérations."
+  ],
+  evidence: [
+    "Inventaire des cuves.",
+    "Procédures de nettoyage et de dégazage.",
+    "Attestations d'intervention.",
+    "Justificatifs d'évacuation.",
+    "Documents de décontamination.",
+    "Photographies avant et après intervention."
+  ],
+  correctiveActions: [
+    "Identifier les cuves non traitées.",
+    "Organiser leur vidange et leur nettoyage.",
+    "Faire intervenir une entreprise compétente pour les opérations nécessaires.",
+    "Assurer leur enlèvement ou leur neutralisation.",
+    "Conserver les justificatifs des opérations."
+  ],
+  reference: "Article 9.2 – Industriel",
+  conditionalDetails: ""
 }
+
 ];
 
 
