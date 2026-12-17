@@ -742,7 +742,308 @@ const QUESTIONS = [
     ],
     reference: "Article 4.6 – Industriel.",
     conditionalDetails: "Application lorsqu'une intervention présentant les risques visés par l'article 4.6 est réalisée."
-  }
+  },
+  
+{
+  id: "Q26",
+  categoryId: 5,
+  question: "Consignes de sécurité et procédures d'urgence",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 4.7.",
+  explanation: "Le personnel doit disposer de consignes claires indiquant les comportements à adopter en fonctionnement normal et en situation d'urgence.",
+  verificationCriteria: [
+    "Existence de consignes écrites.",
+    "Actualisation des consignes.",
+    "Affichage dans les emplacements appropriés.",
+    "Présence des interdictions applicables.",
+    "Procédures d'arrêt d'urgence.",
+    "Mesures de mise en sécurité.",
+    "Consignes relatives aux moyens d'extinction.",
+    "Procédure d'alerte."
+  ],
+  evidence: [
+    "Consignes affichées.",
+    "Procédures d'urgence.",
+    "Instructions d'exploitation.",
+    "Registre de mise à jour.",
+    "Documents de sensibilisation du personnel."
+  ],
+  correctiveActions: [
+    "Rédiger les consignes manquantes.",
+    "Actualiser les procédures.",
+    "Afficher les documents aux endroits appropriés.",
+    "Informer le personnel des mesures à appliquer."
+  ],
+  reference: "Article 4.7 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q27",
+  categoryId: 5,
+  question: "Consignes d'exploitation",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 4.8.",
+  explanation: "Les opérations de charge et les interventions sur l'installation doivent être réalisées selon des instructions définies afin de limiter les erreurs de manipulation et les situations dangereuses.",
+  verificationCriteria: [
+    "Existence de modes opératoires.",
+    "Définition des opérations dangereuses.",
+    "Fréquence de contrôle des dispositifs de sécurité.",
+    "Organisation de la maintenance.",
+    "Organisation du nettoyage.",
+    "Définition des quantités de matières nécessaires.",
+    "Disponibilité des instructions pour les opérateurs."
+  ],
+  evidence: [
+    "Modes opératoires.",
+    "Consignes d'exploitation.",
+    "Procédures de maintenance.",
+    "Registres de contrôle.",
+    "Instructions de nettoyage."
+  ],
+  correctiveActions: [
+    "Formaliser les procédures manquantes.",
+    "Définir les fréquences de contrôle.",
+    "Actualiser les modes opératoires.",
+    "Informer et sensibiliser les opérateurs."
+  ],
+  reference: "Article 4.8 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q28",
+  categoryId: 5,
+  question: "Arrêt automatique de la charge et alarme",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 4.9.",
+  explanation: "Le dispositif de sécurité doit empêcher la poursuite de la charge lorsque les conditions présentent un risque lié à une concentration dangereuse d'hydrogène ou à une défaillance de ventilation.",
+  verificationCriteria: [
+    "Présence des dispositifs de sécurité requis.",
+    "Détection du seuil de 25 % de la LIE, soit 1 % d'hydrogène dans l'air.",
+    "Arrêt automatique de la charge.",
+    "Déclenchement d'une alarme.",
+    "En l'absence de détecteur, vérification du dispositif de sécurité associé à l'interruption anormale de l'extraction d'air.",
+    "Vérification des essais de fonctionnement."
+  ],
+  evidence: [
+    "Documentation technique des détecteurs.",
+    "Rapports d'essais.",
+    "Rapports de vérification des dispositifs d'arrêt.",
+    "Registre de maintenance.",
+    "Consignes de sécurité."
+  ],
+  correctiveActions: [
+    "Faire vérifier les seuils de déclenchement.",
+    "Réparer les dispositifs défaillants.",
+    "Vérifier le fonctionnement de l'alarme.",
+    "Rétablir les automatismes de sécurité.",
+    "Consigner les résultats des essais."
+  ],
+  reference: "Article 4.9 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q29",
+  categoryId: 6,
+  question: "Prélèvements et raccordements d'eau",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 5.1.",
+  explanation: "Les prélèvements doivent être suivis afin de maîtriser les consommations. Les raccordements doivent être protégés contre les retours d'eau susceptibles de contaminer les réseaux.",
+  verificationCriteria: [
+    "Identification des points de prélèvement.",
+    "Présence de dispositifs totalisateurs lorsque requis.",
+    "Enregistrement des volumes prélevés.",
+    "Présence de dispositifs anti-retour adaptés.",
+    "Respect des conditions d'utilisation du réseau incendie."
+  ],
+  evidence: [
+    "Relevés des compteurs.",
+    "Registre des consommations.",
+    "Plans des réseaux.",
+    "Documentation des dispositifs anti-retour.",
+    "Rapports de vérification."
+  ],
+  correctiveActions: [
+    "Installer les dispositifs de mesure nécessaires.",
+    "Mettre en place un suivi des consommations.",
+    "Installer ou réparer les protections anti-retour.",
+    "Clarifier les conditions d'utilisation des réseaux."
+  ],
+  reference: "Article 5.1 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q30",
+  categoryId: 6,
+  question: "Limitation des consommations d'eau",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 5.2.",
+  explanation: "L'exploitant doit limiter les consommations d'eau et respecter les restrictions applicables aux circuits de refroidissement ouverts.",
+  verificationCriteria: [
+    "Identification des usages de l'eau.",
+    "Recherche des consommations excessives.",
+    "Présence éventuelle de circuits de refroidissement ouverts.",
+    "Vérification du débit journalier.",
+    "Respect de l'interdiction des circuits de refroidissement ouverts au-delà de 10 m³/jour, selon les conditions de l'article."
+  ],
+  evidence: [
+    "Relevés de consommation.",
+    "Schémas des circuits de refroidissement.",
+    "Documentation technique.",
+    "Mesures de débit.",
+    "Registre de suivi de l'eau."
+  ],
+  correctiveActions: [
+    "Identifier les consommations excessives.",
+    "Réparer les fuites.",
+    "Adapter les équipements de refroidissement.",
+    "Mettre en place un suivi des volumes consommés."
+  ],
+  reference: "Article 5.2 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q31",
+  categoryId: 6,
+  question: "Collecte des eaux résiduaires et pluviales",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 5.3.",
+  explanation: "La séparation des réseaux permet d'éviter le mélange des eaux polluées et des eaux pluviales propres et facilite la maîtrise des rejets.",
+  verificationCriteria: [
+    "Identification des différents réseaux.",
+    "Séparation des eaux résiduaires et des eaux pluviales concernées.",
+    "Identification des points de rejet.",
+    "Accessibilité des points de prélèvement.",
+    "Possibilité de mesurer les débits.",
+    "Limitation des points de rejet."
+  ],
+  evidence: [
+    "Plans des réseaux.",
+    "Schémas de collecte.",
+    "Observation des regards.",
+    "Rapports de contrôle.",
+    "Documents relatifs aux rejets."
+  ],
+  correctiveActions: [
+    "Identifier les mauvais raccordements.",
+    "Séparer les réseaux lorsque nécessaire.",
+    "Aménager les points de prélèvement et de mesure.",
+    "Actualiser les plans des réseaux."
+  ],
+  reference: "Article 5.3 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q32",
+  categoryId: 6,
+  question: "Protection des eaux souterraines et prévention des pollutions accidentelles",
+  applicability: "Rejets dans les nappes souterraines : ateliers de batteries industrielles concernés par l'article 5.6. Prévention des déversements accidentels : tous les ateliers concernés par l'article 5.7.",
+  explanation: "Les activités ne doivent pas provoquer de contamination des eaux souterraines, des égouts publics ou du milieu naturel par des substances dangereuses.",
+  verificationCriteria: [
+    "Identification des dispositifs susceptibles de permettre un rejet dans les nappes.",
+    "Vérification de l'absence de rejet interdit.",
+    "Présence de dispositifs de prévention des déversements accidentels.",
+    "Protection des réseaux d'évacuation.",
+    "Présence de moyens de confinement adaptés."
+  ],
+  evidence: [
+    "Plans des réseaux.",
+    "Plans des dispositifs de rétention.",
+    "Procédures de gestion des déversements.",
+    "Observation sur site.",
+    "Rapports de contrôle."
+  ],
+  correctiveActions: [
+    "Supprimer les possibilités de rejet interdit.",
+    "Réparer les dispositifs de protection défectueux.",
+    "Renforcer les moyens de confinement.",
+    "Mettre en place des procédures de gestion des pollutions accidentelles."
+  ],
+  reference: "Articles 5.6 et 5.7 – Industriel pour l'article 5.6 ; tous pour l'article 5.7",
+  conditionalDetails: "L'article 5.6 concerne les ateliers relevant du champ Industriel. L'article 5.7 s'applique à tous les ateliers concernés."
+},
+{
+  id: "Q33",
+  categoryId: 6,
+  question: "Interdiction de l'épandage",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 5.8.",
+  explanation: "Les eaux résiduaires, les boues et les déchets concernés ne doivent pas être éliminés par épandage sur les sols.",
+  verificationCriteria: [
+    "Absence de pratique d'épandage des eaux résiduaires.",
+    "Absence d'épandage des boues.",
+    "Absence d'épandage des déchets concernés.",
+    "Existence de filières adaptées pour leur gestion."
+  ],
+  evidence: [
+    "Registre de gestion des déchets.",
+    "Justificatifs d'évacuation.",
+    "Contrats avec les prestataires.",
+    "Observation sur site."
+  ],
+  correctiveActions: [
+    "Arrêter toute pratique d'épandage interdite.",
+    "Identifier les déchets et effluents concernés.",
+    "Organiser leur collecte et leur élimination par des filières adaptées.",
+    "Conserver les justificatifs."
+  ],
+  reference: "Article 5.8 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q34",
+  categoryId: 7,
+  question: "Tri, stockage et élimination des déchets",
+  applicability: "Ateliers de batteries industrielles concernés par les articles 7.1 et 7.2.",
+  explanation: "Les déchets doivent être gérés de manière à limiter les risques de pollution, les nuisances et les risques pour la santé et l'environnement. Leur stockage doit être organisé en fonction de leur nature.",
+  verificationCriteria: [
+    "Identification des différents types de déchets.",
+    "Tri à la source.",
+    "Présence de zones de stockage adaptées.",
+    "Protection contre les envols et les infiltrations.",
+    "Prévention des odeurs.",
+    "Limitation des quantités stockées.",
+    "Orientation vers des filières de valorisation ou d'élimination appropriées."
+  ],
+  evidence: [
+    "Registre de suivi des déchets.",
+    "Inventaire des déchets.",
+    "Contrats avec les prestataires.",
+    "Bordereaux de suivi des déchets lorsque requis.",
+    "Justificatifs de valorisation ou d'élimination.",
+    "Observation des zones de stockage."
+  ],
+  correctiveActions: [
+    "Mettre en place un tri adapté.",
+    "Aménager les zones de stockage.",
+    "Supprimer les conditions de stockage non conformes.",
+    "Identifier les filières adaptées.",
+    "Renforcer le suivi des quantités et des évacuations."
+  ],
+  reference: "Articles 7.1 et 7.2 – Industriel",
+  conditionalDetails: ""
+},
+{
+  id: "Q35",
+  categoryId: 7,
+  question: "Gestion des déchets banals et des emballages",
+  applicability: "Ateliers de batteries industrielles concernés par l'article 7.3.",
+  explanation: "Les déchets banals et les emballages doivent faire l'objet d'une collecte et d'une orientation vers des filières adaptées, en privilégiant leur valorisation lorsque celle-ci est requise.",
+  verificationCriteria: [
+    "Identification des déchets banals.",
+    "Organisation de la collecte des emballages.",
+    "Vérification de leur valorisation.",
+    "Identification du prestataire de collecte.",
+    "Vérification de l'éventuelle exemption pour les producteurs de moins de 1 100 litres par semaine remis à la collecte communale, selon les conditions réglementaires."
+  ],
+  evidence: [
+    "Contrats de collecte.",
+    "Justificatifs de valorisation.",
+    "Registre des déchets.",
+    "Relevés des quantités produites.",
+    "Documents du prestataire."
+  ],
+  correctiveActions: [
+    "Organiser le tri des emballages.",
+    "Identifier les filières de valorisation.",
+    "Mettre en place un suivi des quantités.",
+    "Régulariser les modalités de collecte."
+  ],
+  reference: "Article 7.3 – Industriel",
+  conditionalDetails: ""
+}
 ];
 
 
