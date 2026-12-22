@@ -1,4 +1,87 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102D26">
+<title>ILBA Conseil — Normes ISO, ICPE &amp; conformité opérationnelle</title>
+<meta name="description" content="ILBA Conseil développe des outils autour des normes ISO et de la réglementation ICPE : prototype ICPE 2925 en ligne et chantier ISO 9001 en développement.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ILBA Conseil — Normes ISO, ICPE &amp; conformité opérationnelle">
+<meta property="og:description" content="Plateforme dédiée aux normes ISO et ICPE : prototype ICPE 2925 déjà en ligne et outil ISO 9001 en cours de développement.">
+<meta name="google-site-verification" content="PrCBo9OxjUpsQ4VJVR65QVNiuK3VjHi1G_CMPK4OuSo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#102d26;--forest2:#173d33;--mint:#c8dfd1;--lime:#d8e7a5;--paper:#f5f4ef;--white:#fff;--ink:#17231e;--muted:#637068;--line:#dfe5df;--gold:#c7a46a;--warn:#a4671b;--bad:#9e2f2f;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;--serif:'Playfair Display',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1180px,calc(100% - 52px));margin:auto}
+
+.header{height:78px;position:sticky;top:0;z-index:20;background:rgba(245,244,239,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(16,45,38,.09)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--forest);color:var(--lime);display:grid;place-items:center;font:700 13px var(--display);letter-spacing:-1px}
+.brand-name{font:800 17px var(--display);letter-spacing:-.7px}
+.brand-name small{display:block;font:600 8px var(--sans);letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:600;color:#526159}
+.nav-links a:hover{color:#0e382c}
+.nav-contact{padding:11px 18px;border-radius:4px;background:var(--forest);color:#fff}
+.menu-btn{display:none}
+
+.hero{background:var(--forest);color:#fff;position:relative;overflow:hidden;padding:86px 0 0}
+.hero:before{content:'ILBA';position:absolute;right:-35px;top:-80px;font:800 clamp(220px,31vw,440px)/1 var(--display);letter-spacing:-.08em;color:rgba(255,255,255,.03);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center;padding-bottom:80px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--mint);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.kicker:before{content:'';width:30px;height:1px;background:var(--gold)}
+h1{font:600 clamp(44px,5.8vw,74px)/1.06 var(--display);letter-spacing:-2.8px;max-width:690px}
+h1 em{font:italic 500 1.02em var(--serif);color:var(--lime);letter-spacing:-1px}
+.hero-intro{max-width:550px;color:#c7d4cd;font-size:15px;line-height:1.82;margin:24px 0 30px}
+.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:14px 20px;font-size:11px;font-weight:700;transition:.2s;border:0;cursor:pointer}
+.btn-light{background:var(--lime);color:var(--forest)}
+.btn-light:hover{transform:translateY(-2px);background:#e5efbd}
+.text-link{color:#e2eee7;font-size:11px;font-weight:600;border-bottom:1px solid #718a7e;padding-bottom:5px}
+.hero-art{min-height:430px;position:relative;display:flex;align-items:center;justify-content:center}
+.orbit{width:min(380px,100%);aspect-ratio:1;border:1px solid rgba(210,231,165,.25);border-radius:50%;position:relative;display:grid;place-items:center}
+.orbit:before,.orbit:after{content:'';position:absolute;border:1px solid rgba(210,231,165,.15);border-radius:50%}
+.orbit:before{inset:34px}.orbit:after{inset:74px}
+.orbit-core{width:190px;height:190px;border-radius:50%;background:linear-gradient(145deg,#dce9b5,#a8c9b2);color:var(--forest);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 20px 70px rgba(0,0,0,.22);z-index:2;text-align:center;padding:12px}
+.orbit-core b{font:800 28px var(--display);letter-spacing:-1px;line-height:1.05}
+.orbit-core span{font-size:9px;letter-spacing:1.6px;font-weight:700;margin-top:6px}
+.orbit-label{position:absolute;background:#21483b;border:1px solid rgba(255,255,255,.14);padding:10px 14px;font-size:10px;letter-spacing:.6px;color:#e5eee8;z-index:3}
+.orbit-label strong{display:block;font:700 15px var(--display);color:var(--lime);margin-bottom:2px}
+.orbit-label.one{top:28px;right:-10px}.orbit-label.two{bottom:36px;left:-16px}.orbit-label.three{bottom:4px;right:4px}
+.hero-foot{border-top:1px solid rgba(255,255,255,.13);position:relative}
+.hero-foot .wrap{min-height:60px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;color:#aabbb1;font-size:9px;font-weight:700;letter-spacing:1.6px}
+.hero-foot i{width:4px;height:4px;background:var(--gold);border-radius:50%}
+
+.section{padding:92px 0}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6c7b72;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:'';width:27px;height:1px;background:var(--gold)}
+.section-title{font:600 clamp(30px,3.8vw,46px)/1.12 var(--display);letter-spacing:-1.8px;margin:16px 0 14px;max-width:720px}
+.section-lead{font-size:14px;line-height:1.82;color:var(--muted);max-width:650px}
+
+.proof{background:#fff;border-bottom:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.proof-card{background:#fafbf8;border:1px solid var(--line);padding:30px}
+.proof-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #c6d6cb;background:#eef4f0;color:var(--forest);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.proof-card h3{font:700 23px var(--display);margin:14px 0 10px}
+.proof-card p{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:18px}
+.proof-link{font-size:12px;font-weight:700;color:var(--forest);border-bottom:1px solid var(--forest);padding-bottom:3px}
+
+.iso-pilot{background:#e9eee7;border-bottom:1px solid var(--line)}
+.pilot-top{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
+.badge-live{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #c6d6cb;background:#fff;color:var(--forest);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:#3c7d5c;box-shadow:0 0 0 4px rgba(60,125,92,.16)}
+.pilot-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:20px}
+.pilot-brief{background:var(--forest);color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pilot-brief small{font-size:10px;letter-spacing:1.8px;color:var(--mint);font-weight:700;text-transform:uppercase}
+.pilot-brief h3{font:500 30px/1.18 var(--serif);margin:14px 0 14px}
 .pilot-brief p{font-size:13px;line-height:1.78;color:#c7d4cd}
 .pilot-list{list-style:none;display:grid;gap:10px;font-size:12px;color:#e2ece6}
 .pilot-list li{display:flex;gap:10px;align-items:flex-start}
@@ -6,14 +89,12 @@
 .demo-note{font-size:10px;color:#9eb5a6;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 
 .pilot-console{border:1px solid var(--line);background:#fff;padding:26px}
-.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 .kpi-card{background:#fafbf8;border:1px solid var(--line);padding:14px 16px}
 .kpi-card span{display:block;font-size:9px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
 .kpi-card strong{display:block;font:800 24px/1.2 var(--display);margin-top:6px;color:var(--forest)}
 .kpi-card.is-warn strong{color:var(--warn)}
 .kpi-card.is-bad strong{color:var(--bad)}
-.kpi-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-bottom:18px}
-.kpi-meta strong{color:var(--forest)}
 
 .point-switcher{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .point-btn{border:1px solid var(--line);background:#fafbf8;padding:9px 12px;font-size:11px;color:#55635a;cursor:pointer;border-radius:3px}
@@ -29,33 +110,37 @@
 .status-choice{border:1px solid var(--line);background:#fff;padding:10px 6px;font-size:10px;color:#4f5d54;cursor:pointer;border-radius:3px}
 .status-choice.selected{border-color:var(--forest);background:#eaf1eb;color:var(--forest);font-weight:700}
 .obs-input{width:100%;padding:12px;border:1px solid var(--line);background:#fff;font:12px var(--sans);border-radius:3px}
-.followup-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:10px;margin-top:10px}
-.followup-field{display:flex;flex-direction:column;gap:5px}
-.followup-field label{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#55635a}
-.followup-input{width:100%;padding:10px 12px;border:1px solid var(--line);background:#fff;font:12px var(--sans);border-radius:3px}
 .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;font-size:11px;color:#5f6d64;flex-wrap:wrap}
-.demo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.btn-ghost{background:#fff;color:var(--forest);border:1px solid var(--line);padding:11px 14px;border-radius:3px}
-.btn-ghost:hover{border-color:var(--forest);background:#f2f6f3}
 .btn-dark{background:var(--forest);color:#fff;padding:12px 16px;border-radius:3px}
 .btn-dark:hover{background:#24503f}
 
-.arch{background:#fff;border-bottom:1px solid var(--line)}
-.arch-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.arch-card{background:#fafbf8;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.arch-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.arch-num{font:700 11px var(--display);letter-spacing:1.4px;color:#5e6e65}
-.arch-tag{font-size:9px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:#eef3ef;color:var(--forest);border:1px solid #d2ddd5}
-.arch-card h3{font:700 18px var(--display);color:var(--forest)}
-.arch-card p{font-size:12px;line-height:1.72;color:var(--muted)}
-.arch-note{font-size:11px;color:var(--muted);margin-top:18px}
+.vision{background:var(--forest);color:#fff}
+.vision .eyebrow{color:var(--mint)}
+.vision .section-lead{color:#b8c9bf}
+.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);margin-top:38px}
+.vision-item{padding:26px 26px 28px 0;min-height:185px}
+.vision-item+.vision-item{border-left:1px solid rgba(255,255,255,.17);padding-left:26px}
+.vision-item small{font-size:9px;letter-spacing:1.7px;color:#9eb8a7;font-weight:700}
+.vision-item h3{font:600 22px var(--display);margin:18px 0 8px;color:var(--lime)}
+.vision-item p{font-size:12px;line-height:1.75;color:#bdcdc3;max-width:300px}
+.vision-note{font-size:11px;color:#9eb5a6;margin-top:20px}
 
-.proof{background:#e9eee7;border-bottom:1px solid var(--line)}
-<!-- ... existing code ... -->
+.contact{background:#fff;padding:78px 0}
+.contact-panel{background:var(--forest);color:#fff;padding:44px 50px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.contact-panel .eyebrow{color:var(--mint)}
+.contact-panel h2{font:600 clamp(28px,3.8vw,42px)/1.12 var(--display);letter-spacing:-1.5px;margin:14px 0 10px}
+.contact-panel p{font-size:13px;color:#c0d0c6;line-height:1.75;max-width:540px}
+.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:230px}
+.contact-actions small{font-size:10px;color:#a9bdb0}
+.contact-actions .email{font-size:13px;font-weight:700;color:var(--lime)}
+.copy-btn{background:transparent;border:0;color:#d4e0d8;font-size:11px;text-decoration:underline;cursor:pointer}
+
+.footer{background:#0b211b;color:#9fb0a5;padding:24px 0;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer strong{color:#fff;font:700 14px var(--display)}
+
 @media(max-width:900px){
   .hero-grid,.pilot-grid,.proof-grid{grid-template-columns:1fr}
-  .arch-grid{grid-template-columns:1fr 1fr}
   .vision-grid{grid-template-columns:1fr 1fr}
   .vision-item+.vision-item{border-left:0;padding-left:0}
   .vision-item{border-bottom:1px solid rgba(255,255,255,.15)}
@@ -69,42 +154,105 @@
   .nav-contact{text-align:center}
   .pilot-top,.contact-panel{display:block}
   .contact-actions{margin-top:24px}
-  .kpi-strip,.status-grid,.vision-grid,.arch-grid,.followup-grid{grid-template-columns:1fr}
+  .kpi-strip,.status-grid,.vision-grid{grid-template-columns:1fr 1fr}
   .vision-item{border-left:0;padding:18px 0}
 }
-<!-- ... existing code ... -->
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#accueil">
+      <span class="brand-mark">IL</span>
+      <span class="brand-name">ILBA Conseil<small>Normes ISO · ICPE · Conformité</small></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
     <nav class="nav-links" id="nav-links">
       <a href="#prototype">ICPE 2925</a>
       <a href="#iso9001">ISO 9001</a>
-      <a href="#architecture">Espace Qualité</a>
       <a href="#vision">Autres normes</a>
       <a href="#contact" class="nav-contact">Échanger</a>
     </nav>
-<!-- ... existing code ... -->
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Plateforme normes ISO &amp; réglementation ICPE</div>
+        <h1>Des normes et exigences <em>exploitables au quotidien.</em></h1>
+        <p class="hero-intro">ILBA Conseil réunit des outils autour des référentiels ISO et de la réglementation ICPE : un prototype <strong>ICPE 2925</strong> déjà en ligne et un chantier <strong>ISO 9001</strong> en cours de développement.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#prototype">Voir le prototype ICPE 2925 <span>↗</span></a>
+          <a class="text-link" href="#iso9001">Aperçu chantier ISO 9001</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Périmètre normes ISO et ICPE">
+        <div class="orbit">
+          <div class="orbit-core"><b>ISO &amp; ICPE</b><span>OUTILS MÉTIERS</span></div>
+          <div class="orbit-label one"><strong>ICPE 2925</strong>Prototype en ligne</div>
+          <div class="orbit-label two"><strong>ISO 9001</strong>En développement</div>
+          <div class="orbit-label three"><strong>ÉVOLUTIF</strong>Autres référentiels</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="wrap">
+        <span>PROTOTYPE EN LIGNE : ICPE 2925</span><i></i>
+        <span>CHANTIER ACTIF : ISO 9001</span><i></i>
+        <span>PERSPECTIVES : ISO 14001 · 45001 · ICPE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proof" id="prototype">
+    <div class="wrap proof-grid">
+      <div>
+        <div class="eyebrow">Déjà en ligne</div>
+        <h2 class="section-title">Un premier prototype ICPE 2925 opérationnel.</h2>
+        <p class="section-lead">La plateforme s’appuie d’abord sur un cas concret déjà déployé : l’évaluation des prescriptions applicables aux ateliers de charge d’accumulateurs.</p>
+      </div>
+      <div class="proof-card">
+        <span class="proof-badge">Prototype 01 · En ligne</span>
+        <h3>Checklist ICPE 2925</h3>
+        <p>Points de contrôle structurés pour vérifier les exigences de terrain (électricité, permis, ventilation) et suivre les constats.</p>
+        <a class="proof-link" href="https://ilhambamalk.github.io/ilba-conseil/audit/" target="_blank" rel="noopener noreferrer">Ouvrir la checklist ICPE 2925 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section iso-pilot" id="iso9001">
+    <div class="wrap">
+      <div class="pilot-top">
+        <div>
+          <div class="eyebrow">Chantier en cours</div>
+          <h2 class="section-title">Aperçu du développement ISO 9001.</h2>
+          <p class="section-lead">Un travail personnel approfondi pour structurer l’évaluation des exigences, les preuves, les écarts et les indicateurs de suivi.</p>
+        </div>
+        <div class="badge-live"><span class="pulse" aria-hidden="true"></span>Développement actif</div>
+      </div>
+
       <div class="pilot-grid">
         <aside class="pilot-brief">
           <div>
             <small>Initiative personnelle</small>
             <h3>Un complément concret à mon profil.</h3>
-            <p>Une démarche de conception visant à transformer les exigences du référentiel ISO 9001 en outils d'évaluation, d'analyse et de pilotage de la performance qualité.</p>
+            <p>Sans attendre une première expérience industrielle dédiée à ISO 9001, je conçois un outil pour démontrer ma lecture de la norme et ma logique de suivi.</p>
           </div>
           <ul class="pilot-list">
             <li><b>01</b><span>Critères structurés par chapitre</span></li>
             <li><b>02</b><span>Indicateurs mis à jour en direct</span></li>
-            <li><b>03</b><span>Fiche de suivi et sauvegarde locale</span></li>
+            <li><b>03</b><span>Observations et pistes d’action</span></li>
           </ul>
           <div class="demo-note">Aperçu interactif avec données de démonstration.</div>
         </aside>
 
         <div class="pilot-console">
           <div class="kpi-strip" aria-label="Indicateurs de démonstration ISO 9001">
-            <div class="kpi-card"><span>Conformité</span><strong id="kpiRate">—</strong></div>
+            <div class="kpi-card"><span>Conformité</span><strong id="kpiRate">0%</strong></div>
             <div class="kpi-card is-bad"><span>Écarts</span><strong id="kpiNc">0</strong></div>
-            <div class="kpi-card is-warn"><span>À vérifier</span><strong id="kpiPending">0</strong></div>
-          </div>
-          <div class="kpi-meta">
-            <span>Indicateurs calculés sur les points de contrôle renseignés dans cette démonstration</span>
-            <span>Points évalués : <strong id="kpiEvaluatedCount">0 / 3</strong> · Non renseignés : <strong id="kpiUnsetCount">3</strong></span>
+            <div class="kpi-card is-warn"><span>À vérifier</span><strong id="kpiPending">3</strong></div>
           </div>
 
           <div class="point-switcher" role="tablist" aria-label="Exigences ISO 9001 de démonstration">
@@ -128,118 +276,101 @@
               <button type="button" class="status-choice" data-status="Non applicable">— Non applicable</button>
             </div>
             <input class="obs-input" id="isoObs" type="text" placeholder="Observation, preuve constatée ou action à prévoir…">
-            <div class="followup-grid">
-              <div class="followup-field">
-                <label for="isoActionOwner">Action / responsable</label>
-                <input class="followup-input" id="isoActionOwner" type="text" placeholder="Ex. Mettre à jour le registre · Resp. Qualité">
-              </div>
-              <div class="followup-field">
-                <label for="isoDueDate">Échéance</label>
-                <input class="followup-input" id="isoDueDate" type="date">
-              </div>
-            </div>
           </div>
 
           <div class="demo-foot">
             <span>Statut sélectionné : <strong id="isoSelectedStatus">Non renseigné</strong></span>
-            <div class="demo-actions">
-              <button type="button" class="btn btn-ghost" id="reset-demo-btn">Réinitialiser la démo</button>
-              <a class="btn btn-dark" href="#contact">Échanger sur le projet ↗</a>
-            </div>
+            <a class="btn btn-dark" href="#contact">Échanger sur le projet ↗</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section arch" id="architecture">
+  <section class="section vision" id="vision">
     <div class="wrap">
-      <div class="arch-head">
-        <div>
-          <div class="eyebrow">ILBA | Espace Qualité</div>
-          <h2 class="section-title">Architecture cible</h2>
-          <p class="section-lead">Structuration envisagée pour faire évoluer le chantier ISO 9001 vers un espace de pilotage complet.</p>
-        </div>
-        <span class="badge-live">Perspectives d’évolution</span>
+      <div class="eyebrow">Élargissement progressif</div>
+      <h2 class="section-title">D’autres normes ISO et rubriques ICPE à venir.</h2>
+      <p class="section-lead">La même logique d’évaluation a vocation à s’étendre progressivement selon les besoins réglementaires et normatifs.</p>
+      <div class="vision-grid">
+        <article class="vision-item"><small>01 / EN COURS</small><h3>ISO 9001</h3><p>Chantier actif : structuration de l’évaluation et des indicateurs.</p></article>
+        <article class="vision-item"><small>02 / ENVIRONNEMENT</small><h3>ISO 14001</h3><p>Perspective : suivi des aspects et impacts environnementaux.</p></article>
+        <article class="vision-item"><small>03 / SANTÉ &amp; SÉCURITÉ</small><h3>ISO 45001</h3><p>Perspective : évaluation des dispositifs de prévention.</p></article>
+        <article class="vision-item"><small>04 / RÉGLEMENTAIRE</small><h3>Autres ICPE</h3><p>Perspective : déclinaison sur d’autres rubriques d’installations.</p></article>
+        <article class="vision-item"><small>05 / INTÉGRATION</small><h3>Approche QSE</h3><p>Perspective : passerelles entre référentiels et terrain.</p></article>
+        <article class="vision-item"><small>06 / OUTILS</small><h3>Supports métier</h3><p>Perspective : synthèses et suivi d’actions complémentaires.</p></article>
       </div>
-      <div class="arch-grid">
-        <article class="arch-card">
-          <div>
-            <div class="arch-top"><span class="arch-num">01</span><span class="arch-tag">Perspective</span></div>
-            <h3>Tableau de bord qualité</h3>
-            <p>Avancement, conformité des points évalués, écarts, actions en cours et indicateurs.</p>
-          </div>
-        </article>
-        <article class="arch-card">
-          <div>
-            <div class="arch-top"><span class="arch-num">02</span><span class="arch-tag">Perspective</span></div>
-            <h3>Évaluation des exigences</h3>
-            <p>Navigation par chapitres, critères de contrôle, questions, preuves attendues et résultats.</p>
-          </div>
-        </article>
-        <article class="arch-card">
-          <div>
-            <div class="arch-top"><span class="arch-num">03</span><span class="arch-tag">Perspective</span></div>
-            <h3>Gestion des non-conformités</h3>
-            <p>Constat, analyse des causes, actions correctives, responsables, échéances et vérification d’efficacité.</p>
-          </div>
-        </article>
-        <article class="arch-card">
-          <div>
-            <div class="arch-top"><span class="arch-num">04</span><span class="arch-tag">Perspective</span></div>
-            <h3>Pilotage des processus</h3>
-            <p>Cartographie, objectifs, indicateurs, surveillance et performance des processus.</p>
-          </div>
-        </article>
-        <article class="arch-card">
-          <div>
-            <div class="arch-top"><span class="arch-num">05</span><span class="arch-tag">Perspective</span></div>
-            <h3>Revue et amélioration continue</h3>
-            <p>Audits internes, suivi des actions, résultats et préparation de la revue de direction.</p>
-          </div>
-        </article>
-      </div>
-      <p class="arch-note">Modules non encore développés : cette architecture décrit les axes d’évolution progressifs de l’outil ISO 9001.</p>
+      <p class="vision-note">Hors prototype ICPE 2925 et chantier ISO 9001 en cours, les autres axes sont des perspectives.</p>
     </div>
   </section>
 
-  <section class="section proof" id="prototype">
-<!-- ... existing code ... -->
-  const STORAGE_KEY = "ilba_iso9001_demo_v1";
+  <section class="contact" id="contact">
+    <div class="wrap contact-panel">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Un retour, une question ou un échange ?</h2>
+        <p>Disponible pour discuter de la démarche, du prototype ICPE 2925 ou d’opportunités professionnelles.</p>
+      </div>
+      <div class="contact-actions">
+        <small>ILBA CONSEIL · ILHAM BAMALK</small>
+        <a class="email" href="mailto:bamalk.ilham@gmail.com?subject=Échange%20ILBA%20Conseil">bamalk.ilham@gmail.com ↗</a>
+        <button type="button" class="copy-btn" id="copy-email-btn">Copier l’adresse e-mail</button>
+        <span id="email-text" hidden>bamalk.ilham@gmail.com</span>
+      </div>
+    </div>
+  </section>
+</main>
 
-  function createDefaultState() {
-    return items.map(() => ({ status: "", obs: "", actionOwner: "", dueDate: "" }));
-  }
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <strong>ILBA Conseil</strong>
+    <span>Normes ISO &amp; conformité ICPE · Ilham BAMALK</span>
+  </div>
+</footer>
 
-  function loadState() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed) || parsed.length !== items.length) return createDefaultState();
-      return items.map((_, idx) => {
-        const entry = parsed[idx] || {};
-        return {
-          status: typeof entry.status === "string" ? entry.status : "",
-          obs: typeof entry.obs === "string" ? entry.obs : "",
-          actionOwner: typeof entry.actionOwner === "string" ? entry.actionOwner : "",
-          dueDate: typeof entry.dueDate === "string" ? entry.dueDate : ""
-        };
+<script>
+(() => {
+  "use strict";
+
+  const menuBtn = document.getElementById("menu-btn");
+  const navLinks = document.getElementById("nav-links");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
       });
-    } catch (_) {
-      return createDefaultState();
-    }
+    });
   }
 
-  function saveState() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {
-      // Ignore les erreurs de quota ou de stockage restreint
+  const items = [
+    {
+      code: "ISO 9001 · Chapitre 6.1",
+      plan: "Suivi : registre risques",
+      title: "Les risques et opportunités liés aux processus sont-ils identifiés et revus ?",
+      meta: "À vérifier : cartographie à jour, critères d’évaluation et lien avec les objectifs."
+    },
+    {
+      code: "ISO 9001 · Chapitre 8.4",
+      plan: "Suivi : évaluation prestataires",
+      title: "Les critères de sélection et de réévaluation des fournisseurs sont-ils appliqués ?",
+      meta: "À vérifier : grille de cotation, périmètre externalisé et décisions tracées."
+    },
+    {
+      code: "ISO 9001 · Chapitre 10.2",
+      plan: "Suivi : actions correctives",
+      title: "Les écarts déclenchent-ils une analyse des causes et un contrôle d’efficacité ?",
+      meta: "À vérifier : fiches d’écart, délais de traitement et vérification après action."
     }
-  }
+  ];
 
-  let state = loadState();
+  const state = items.map(() => ({ status: "", obs: "" }));
   let active = 0;
 
   const tabs = document.querySelectorAll(".point-btn");
@@ -249,28 +380,19 @@
   const isoTitle = document.getElementById("isoTitle");
   const isoMeta = document.getElementById("isoMeta");
   const isoObs = document.getElementById("isoObs");
-  const isoActionOwner = document.getElementById("isoActionOwner");
-  const isoDueDate = document.getElementById("isoDueDate");
   const isoSelectedStatus = document.getElementById("isoSelectedStatus");
   const kpiRate = document.getElementById("kpiRate");
   const kpiNc = document.getElementById("kpiNc");
   const kpiPending = document.getElementById("kpiPending");
-  const kpiEvaluatedCount = document.getElementById("kpiEvaluatedCount");
-  const kpiUnsetCount = document.getElementById("kpiUnsetCount");
-  const resetBtn = document.getElementById("reset-demo-btn");
 
   function updateKpis() {
-    const conforme = state.filter((s) => s.status === "Conforme").length;
-    const nonConforme = state.filter((s) => s.status === "Non conforme").length;
-    const evaluated = conforme + nonConforme;
-    const pending = state.filter((s) => s.status === "À vérifier").length;
-    const unset = state.filter((s) => !s.status).length;
-
-    kpiRate.textContent = evaluated === 0 ? "—" : `${Math.round((conforme / evaluated) * 100)}%`;
-    kpiNc.textContent = String(nonConforme);
+    const ok = state.filter((s) => s.status === "Conforme").length;
+    const nc = state.filter((s) => s.status === "Non conforme").length;
+    const applicable = state.filter((s) => s.status !== "Non applicable").length || 1;
+    const pending = state.filter((s) => !s.status || s.status === "À vérifier").length;
+    kpiRate.textContent = `${Math.round((ok / applicable) * 100)}%`;
+    kpiNc.textContent = String(nc);
     kpiPending.textContent = String(pending);
-    if (kpiEvaluatedCount) kpiEvaluatedCount.textContent = `${evaluated} / ${items.length}`;
-    if (kpiUnsetCount) kpiUnsetCount.textContent = String(unset);
   }
 
   function render() {
@@ -281,8 +403,6 @@
     isoTitle.textContent = item.title;
     isoMeta.textContent = item.meta;
     isoObs.value = st.obs;
-    if (isoActionOwner) isoActionOwner.value = st.actionOwner;
-    if (isoDueDate) isoDueDate.value = st.dueDate;
     isoSelectedStatus.textContent = st.status || "Non renseigné";
 
     tabs.forEach((btn, idx) => btn.setAttribute("aria-selected", String(idx === active)));
@@ -298,38 +418,12 @@
   statusBtns.forEach((btn) => btn.addEventListener("click", () => {
     const picked = btn.dataset.status;
     state[active].status = state[active].status === picked ? "" : picked;
-    saveState();
     render();
   }));
 
   if (isoObs) {
     isoObs.addEventListener("input", (e) => {
       state[active].obs = e.target.value;
-      saveState();
-    });
-  }
-
-  if (isoActionOwner) {
-    isoActionOwner.addEventListener("input", (e) => {
-      state[active].actionOwner = e.target.value;
-      saveState();
-    });
-  }
-
-  if (isoDueDate) {
-    isoDueDate.addEventListener("change", (e) => {
-      state[active].dueDate = e.target.value;
-      saveState();
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      state = createDefaultState();
-      try {
-        window.localStorage.removeItem(STORAGE_KEY);
-      } catch (_) {}
-      render();
     });
   }
 
@@ -338,50 +432,17 @@
   const copyBtn = document.getElementById("copy-email-btn");
   const emailEl = document.getElementById("email-text");
   if (copyBtn && emailEl) {
-    const defaultLabel = copyBtn.textContent;
-    let resetTimer = null;
-
-    const showFeedback = (text) => {
-      copyBtn.textContent = text;
-      if (resetTimer) window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => {
-        copyBtn.textContent = defaultLabel;
-      }, 3200);
-    };
-
     copyBtn.addEventListener("click", async () => {
       const address = emailEl.textContent.trim();
-      let copied = false;
-
       try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(address);
-          copied = true;
         }
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Adresse copiée ✓";
+        setTimeout(() => { copyBtn.textContent = prev; }, 2200);
       } catch (_) {
-        copied = false;
-      }
-
-      if (!copied) {
-        try {
-          const tempInput = document.createElement("input");
-          tempInput.value = address;
-          tempInput.setAttribute("readonly", "");
-          tempInput.style.position = "fixed";
-          tempInput.style.opacity = "0";
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          copied = Boolean(document.execCommand("copy"));
-          document.body.removeChild(tempInput);
-        } catch (_) {
-          copied = false;
-        }
-      }
-
-      if (copied) {
-        showFeedback("Adresse copiée ✓");
-      } else {
-        showFeedback(`Copie auto indisponible — copiez ${address}`);
+        copyBtn.textContent = address;
       }
     });
   }
